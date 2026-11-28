@@ -453,10 +453,11 @@ body.home .sf-news { display: none; }
 .pn-ticker:hover .pn-move, .pn-ticker:focus-within .pn-move, .pn-paused .pn-move { animation-play-state: paused; }
 .pn-pause { flex: none; background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; width: 28px; height: 28px; font-size: .7rem; cursor: pointer; border-radius: 2px; }
 @keyframes pn-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Readers who ask for less motion still get the ticker (the editor wants it to scroll), but slower,
+   and the Pause button is always there (WCAG 2.2.2). */
 @media (prefers-reduced-motion: reduce) {
-  .pn-move { animation: none; }
-  .pn-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .pn-track[aria-hidden="true"], .pn-pause { display: none; }
+  .pn-ticker .pn-move { animation: pn-scroll calc(var(--pn-dur, 60s) * 1.6) linear infinite !important; }
+  .pn-ticker:hover .pn-move, .pn-ticker:focus-within .pn-move, .pn-ticker.pn-paused .pn-move { animation-play-state: paused !important; }
 }
 @media (max-width: 600px) { .pn-track span { display: none; } .pn-inner { gap: 8px; } }
 @media print { .pn-ticker { display: none !important; } }
