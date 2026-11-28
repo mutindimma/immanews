@@ -24,6 +24,14 @@ const NOW = new Date();
 const sandbox = { window: {}, console };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "news.js"), "utf8") + "\n;this.NEWS = NEWS;", sandbox);
+// Drafts (drafts/*.js, ignored by git so they are never published) are included only in local
+// preview builds:  IMMA_DRAFTS=1 node tools/build_articles.js   (run in a copy of the site)
+if (process.env.IMMA_DRAFTS === "1" && fs.existsSync(path.join(ROOT, "drafts"))) {
+  for (const f of fs.readdirSync(path.join(ROOT, "drafts")).filter((x) => x.endsWith(".js"))) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "drafts", f), "utf8"), sandbox);
+    console.log("PREVIEW BUILD: including draft", f);
+  }
+}
 const SERIES_FILE = path.join(ROOT, "series-feed.js");
 if (fs.existsSync(SERIES_FILE)) vm.runInContext(fs.readFileSync(SERIES_FILE, "utf8"), sandbox);
 const NEWS = sandbox.NEWS;
@@ -466,9 +474,10 @@ ${toc}
         <a class="bf-share-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?url=${share}&amp;text=${shareText}">X</a>
         <button type="button" class="bf-share-btn" data-copy-link="${esc(url)}">Copy link</button>
       </div>
-${sources.length ? `
+${sources.length || (isLiving && s.editorialNote) ? `
       <section class="bf-sources" aria-labelledby="src-title">
         <h2 id="src-title">${isLiving ? "Sources &amp; References" : "Sources"}</h2>
+        ${sources.length ? "" : '<p class="bf-note">This article is original IMMA Living editorial guidance and does not draw on outside research.</p>'}
         <ol>${sources.map((x) => `
           <li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</li>`).join("")}
         </ol>
@@ -492,7 +501,7 @@ ${authorBox(a)}
 ${dirWidget(s)}
 
     <aside class="bf-more wrap" aria-labelledby="more-title">
-      <h2 id="more-title">${isLiving ? "More from IMMA Living" : "More from IMMA News"}</h2>
+      <h2 id="more-title">${isLiving && related(s).some((o) => o.category === "IMMA Living") ? "More from IMMA Living" : "More from IMMA News"}</h2>
       <div class="bf-more-list">${related(s).map((o) => card(o)).join("")}
       </div>
       <p class="art-all"><a href="/news/${U.section(s.category)}/">All ${esc(sectionName(s.category))} stories →</a></p>
