@@ -26,6 +26,121 @@
 // ============================================================
 const NEWS = [
   {
+  title: "Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune",
+  category: "IMMA Living",
+  subcategory: "Homes & Interiors",
+  author: "living-desk",
+  slug: "quiet-luxury-affordable-home-decor",
+  seoTitle: "10 Affordable Ways to Make Your Home Look Expensive | IMMA Living",
+  description: "Discover 10 affordable ways to create an elegant, luxurious Kenyan home through thoughtful decorating, organisation and timeless interior design.",
+  keywords: ["Quiet luxury", "Kenyan homes", "Affordable interior design", "Elegant homes", "Home organisation", "Luxury on a budget", "Home decorating ideas Kenya"],
+  date: "2026-11-28",
+  format: "markdown",
+  image: "/images/stories/quiet-luxury-living-room-1600.webp",
+  imageAlt: "A bright living room with a blue sofa, a white armchair with a sheepskin throw, house plants and a long low white cabinet beneath a window",
+  caption: "Light, space and a few well-chosen pieces: the foundations of quiet luxury.",
+  imageCredit: { credit: "Jarosław Ceborski", source: "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg", licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  summary: "An elegant home is not necessarily an expensive one. Discover how to transform your living space into a sophisticated sanctuary without stretching your finances.",
+  photos: {
+    interior: {
+      image: "/images/stories/quiet-luxury-neutral-interior-1600.webp",
+      alt: "A calm grey and white living room with a corner sofa, a patterned cushion, a round wooden coffee table and a simple pendant light",
+      caption: "A restrained palette, one statement light and plenty of breathing space.",
+      credit: "Breather", source: "https://commons.wikimedia.org/wiki/File:Cozy_interior_with_a_sofa_(Unsplash).jpg",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    greenery: {
+      image: "/images/stories/quiet-luxury-indoor-greenery-1600.webp",
+      alt: "A corner filled with potted house plants, including a tall monstera, a snake plant and small succulents, beside a cane chair",
+      caption: "Grouped plants in simple pots bring life and softness to a room.",
+      credit: "Brina Blum", source: "https://commons.wikimedia.org/wiki/File:Green_living_room_corner_(Unsplash).jpg",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", portrait: true
+    }
+  },
+  palettes: [
+    { name: "Warm Sophistication", colours: [["Ivory", "#F2EDE3"], ["Taupe", "#B5A28A"], ["Walnut", "#5B4031"]] },
+    { name: "Natural Elegance", colours: [["Cream", "#F5F0DF"], ["Olive", "#737C58"], ["Muted Gold", "#C5A374"]] },
+    { name: "Modern Luxury", colours: [["White", "#F8F8F5"], ["Charcoal", "#353535"], ["Caramel", "#BD8E5C"]] },
+    { name: "Soft Elegance", colours: [["Greige", "#DDD6CE"], ["Dusty Rose", "#B98480"], ["Bronze", "#79554A"]] }
+  ],
+  body: `Some homes feel expensive the moment you walk in. Not because every piece of furniture cost a fortune, but because everything seems to belong. The light is soft, the colours are calm, nothing is fighting for attention and there is room to breathe.
+
+That feeling has a name: quiet luxury. It is less about labels and more about restraint, care and good choices. The encouraging news is that most of it comes from habits and decisions rather than money. Whether you live in a bedsitter in Nairobi, a family home in Nakuru or a flat by the sea in Mombasa, these ten ideas will help your home feel more refined, one weekend at a time.
+
+### 1. Clear the clutter before you buy anything
+
+Luxury begins with space. Before you shop for a single cushion, walk through each room and remove what does not need to be there: stacks of old papers, unused appliances, decorations you no longer love and furniture that only makes a room harder to move through.
+
+Empty surfaces look intentional. A clear coffee table with one book and one small bowl looks calmer and more expensive than the same table crowded with remote controls, receipts and keys. Give everyday items a home inside a drawer or basket, and let a few surfaces stay bare.
+
+### 2. Give your home a signature colour palette
+
+Elegant homes rarely use many colours. They choose a small family of shades and repeat them from room to room, so the whole house feels connected. A simple formula is one light base colour for walls, one deeper colour for furniture or accents and one warm metallic or natural tone for details.
+
+Here are four palettes to start from. Tap any colour to copy its code and take it to your paint shop or tailor.
+
+[[palettes]]
+
+Use the lightest shade on the largest surfaces, the middle shade on furniture, curtains and rugs, and the deepest or warmest shade in small doses: a cushion, a picture frame, a lamp base.
+
+### 3. Layer your lighting
+
+A single bright bulb in the middle of the ceiling flattens a room. Homes that feel expensive use several gentle sources of light at different heights: a floor lamp beside the sofa, a small lamp on a side table, a soft light on a shelf.
+
+Choose warm white bulbs for living spaces and bedrooms, as they flatter skin, wood and fabric. In the evening, switch off the overhead light and let the lamps do the work. It is one of the quickest ways to change the mood of a room without changing anything else.
+
+[[photo:interior]]
+
+### 4. Choose generous, natural-looking textiles
+
+Fabrics do a great deal of quiet work in a home. Curtains that are too short or too narrow make windows look small, while curtains hung close to the ceiling and wide enough to frame the window make a room feel taller and more finished.
+
+Look for textures that feel natural, such as cotton, linen and wool blends, in your palette colours. A folded throw on the sofa, a textured rug and well-fitted cushion covers add softness. A local tailor can make curtains and covers to measure, often for less than ready-made versions, and they will fit your windows properly.
+
+### 5. Upgrade the small details
+
+The things your hands touch every day shape how a home feels. Mismatched or worn handles, loose hooks and tired light switches make a space look neglected even when the rest is lovely.
+
+Replacing cabinet handles, a towel rail or a few hooks with simple matching designs in one finish, such as brushed brass, matt black or wood, is a small project that changes the character of a kitchen, wardrobe or bathroom.
+
+### 6. Display art and objects with intention
+
+Bare walls can feel unfinished, but crowded walls feel restless. Choose a few pieces you genuinely love and give them space: a framed print, a textile, a family photograph printed in black and white, or work by a local artist.
+
+Hang art at roughly eye level and group small pieces so they read as one arrangement. On shelves, display fewer objects and leave space between them. Grouping items in threes, with different heights, usually looks more considered than lining them up.
+
+### 7. Bring nature indoors
+
+Plants bring life, colour and softness to a room, and they suit almost any style. A tall plant in a corner, a few smaller pots on a windowsill or a single branch of greenery in a glass vase can make a home feel cared for.
+
+[[photo:greenery]]
+
+Choose plants that suit your light and your routine, and put them in simple pots that match your palette. Fresh flowers from the market on a Saturday morning are an affordable weekly treat that makes a home feel welcoming.
+
+### 8. Choose fewer, better pieces
+
+Quiet luxury favours quality over quantity. Rather than filling a room with many inexpensive items, save for a few well-made pieces that will last, and let them be the focus.
+
+Second-hand furniture is often a good place to look. Solid wooden tables, chairs and cabinets can be sanded, oiled or reupholstered by a skilled fundi and look better than new. Before you buy anything, ask whether you love it, whether it fits your palette and whether you have a place for it.
+
+### 9. Make your storage beautiful
+
+Every home needs storage, but it does not need to look like storage. Woven baskets, lidded boxes and matching containers hide everyday clutter and add texture at the same time.
+
+Hand-woven baskets, such as kiondo, are useful for throws, toys, magazines and shoes. In the kitchen, decanting dry foods into clear matching jars turns a cluttered shelf into an attractive display. When everything has a place, keeping the house tidy becomes much easier.
+
+### 10. Finish with care: scent, order and daily habits
+
+The final layer of luxury is how a home is looked after. A made bed, plumped cushions, a clear kitchen counter and fresh air through open windows each morning make an ordinary room feel calm and welcoming.
+
+Small rituals help: fresh flowers, a gentle scent, clean towels folded neatly and a few minutes of tidying each evening. None of these requires a large budget, yet together they create the feeling that defines quiet luxury.
+
+A beautiful home is built slowly, through thoughtful choices rather than big spending. Start with one room and one idea this weekend, and let your home evolve into a space that reflects who you are and how you want to live.`,
+  sources: [],
+  editorialNote: "IMMA Living publishes original editorial content designed to inspire beautiful, practical and intentional living. Third-party photographs are used under their respective licences."
+},
+
+  {
     title: "eCitizen Users Told to Change Passwords as Government Probes Hacking Claim",
     category: "Kenya",
     slug: "ecitizen-hacking-claim-change-passwords",

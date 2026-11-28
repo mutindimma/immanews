@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [IMMA Living](https://immanews.com/news/living/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Sports](https://immanews.com/news/sports/)
@@ -16,6 +17,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Kenya at Your Fingertips](https://immanews.com/resources.html): guides to Kenyan public services, health and safety, transport and education
 
 ## Latest stories
+- [Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune](https://immanews.com/news/living/quiet-luxury-affordable-home-decor/): Discover 10 affordable ways to create an elegant, luxurious Kenyan home through thoughtful decorating, organisation and timeless interior design.
 - [eCitizen Users Told to Change Passwords as Government Probes Hacking Claim](https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/): Kenya's government is probing claims that hackers took eCitizen data. No breach is confirmed, but users are urged to set strong, unique passwords.
 - [KWS Begins Rhino-by-Rhino Count at Ol Pejeta After 17 Deaths](https://immanews.com/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/): Wildlife officials are auditing the black rhinos at Ol Pejeta Conservancy in Laikipia after 17 died this year. The conservancy says none was poached.
 - [Ruto Adds Ksh5 Billion to Hustler Fund and Lifts Loans to Ksh150,000](https://immanews.com/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/): President Ruto is adding Ksh5 billion to the Hustler Fund and moving about 4.5 million regular borrowers to loans of up to Ksh150,000.
