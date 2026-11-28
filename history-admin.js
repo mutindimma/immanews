@@ -37,7 +37,7 @@
     panel.innerHTML = data.length ? `<div class="card"><table class="ha-table"><thead><tr><th>Date</th><th>No.</th><th>Title</th><th>Status</th><th></th></tr></thead><tbody>${data.map((r) => `
       <tr><td>${esc(T.longDate(r.edition_date))}</td><td>${esc(r.edition_no || "")}</td><td>${esc(r.title)}<br><small class="muted">/history/today-in-history/${esc(r.slug)}/</small></td><td>${badge(r)}</td>
       <td><button class="btn-outline ha-small" data-edit="${r.id}">Edit</button>${r.status === "published" && r.edition_date <= today ? ` <a class="btn-outline ha-small" target="_blank" href="history/today-in-history/${esc(r.slug)}/">View</a>` : ""}</td></tr>`).join("")}</tbody></table>
-      <p class="muted" style="margin-top:12px">After publishing (or when a scheduled edition's day arrives), rebuild the static pages: <code>node tools/fetch_history.js</code>, then commit and push. Until then the homepage band and <code>edition.html</code> already show it live.</p></div>`
+      <p class="muted" style="margin-top:12px">Published editions get their permanent pages automatically within about 3 hours (and just after midnight Nairobi time for scheduled ones). Until then the homepage band and the edition link already show them live.</p></div>`
       : `<div class="card"><p>No editions yet. Choose <b>New edition</b> to prepare one.</p></div>`;
     panel.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", async () => {
       const { data: row, error: e2 } = await db.from("history_editions").select("*").eq("id", b.dataset.edit).single();
@@ -142,7 +142,7 @@
       const q = row ? db.from("history_editions").update(ed).eq("id", row.id).select().single() : db.from("history_editions").insert(ed).select().single();
       const { data, error } = await q;
       if (error) return fail(error);
-      toast(ed.status === "published" ? (ed.edition_date > T.nairobiToday() ? "Saved and scheduled." : "Saved and published. Rebuild the static pages when convenient.") : "Draft saved.");
+      toast(ed.status === "published" ? (ed.edition_date > T.nairobiToday() ? "Saved and scheduled." : "Saved and published. Its permanent page is built automatically within about 3 hours.") : "Draft saved.");
       edit(data);
     });
   }

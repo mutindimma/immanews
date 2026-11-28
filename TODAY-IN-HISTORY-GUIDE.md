@@ -9,7 +9,8 @@
   Drafts and future (scheduled) editions stay private.
 - **Admin:** `history-admin.html` (administrators only). Create an edition, add sections and events, image credits and sources,
   then preview. Set **Status = published** to publish; with a future date it is scheduled.
-- **Static pages:** after publishing (or the morning a scheduled edition goes live), run
+- **Static pages are built automatically:** the GitHub Action `.github/workflows/today-in-history.yml` runs every 3 hours
+  (including 00:05 Nairobi time), fetches the published editions and pushes any changes. To do it at once by hand, run
 
       node tools/fetch_history.js
 

@@ -1,0 +1,40 @@
+# Today in History: rebuild the static edition pages from Supabase automatically.
+# Runs every 3 hours, including 00:05 in Nairobi (21:05 UTC), so editions published in
+# history-admin.html (or scheduled for today) get their permanent pages without anyone
+# running tools/fetch_history.js by hand. Uses only the public anon key already in config.js,
+# so it can only ever see published editions. Commits only when something changed.
+name: Today in History sync
+
+on:
+  schedule:
+    - cron: "5 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: today-in-history-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch published editions and rebuild the site
+        run: node tools/fetch_history.js
+      - name: Commit and push if anything changed
+        run: |
+          if [ -z "$(git status --porcelain -- history/today-in-history)" ]; then
+            echo "No new or changed editions."
+            exit 0
+          fi
+          git config user.name "IMMA Media"
+          git config user.email "noreply@immanews.com"
+          git add -A
+          git commit -m "Today in History: sync published editions from Supabase"
+          git push
