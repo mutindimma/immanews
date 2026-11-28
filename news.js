@@ -26,6 +26,200 @@
 // ============================================================
 const NEWS = [
   {
+  title: "The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices",
+  category: "IMMA Living",
+  subcategory: "Family & Lifestyle",
+  accent: "festive",
+  author: "living-desk",
+  slug: "christmas-kenya-2026-celebrating-on-a-budget",
+  seoTitle: "Christmas in Kenya 2026: Celebrating Amid Rising Prices",
+  description: "As living costs rise in Kenya, discover how families can celebrate a meaningful Christmas without entering January in financial distress.",
+  keywords: ["Christmas Kenya 2026", "Cost of living", "Festive budget", "Kenyan Christmas", "Affordable Christmas"],
+  date: "2026-11-28",
+  format: "markdown",
+  image: "/images/stories/christmas-tabletop-1600.webp",
+  imageAlt: "Christmas biscuits, pine cones, star anise, cinnamon sticks, nuts and small gold bells arranged along the top of a plain brown surface",
+  caption: "Thoughtful festive arrangements can create a beautiful Christmas atmosphere. Illustrative photograph.",
+  imageCredit: { credit: "Mira Bozhko", source: "https://commons.wikimedia.org/wiki/File:Christmas_Tabletop_(Unsplash).jpg", licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  summary: "With food and transport costs climbing as December approaches, Kenyan families face a difficult question: how do we preserve the magic of Christmas without sacrificing our financial peace in January?",
+  photos: {
+    produce: {
+      image: "/images/stories/kenya-supermarket-root-vegetables-1600.webp",
+      alt: "Green crates of arrowroots, sweet potatoes and bananas on a supermarket produce stand, with carrots and potatoes on the shelf below",
+      caption: "Fresh produce displayed in a Kenyan supermarket in April 2025. Illustrative photograph; the prices shown are not current.",
+      credit: "Queen Asali", source: "https://commons.wikimedia.org/wiki/File:Root_vegetables_in_a_supermarket_in_Kenya.jpg",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    treats: {
+      image: "/images/stories/christmas-homemade-treats-1600.webp",
+      alt: "Silver plates of gingerbread men, jam biscuits and shortbread on a marble table with paper snowflakes and gold ribbon",
+      caption: "Homemade festive treats can become part of treasured family traditions. Illustrative photograph.",
+      credit: "Jennifer Pallian", source: "https://commons.wikimedia.org/wiki/File:Christmas_Treats_(Unsplash).jpg",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", portrait: true
+    }
+  },
+  body: `Christmas has a way of making even the most disciplined person forget the arithmetic of everyday life.
+
+There is always another relative to buy a present for, another kilogram of meat to add to the shopping list, another child who needs something special and another invitation that seems impossible to decline.
+
+In Kenya, Christmas is rarely just a single day. It is a season of homecomings, family reunions, church services, elaborate meals and the familiar journey upcountry. It is the time when relatives who have spent months apart finally sit around the same table.
+
+But as Christmas 2026 approaches, the economics of celebration are becoming increasingly uncomfortable.
+
+The Kenya National Bureau of Statistics reported annual inflation of 7.3 per cent in October, up from 6.8 per cent in September. The figures paint a picture of increasing pressure on household purchasing power. ([KNBS, October 2026](https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-october-2026/); [KNBS, September 2026](https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-september-2026/))
+
+For families preparing to celebrate Christmas, the challenge is not merely how much to spend. It is how to honour traditions without allowing the festive season to become a financial burden.
+
+## The celebrations have already begun
+
+Christmas arrived in parts of Nairobi long before December.
+
+The Hub Karen launched its festive programme in November, while Coca-Cola's annual Christmas Caravan was launched in Nairobi in November, ushering in the familiar spectacle of seasonal entertainment. ([The Star](https://the-star.co.ke/sasa/entertainment/2026-11-16-before-december-arrives-christmas-is-already-in-the-air); [Pulse Kenya](https://www.pulse.co.ke/story/fireworks-light-up-nairobi-skyline-as-christmas-festivities-kick-off-in-spectacular-fashion-2026112209484760336))
+
+Shopping centres, retailers and restaurants are positioning themselves for the holiday season. Decorations, promotions and entertainment create an atmosphere of anticipation.
+
+But the commercial excitement presents a dilemma.
+
+When everything around us suggests that celebration requires consumption, it becomes increasingly difficult to distinguish what we genuinely need from what we are being encouraged to buy.
+
+The Christmas shopping list can quickly become a catalogue of expectations.
+
+New clothes. Gifts. Decorations. Travel. Food. Entertainment.
+
+And somewhere beyond the festivities waits January, with its school fees, rent, utility bills and ordinary household expenses.
+
+[[photo:produce]]
+
+## When generosity becomes an obligation
+
+There is something particularly beautiful about the Kenyan tradition of sharing.
+
+Christmas offers an opportunity to welcome extended family, visit elderly relatives and provide for those who may have less.
+
+Yet generosity can become complicated when financial circumstances change.
+
+The desire to host an impressive gathering or maintain a family tradition can create pressure to spend beyond one's means. Saying that a celebration will be smaller this year may feel uncomfortable, particularly when relatives remember more prosperous times.
+
+But hospitality should not require financial distress.
+
+There is no shame in serving fewer dishes, buying modest gifts or explaining that the family budget is different this year.
+
+A generous home is not necessarily one with the most elaborate dining table. It is one in which people feel welcome.
+
+## Rediscovering the beauty of the Kenyan Christmas table
+
+One of the great advantages of Kenyan cuisine is its ability to bring people together without requiring extravagant ingredients.
+
+A beautifully prepared pot of pilau, freshly made chapatis, fragrant beef stew, colourful vegetables and homemade kachumbari can create a memorable celebration.
+
+The temptation is to prepare everything at once: chicken, beef, goat meat, several starches, salads, desserts and an assortment of drinks.
+
+But a carefully planned menu can be just as satisfying as an extravagant buffet.
+
+For a smaller household gathering, consider a table built around one main protein, two accompanying dishes, fresh vegetables and a simple dessert.
+
+Presentation matters too.
+
+A freshly ironed tablecloth, neatly arranged plates, greenery from the garden and coordinated serving dishes can transform an ordinary family meal into an occasion.
+
+Elegance does not require imported decorations or expensive dinnerware. Often, it requires nothing more than a little creativity and preparation.
+
+## The hidden cost of going home
+
+For many Kenyans living and working in towns, Christmas would feel incomplete without the journey to their ancestral homes.
+
+It is a journey with emotional significance. Children reconnect with grandparents, siblings reunite and family stories are retold.
+
+But travel can represent a substantial part of the December budget, especially when several family members are travelling together.
+
+Planning early, comparing transport options, coordinating journeys with relatives and setting aside a separate travel budget can reduce some of the financial pressure.
+
+Those driving should also account for vehicle maintenance, fuel and unexpected expenses rather than budgeting for fuel alone.
+
+The objective is not simply to arrive home for Christmas. It is to return safely, without carrying unnecessary debt into the New Year.
+
+## Perhaps children need less than we think
+
+One of the most enduring misconceptions about Christmas is that children will remember it primarily for the presents they receive.
+
+A beautiful celebration can also be built around experiences.
+
+Making chapatis together. Decorating the Christmas tree. Watching a favourite film. Singing carols. Playing games with cousins. Helping prepare a meal for someone in need.
+
+[[photo:treats]]
+
+These activities offer opportunities for connection without requiring a shopping trolley full of expensive gifts.
+
+Parents might consider choosing one meaningful present for each child rather than purchasing several items simply to make the space beneath the Christmas tree look impressive.
+
+The money saved could support an educational expense, a family outing later in the year or an emergency fund.
+
+## A celebration that does not borrow from January
+
+One practical way to approach Christmas is to prepare a festive budget before making the first purchase.
+
+The following is an illustrative budget for a household with KSh20,000 available specifically for celebrations, after essential bills and January obligations have been accounted for.
+
+| Expense | Proposed allocation |
+| --- | --- |
+| Christmas meals and groceries | KSh7,000 |
+| Transport and family visits | KSh5,000 |
+| Gifts | KSh3,000 |
+| Decorations and entertainment | KSh1,500 |
+| Giving and charitable support | KSh1,500 |
+| Emergency reserve | KSh2,000 |
+| **Total** | **KSh20,000** |
+
+This is a budgeting example, not a survey of current market prices. Every family will have different needs.
+
+The most important principle is to establish the spending limit before the celebrations begin, rather than discovering the cost when they are over.
+
+## Remembering those who have less
+
+Even as households reconsider their own Christmas spending, the season offers opportunities to help others.
+
+On November 28, the Light the World Giving Machine initiative returned to Galleria Shopping Mall in Nairobi, offering visitors a way to contribute towards food, educational supplies, hygiene products and other forms of assistance. Citizen Digital reported the launch in sponsored coverage. ([Citizen Digital, sponsored](https://citizen.digital/article/giving-machine-initiative-returns-to-nairobi-offering-kenyans-a-new-way-to-give-this-christmas-ad-n394721))
+
+Giving need not involve a formal programme.
+
+It may mean preparing an additional plate of food for a neighbour, visiting an elderly relative, donating clean clothing or supporting someone through a difficult season.
+
+Sometimes the most meaningful Christmas gesture costs very little.
+
+## A quieter, more meaningful Christmas
+
+Perhaps the rising cost of living presents an opportunity to reconsider what we want Christmas to represent.
+
+Not a competition between households.
+
+Not an obligation to maintain appearances.
+
+Not a collection of photographs designed to impress strangers.
+
+But a celebration of faith, family, gratitude and belonging.
+
+There will always be another beautiful dress, another decoration and another recipe worth trying. There will always be a more expensive way to celebrate.
+
+Time spent with the people we love, however, cannot be purchased back.
+
+This Christmas, prepare the food you can afford. Welcome the people you love. Decorate with what you have. Give what you reasonably can.
+
+And when January arrives, may the memories of December bring warmth rather than regret.
+
+**A beautiful Christmas should leave your heart full, not your bank account empty.**
+
+*IMMA Living — The art of living beautifully.*`,
+  sources: [
+    { name: "Consumer Price Indices and Inflation Rates – October 2026", publisher: "Kenya National Bureau of Statistics", url: "https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-october-2026/" },
+    { name: "Consumer Price Indices and Inflation Rates – September 2026", publisher: "Kenya National Bureau of Statistics", url: "https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-september-2026/" },
+    { name: "Before December arrives, Christmas is already in the air", publisher: "The Star", date: "2026-11-16", url: "https://the-star.co.ke/sasa/entertainment/2026-11-16-before-december-arrives-christmas-is-already-in-the-air" },
+    { name: "Fireworks Light Up Nairobi Skyline as Christmas Festivities Kick Off in Spectacular Fashion", publisher: "Pulse Kenya", date: "2026-11-22", url: "https://www.pulse.co.ke/story/fireworks-light-up-nairobi-skyline-as-christmas-festivities-kick-off-in-spectacular-fashion-2026112209484760336" },
+    { name: "Giving Machine Initiative returns to Nairobi, offering Kenyans a new way to give this Christmas", publisher: "Citizen Digital", date: "2026-11-28", note: "Sponsored coverage", url: "https://citizen.digital/article/giving-machine-initiative-returns-to-nairobi-offering-kenyans-a-new-way-to-give-this-christmas-ad-n394721" }
+  ],
+  editorialNote: "IMMA Living publishes original editorial content designed to inspire beautiful, practical and intentional living. The budget is an illustrative example, not financial advice. The photographs are illustrative and do not show the events described; they are used under their respective licences."
+},
+
+  {
   title: "Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune",
   category: "IMMA Living",
   subcategory: "Homes & Interiors",

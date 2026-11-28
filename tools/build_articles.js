@@ -441,7 +441,7 @@ function storyPage(s) {
     </nav>
 
     <div class="read-progress" aria-hidden="true"></div>
-    <article class="bf-article art${isLiving ? " art--living" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
+    <article class="bf-article art${isLiving ? " art--living" : ""}${s.accent === "festive" ? " art--festive" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
       <header class="bf-head">
         <p class="bf-kicker"><a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
         <h1>${esc(s.title)}</h1>
@@ -479,7 +479,7 @@ ${sources.length || (isLiving && s.editorialNote) ? `
         <h2 id="src-title">${isLiving ? "Sources &amp; References" : "Sources"}</h2>
         ${sources.length ? "" : '<p class="bf-note">This article is original IMMA Living editorial guidance and does not draw on outside research.</p>'}
         <ol>${sources.map((x) => `
-          <li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</li>`).join("")}
+          <li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}${x.publisher || x.date ? ` <span class="src-meta">${esc([x.publisher, x.date ? longDate(x.date) : ""].filter(Boolean).join(", "))}</span>` : ""}${x.note ? ` <span class="src-tag">${esc(x.note)}</span>` : ""}</li>`).join("")}
         </ol>
         <p class="bf-note">${s.editorialNote ? esc(s.editorialNote) : s.sources ? "Written for IMMA News using the sources above." : "Based on reporting by the source above. Written for IMMA News."} Spotted an error? <a href="/corrections.html">Tell us</a>.</p>
       </section>` : ""}${isLiving ? `
