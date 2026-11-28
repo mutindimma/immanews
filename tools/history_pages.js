@@ -163,7 +163,7 @@ ${relatedBlock()}
   const searchData = editions.map((ed) => ({ date: ed.edition_date, no: ed.edition_no || null, slug: ed.slug, title: ed.title, dek: ed.dek || "", url: T.url(ed),
     image: (T.leadOf(ed) || {}).event && T.leadOf(ed).event.image ? T.leadOf(ed).event.image.src.replace(/-(1200|1600)\.webp$/, "-480.webp") : "",
     events: T.events(ed).map((e) => ({ year: e.year, title: e.title, country: e.country, topic: e.topic, period: e.period, section: e.sectionLabel, url: e.url })) }));
-  fs.writeFileSync(path.join(DIR, "search.json"), JSON.stringify({ built: new Date().toISOString(), editions: searchData }));
+  fs.writeFileSync(path.join(DIR, "search.json"), JSON.stringify({ editions: searchData }));
   {
     const url = SITE + T.BASE;
     const list = [["Home", "/"], ["Today in History", T.BASE]];
