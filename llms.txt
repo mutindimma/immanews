@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [IMMA Style](https://immanews.com/news/style/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
@@ -18,6 +19,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels](https://immanews.com/news/style/quiet-luxury-wardrobe-kenya/): Discover how to build an elegant wardrobe without designer prices, with timeless fashion, flattering silhouettes and practical styling advice for Kenyan women.
 - [The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices](https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/): As living costs rise in Kenya, discover how families can celebrate a meaningful Christmas without entering January in financial distress.
 - [Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune](https://immanews.com/news/living/quiet-luxury-affordable-home-decor/): Discover 10 affordable ways to create an elegant, luxurious Kenyan home through thoughtful decorating, organisation and timeless interior design.
 - [eCitizen Users Told to Change Passwords as Government Probes Hacking Claim](https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/): Kenya's government is probing claims that hackers took eCitizen data. No breach is confirmed, but users are urged to set strong, unique passwords.

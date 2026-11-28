@@ -26,6 +26,216 @@
 // ============================================================
 const NEWS = [
   {
+  title: "The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels",
+  category: "IMMA Style",
+  subcategory: "The Fashion Edit",
+  edition: "001",
+  author: "style-desk",
+  slug: "quiet-luxury-wardrobe-kenya",
+  seoTitle: "Quiet Luxury: How to Look Expensive on a Budget in Kenya",
+  description: "Discover how to build an elegant wardrobe without designer prices, with timeless fashion, flattering silhouettes and practical styling advice for Kenyan women.",
+  keywords: ["Quiet luxury", "Kenyan fashion", "Affordable fashion", "Elegant women", "Capsule wardrobe", "African beauty"],
+  date: "2026-11-28",
+  format: "markdown",
+  // No cleared fashion cover photograph yet: the page opens with a typographic cover.
+  coverStyle: "type",
+  coverLine: "The Art of Looking Expensive Without Wearing Designer Labels",
+  // Used for cards, the homepage band and social sharing
+  image: "/images/stories/style-tooled-leather-handbag-raddi-1600.webp",
+  imageAlt: "A navy leather handbag with red and gold tooled panels and a slim shoulder strap",
+  summary: "Forget conspicuous logos and extravagant shopping trips. The most compelling wardrobes are built on beautiful proportions, thoughtful details and the confidence to develop a style of one's own.",
+  palettes: [
+    { name: "Ivory & chocolate", note: "Warm, sophisticated and timeless.", colours: [["Ivory", "#F3ECDD"], ["Chocolate", "#4A2F23"]] },
+    { name: "Black & gold", note: "Understated evening glamour.", colours: [["Black", "#171717"], ["Gold", "#B69A72"]] },
+    { name: "Olive & cream", note: "Relaxed, earthy sophistication.", colours: [["Olive", "#6B6B3E"], ["Cream", "#F2EAD3"]] },
+    { name: "Burgundy & camel", note: "Rich colour with a refined finish.", colours: [["Burgundy", "#6E1F2D"], ["Camel", "#C19A6B"]] }
+  ],
+  capsule: ["A tailored blazer", "A crisp white shirt", "Wide-leg trousers", "A timeless black dress", "Dark-wash jeans", "A flowing midi skirt", "A structured handbag", "Polished flat shoes", "Understated jewellery", "A lightweight cardigan"],
+  shapes: [
+    { name: "Apple shape", text: "Experiment with open necklines, softly structured jackets and straight or wide-leg trousers." },
+    { name: "Pear shape", text: "Try interesting necklines, structured shoulders and flowing lower-half silhouettes." },
+    { name: "Hourglass shape", text: "Explore wrap dresses and softly defined waists." },
+    { name: "Rectangle shape", text: "Experiment with belted jackets, layering and contrasting proportions." }
+  ],
+  photos: {
+    handbag: {
+      image: "/images/stories/style-tooled-leather-handbag-raddi-1600.webp",
+      alt: "A navy leather handbag with red and gold tooled panels and a slim shoulder strap, photographed against a grey background",
+      caption: "Enduring craftsmanship: a tooled leather handbag designed by N. Raddi, Italy, late 1930s to early 1940s. RISD Museum, Providence.",
+      credit: "RISD Museum (photograph: Erik Gould)", source: "https://risdmuseum.org/art-design/collection/handbag-199012920",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", portrait: true
+    },
+    designer: {
+      image: "/images/stories/style-african-designer-at-work-1600.webp",
+      alt: "A fashion designer seated at a sewing machine in his studio, working on a dark garment, with a finished black gown on a hanger beside him",
+      caption: "A designer at work in his studio. Skilled tailors and dressmakers can make a wardrobe genuinely individual.",
+      credit: "Adesolive", source: "https://commons.wikimedia.org/wiki/File:African_Designer_in_action.jpg",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    jewellery: {
+      image: "/images/stories/style-gold-pearl-earring-met-1600.webp",
+      alt: "Pairs of ancient gold earrings laid out on a grey background, some set with dark stones and one with a pearl",
+      caption: "Timeless design: ancient gold earrings, including a Roman gold and pearl earring from Cyprus, 3rd century AD. The Metropolitan Museum of Art, New York.",
+      credit: "The Metropolitan Museum of Art", source: "https://commons.wikimedia.org/wiki/File:Gold_and_pearl_earring_(one_of_a_pair)_MET_GR568.jpg",
+      licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  body: `There is a particular kind of woman whose elegance is difficult to explain.
+
+Her clothes are rarely loud. Her handbag does not announce its price, her jewellery does not compete for attention and her appearance seems polished without being excessively calculated.
+
+You notice her before you notice what she is wearing.
+
+That is the appeal of quiet luxury: an approach to dressing that places personal style above conspicuous consumption.
+
+For the modern Kenyan woman, it offers something particularly liberating. You do not need to shop in Paris, own a collection of designer handbags or replace your wardrobe every season to cultivate an elegant appearance.
+
+You need an understanding of proportion, colour, texture and, perhaps most importantly, yourself.
+
+## The power of a beautifully tailored outfit
+
+An inexpensive blazer that fits beautifully can look more sophisticated than an expensive jacket that fits poorly.
+
+The difference often lies in the shoulders, the length of the sleeves and the way the fabric falls across the body.
+
+A good tailor may be one of the most valuable additions to your style repertoire. Before discarding a pair of trousers or replacing a favourite dress, consider whether a simple alteration could transform it.
+
+Pay particular attention to:
+
+- Shoulder seams that sit naturally.
+- Trousers that fall smoothly without pulling.
+- Sleeves that finish at a flattering length.
+- Jackets that allow comfortable movement.
+- Fabrics that skim rather than constrict the body.
+
+Elegance begins with fit, not the label sewn inside the garment.
+
+## The 2026 fashion conversation: Beyond beige
+
+Quiet luxury has dominated fashion conversations in recent years, but the fashion landscape is evolving.
+
+A November 2026 report by *Who What Wear* identified a renewed interest in expressive, personality-driven dressing. ([Who What Wear](https://www.whowhatwear.com/living/who-what-wear-podcast-2026-luxury-report))
+
+The lesson is not that minimalism is disappearing. Rather, understated elegance need not come at the expense of individuality.
+
+A beautifully tailored cream suit can be just as compelling as a burgundy dress, a rich emerald blouse or a contemporary African-print skirt.
+
+Personal style should never require a woman to abandon the colours and textures that bring her joy.
+
+## The colour combinations that always feel sophisticated
+
+[[palettes]]
+
+A coordinated colour palette makes it easier to assemble outfits without constantly buying new clothes. Begin with colours that complement your complexion and gradually introduce accessories that work with several different combinations.
+
+## Build a wardrobe, not a collection of clothes
+
+A wardrobe filled with clothes is not necessarily a wardrobe filled with possibilities.
+
+Instead of purchasing individual pieces simply because they are attractive, consider how each garment will work with everything else you own.
+
+The following ten pieces offer a starting point.
+
+[[capsule]]
+
+These are suggestions rather than compulsory purchases. Adapt them to your lifestyle, religious preferences, climate and personal taste.
+
+[[photo:handbag]]
+
+## The Kenyan advantage: Discovering treasures in unexpected places
+
+There is something particularly satisfying about finding a beautifully constructed garment in an unexpected place.
+
+Kenya's second-hand clothing markets, including Gikomba and Toi Market, offer opportunities to discover interesting fabrics, classic silhouettes and distinctive accessories.
+
+The most discerning shopper is not necessarily the one with the largest budget. She is the one who knows what to look for.
+
+Examine the stitching. Check the lining. Inspect zips and buttons. Look for stains, worn areas and damaged seams.
+
+A second-hand jacket that requires minor alterations may offer more value than a new garment purchased purely because it is fashionable.
+
+Local tailors, dressmakers and artisans also provide opportunities to develop a wardrobe that feels genuinely individual.
+
+[[photo:designer]]
+
+## Elegance is not reserved for one body type
+
+[[shapes]]
+
+These styling approaches are optional tools, not rules about how a woman's body should look.
+
+Beautiful clothing should accommodate the body you have today rather than requiring you to change it.
+
+## Beauty: The finishing touches that make the difference
+
+A polished appearance extends beyond clothing. Hair, makeup, nails and fragrance contribute to the overall impression.
+
+But sophistication need not involve an elaborate beauty routine.
+
+Well-maintained natural hair, neatly styled braids, a beautifully fitted wig or a simple low bun can complement an elegant wardrobe.
+
+For makeup, consider a lightweight base, softly defined eyebrows, mascara and a lip colour that enhances your complexion. For evening occasions, a deeper burgundy or classic red lipstick can transform an otherwise understated outfit.
+
+Choose a fragrance that feels personal rather than one selected solely for its popularity.
+
+The objective is not perfection. It is harmony between the clothes you wear and the way you present yourself.
+
+## Five outfits for five occasions
+
+| Occasion | The IMMA Style recommendation |
+| --- | --- |
+| Sunday church service | Cream midi dress, structured handbag and delicate jewellery |
+| Business meeting | Charcoal trousers, ivory blouse and tailored blazer |
+| Weekend brunch | Straight-leg jeans, white shirt and tan loafers |
+| Evening dinner | Black midi dress, gold earrings and elegant heels |
+| Everyday errands | Wide-leg trousers, fitted cotton top and comfortable flats |
+
+[[photo:jewellery]]
+
+## The KSh10,000 wardrobe refresh
+
+Instead of spending your entire budget on one fashionable item, consider improving several aspects of your existing wardrobe.
+
+| Wardrobe improvement | Suggested budget |
+| --- | --- |
+| Tailoring existing clothes | KSh1,500 |
+| Quality second-hand blazer | KSh2,000 |
+| Classic blouse | KSh1,500 |
+| Versatile handbag | KSh2,000 |
+| Jewellery | KSh1,000 |
+| Shoe repairs and clothing maintenance | KSh1,000 |
+| Reserve for future purchases | KSh1,000 |
+| **Total** | **KSh10,000** |
+
+These figures are illustrative spending allocations, not verified current retail prices.
+
+## The final word: Elegance without permission
+
+Perhaps the greatest mistake women make when developing their personal style is believing that elegance belongs to somebody else.
+
+Someone younger. Someone wealthier. Someone with a different figure, a larger wardrobe or a more glamorous lifestyle.
+
+But personal style is not a privilege reserved for a particular generation or income bracket.
+
+It is the freedom to understand what suits you, to appreciate quality without worshipping price and to dress in a way that reflects your personality.
+
+There is no obligation to follow every fashion trend. No requirement to own expensive labels. No deadline by which you must become stylish.
+
+The most memorable woman in a room may not be wearing its most expensive outfit.
+
+She may simply be the woman who knows herself best.
+
+*Wear what feels authentic. Choose what lasts. Carry yourself with confidence.*
+
+**IMMA Style — The art of being beautifully yourself.**`,
+  sources: [
+    { name: "The Luxury Brands and Trends That Shaped Fashion This Year (Who What Wear Podcast: The 2026 Luxury Report)", publisher: "Who What Wear", date: "2026-11-25", url: "https://www.whowhatwear.com/living/who-what-wear-podcast-2026-luxury-report" },
+    { name: "If You Want a Chic, Timeless Capsule Wardrobe in 2026, Start With These 7 Pieces", publisher: "Who What Wear", note: "Updated 10 February 2026", url: "https://www.whowhatwear.com/fashion/shopping/2026-capsule-wardrobe" }
+  ],
+  editorialNote: "IMMA Style publishes original editorial guidance on fashion, beauty and personal style. The budget is an illustrative example, not a survey of current prices. Photographs are historical or illustrative, are credited with their source and licence, and do not show the outfits described."
+},
+
+  {
   title: "The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices",
   category: "IMMA Living",
   subcategory: "Family & Lifestyle",
