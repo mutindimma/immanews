@@ -438,3 +438,25 @@ body.home .sf-news { display: none; }
 }
 /* The hidden attribute always wins over component layout rules */
 [hidden] { display: none !important; }
+
+/* ---------- Public notices ticker (under the masthead; notices-ticker.js) ---------- */
+.pn-ticker { background: var(--navy); color: #E7E3DA; font: 500 .82rem/1.4 var(--font-ui); border-bottom: 1px solid var(--gold); }
+.pn-inner { display: flex; align-items: center; gap: 12px; min-height: 38px; }
+.pn-label { flex: none; background: var(--gold); color: var(--navy); font-weight: 700; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; text-decoration: none; }
+.pn-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.pn-move { display: flex; width: max-content; animation: pn-scroll var(--pn-dur, 60s) linear infinite; }
+.pn-track { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0 40px 0 0; white-space: nowrap; }
+.pn-track a { color: #fff; text-decoration: none; }
+.pn-track a:hover, .pn-track a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pn-track b { color: var(--gold); font-weight: 700; margin-right: 4px; }
+.pn-track span { color: #C9CED6; }
+.pn-ticker:hover .pn-move, .pn-ticker:focus-within .pn-move, .pn-paused .pn-move { animation-play-state: paused; }
+.pn-pause { flex: none; background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; width: 28px; height: 28px; font-size: .7rem; cursor: pointer; border-radius: 2px; }
+@keyframes pn-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .pn-move { animation: none; }
+  .pn-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .pn-track[aria-hidden="true"], .pn-pause { display: none; }
+}
+@media (max-width: 600px) { .pn-track span { display: none; } .pn-inner { gap: 8px; } }
+@media print { .pn-ticker { display: none !important; } }
