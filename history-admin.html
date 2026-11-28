@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today in History · Admin · IMMA News</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="advertise.css">
+  <link rel="stylesheet" href="series.css">
+  <link rel="stylesheet" href="history.css">
+  <style>
+    .ha-form { display: grid; gap: 14px; }
+    .ha-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .ha-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .85rem; }
+    .ha-form input, .ha-form select, .ha-form textarea { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--text); }
+    .ha-form textarea { min-height: 90px; resize: vertical; }
+    .ha-form textarea.tall { min-height: 220px; }
+    .ha-hint { font-weight: 400; color: var(--muted); font-size: .8rem; }
+    .ha-sec { border: 1px solid var(--line); padding: 14px; background: var(--soft); }
+    .ha-sec > header, .ha-ev > header { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+    .ha-ev { border: 1px dashed var(--line); background: var(--surface); padding: 12px; margin: 10px 0; }
+    .ha-ev details { margin-top: 8px; }
+    .ha-row-btns { display: flex; gap: 6px; margin-left: auto; }
+    .ha-row-btns button, .ha-small { font-size: .8rem; padding: 4px 10px; }
+    .ha-actions { display: flex; flex-wrap: wrap; gap: 10px; position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; border-top: 1px solid var(--line); }
+    .ha-table { width: 100%; border-collapse: collapse; }
+    .ha-table th, .ha-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .ha-badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: .06em; }
+    .ha-live { color: #1B7A47; } .ha-sched { color: #8a5a00; } .ha-draft { color: #5B6169; }
+    .ha-preview { background: #F4EBD9; padding: 18px; max-height: 70vh; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="logo" aria-label="IMMA News home"><img src="images/imma-news-emblem.png" alt=""><span class="logo-text"><b>IMMA</b><i>NEWS</i></span></a>
+      <div class="top-links">
+        <a href="history/today-in-history/">View Today in History</a>
+        <a href="ads-admin.html">Advertising admin</a>
+        <a href="resources-admin.html">Resource admin</a>
+        <a href="signin.html" data-auth-link>Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap dash">
+    <p class="account-loading" id="loading">Checking your access…</p>
+    <section class="card" id="denied" hidden><h1>Today in History admin</h1><p id="denied-msg" class="muted"></p></section>
+
+    <section id="dash" hidden>
+      <div class="dash-head">
+        <div><p class="kicker dark">IMMA Media · Admin · History &amp; Heritage</p><h1>Today in History</h1>
+          <p class="dash-sub">Prepare daily editions. Readers see an edition only when it is <b>Published</b> and its date has arrived in Nairobi. Drafts and future editions stay private.</p></div>
+        <button class="btn" type="button" id="new">New edition</button>
+      </div>
+      <div id="panel"></div>
+    </section>
+  </main>
+
+  <dialog class="dlg" id="dlg" style="max-width:900px;width:96vw"><div class="dlg-head"><h2 id="dlg-title">Preview</h2><button class="dlg-close" type="button" aria-label="Close" data-close>✕</button></div><div class="dlg-body" id="dlg-body"></div></dialog>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="ads-common.js"></script>
+  <script src="today-history.js"></script>
+  <script src="history-admin.js"></script>
+</body>
+</html>

@@ -638,20 +638,23 @@ write("/news/", listPage({
 })(NEWS_DIR);
 console.log(`story pages: ${stories.length}; section pages: ${sections.length + 1}`);
 
+// ---------- Today in History (History & Heritage daily editions) ----------
+const TIH = require(path.join(__dirname, "history_pages.js"))({ ROOT, SITE, head, topbar, FOOT, SCRIPTS, esc, json, ORG, ORG_ID, author, authorLd, authorBox, card, SERIES, problems });
+
 // ---------- Google News sitemap (last 48 hours only) ----------
 const cutoff = NOW.getTime() - 48 * 3600 * 1000;
 const fresh = stories.filter((s) => when(s.published || s.date) >= cutoff);
 fs.writeFileSync(path.join(ROOT, "news-sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Google News sitemap: stories published in the last 48 hours (built ${NOW.toISOString()}). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-${fresh.map((s) => `  <url>
-    <loc>${xml(SITE + U.storyPath(s))}</loc>
+${fresh.map((s) => ({ loc: SITE + U.storyPath(s), date: s.published || s.date, title: s.title })).concat(TIH.news.map((e) => ({ loc: SITE + "/history/today-in-history/" + e.slug + "/", date: e.edition_date, title: e.title }))).map((s) => `  <url>
+    <loc>${xml(s.loc)}</loc>
     <news:news>
       <news:publication>
         <news:name>IMMA News</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>${xml(iso(s.published || s.date))}</news:publication_date>
+      <news:publication_date>${xml(iso(s.date))}</news:publication_date>
       <news:title>${xml(s.title)}</news:title>
     </news:news>
   </url>`).join("\n")}
@@ -661,14 +664,14 @@ console.log(`news-sitemap.xml: ${fresh.length} story(ies) from the last 48 hours
 
 // ---------- sitemap.xml: replace /news/ entries, keep everything else ----------
 const SM = path.join(ROOT, "sitemap.xml");
-let sm = fs.readFileSync(SM, "utf8").replace(/\s*<url><loc>https:\/\/immanews\.com\/news\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
+let sm = fs.readFileSync(SM, "utf8").replace(/\s*<url><loc>https:\/\/immanews\.com\/(news|history\/today-in-history)\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
 for (const extra of ["/editorial-policy.html", "/fact-checking.html", "/masthead.html"]) {
   if (fs.existsSync(path.join(ROOT, extra)) && !sm.includes(`<loc>${SITE}${extra}</loc>`)) sm = sm.replace("</urlset>", `  <url><loc>${SITE}${extra}</loc></url>\n</urlset>`);
 }
 const latest = (list) => list.reduce((m, s) => ((s.updated || s.date) > m ? (s.updated || s.date) : m), "");
 const entries = [[`/news/`, latest(stories)], ...sections.map((c) => [`/news/${U.section(c)}/`, latest(stories.filter((s) => s.category === c))]),
-  ...stories.map((s) => [U.storyPath(s), s.updated || s.date])];
-sm = sm.replace(/\s*<\/urlset>\s*$/, "\n" + entries.map(([p, d]) => `  <url><loc>${SITE}${p}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+  ...stories.map((s) => [U.storyPath(s), s.updated || s.date]), ...(TIH.editions.length ? TIH.sitemap : [])];
+sm = sm.replace(/\s*<\/urlset>\s*$/, "\n" + entries.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n");
 fs.writeFileSync(SM, sm);
 console.log(`sitemap.xml: ${entries.length} news address(es)`);
 
@@ -709,6 +712,7 @@ const homeData = {
     image: s.image || "", thumb: U.resizable(s.image) ? img(s.image, 264, 176) : (s.image || ""), caption: s.caption || "", featured: !!s.featured,
     type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined })),
   series: SERIES.map((s) => ({ key: storyKey(s), title: s.title, url: s.url, date: s.date, summary: s.summary, image: s.image, edition: s.edition, series: true })),
+  history: TIH.latest ? { edition_date: TIH.latest.edition_date, edition_no: TIH.latest.edition_no, slug: TIH.latest.slug, title: TIH.latest.title, dek: TIH.latest.dek, sections: TIH.latest.sections } : null,
   resources
 };
 const home = HOME.render(homeData, {});
@@ -740,6 +744,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Latest news](${SITE}/news/): every story, newest first
 ${sections.map((c) => `- [${sectionName(c)}](${SITE}/news/${U.section(c)}/)`).join("\n")}
 - [Kenya at Your Fingertips](${SITE}/resources.html): guides to Kenyan public services, health and safety, transport and education
+- [Today in History](${SITE}/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
 ${stories.slice(0, 20).map((s) => `- [${s.title}](${SITE}${U.storyPath(s)}): ${s.description || s.summary}`).join("\n")}

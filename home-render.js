@@ -6,6 +6,7 @@
 (function (root) {
   "use strict";
   const U = typeof module === "object" && module.exports ? require("./story-url.js") : root.IMMA_URL;
+  const TIH = typeof module === "object" && module.exports ? require("./today-history.js") : root.IMMA_TIH;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shortDate = (d) => new Date(String(d).slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -16,7 +17,7 @@
     "made-in-kenya": { name: "Made in Kenya", dek: "Kenyan makers, founders and the things they build." },
     "weekend-edition": { name: "The Weekend Edition", dek: "Longer reads for slower days." }
   };
-  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "btbf", "living", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
+  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "btbf", "living", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
   const TYPES = { analysis: "Analysis", opinion: "Opinion", sponsored: "Sponsored", guide: "Guide", explainer: "Explainer" };
 
   // What kind of piece this is, so readers can tell news from analysis, opinion and paid content
@@ -90,6 +91,7 @@
       world: () => sectionBlock("world", "International", "/news/world/", inSec(["International"])),
       business: () => sectionBlock("business", "Business & Economy", "/news/business/", inSec(["Business"])),
       sports: () => sectionBlock("sports", "Sports", "/news/sports/", inSec(["Sports"]), { three: true }),
+      tih: () => TIH ? TIH.teaser(data.history || null) : "",
       btbf: () => {
         const ed = (data.series || [])[0];
         if (!ed) return "";
@@ -137,7 +139,7 @@
     });
 
     const order = (settings.order && settings.order.length ? settings.order.filter((k) => blocks[k]).concat(DEFAULT_ORDER.filter((k) => !(settings.order || []).includes(k))) : DEFAULT_ORDER);
-    const full = new Set(["btbf", "living"]);   // full-width bands
+    const full = new Set(["tih", "btbf", "living"]);   // full-width bands
     const parts = order.filter((k) => !hidden.has(k)).map((k) => [k, blocks[k]()]).filter(([, h]) => h);
 
     const leadHtml = `<section class="lead" data-section="lead" aria-label="Lead story">
