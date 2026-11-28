@@ -216,7 +216,7 @@ And when January arrives, may the memories of December bring warmth rather than 
     { name: "Fireworks Light Up Nairobi Skyline as Christmas Festivities Kick Off in Spectacular Fashion", publisher: "Pulse Kenya", date: "2026-11-22", url: "https://www.pulse.co.ke/story/fireworks-light-up-nairobi-skyline-as-christmas-festivities-kick-off-in-spectacular-fashion-2026112209484760336" },
     { name: "Giving Machine Initiative returns to Nairobi, offering Kenyans a new way to give this Christmas", publisher: "Citizen Digital", date: "2026-11-28", note: "Sponsored coverage", url: "https://citizen.digital/article/giving-machine-initiative-returns-to-nairobi-offering-kenyans-a-new-way-to-give-this-christmas-ad-n394721" }
   ],
-  editorialNote: "IMMA Living publishes original editorial content designed to inspire beautiful, practical and intentional living. The budget is an illustrative example, not financial advice. The photographs are illustrative and do not show the events described; they are used under their respective licences."
+  editorialNote: "IMMA Living publishes original editorial content designed to inspire beautiful, practical and intentional living. The budget is an illustrative example, not financial advice. The photographs are illustrative and do not show the events described; they are used under their respective licences. IMMA News has no commercial relationship with any of the organisations named in this feature and received no payment for mentioning them."
 },
 
   {
