@@ -20,7 +20,7 @@
     return s;
   }
   // Section names in addresses (short, stable, the words Kenyans search with)
-  const SECTIONS = { "International": "world", "History & Heritage": "history" };
+  const SECTIONS = { "International": "world", "History & Heritage": "history", "IMMA Living": "living" };
   const section = (category) => SECTIONS[category] || slugify(category) || "news";
   function storyPath(s) {
     if (s.url) return s.url;   // series editions and other stories with their own page

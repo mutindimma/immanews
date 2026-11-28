@@ -25,7 +25,30 @@
     "name": "IMMA News Editorial Desk",
     "jobTitle": "Newsroom, Nairobi",
     "bio": "Stories by the IMMA News Editorial Desk are researched and written by our Nairobi newsroom. Every report is checked against at least one credible, named source before publication, sources are listed at the end of the story, and errors are corrected openly.",
-    "knowsAbout": ["Kenyan current affairs", "Public health", "Kenyan food and nutrition", "Public services in Kenya"],
+    "knowsAbout": [
+      "Kenyan current affairs",
+      "Public health",
+      "Kenyan food and nutrition",
+      "Public services in Kenya"
+    ],
+    "sameAs": []
+  },
+  "living-desk": {
+    "type": "Organization",
+    "published": true,
+    "name": "IMMA Living Editorial Desk",
+    "jobTitle": "IMMA Living, Nairobi",
+    "bio": "IMMA Living is the lifestyle section of IMMA News, publishing original editorial ideas for beautiful, practical and intentional living every Saturday: homes and interiors, organisation, food, entertaining, gardening, wellness and family life.",
+    "knowsAbout": [
+      "Homes and interiors",
+      "Home organisation",
+      "Food and recipes",
+      "Entertaining",
+      "Gardening",
+      "Health and wellness",
+      "Family and lifestyle",
+      "Cleaning and home care"
+    ],
     "sameAs": []
   }
 }

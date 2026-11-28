@@ -22,7 +22,7 @@
   function navItems(sections) {
     const s = sections || [];
     const items = [["Home", "/"]];
-    const order = [["Kenya", "kenya"], ["Nairobi", "nairobi"], ["Politics", "politics"], ["World", "world"], ["Business", "business"], ["Sports", "sports"], ["Health", "health"], ["Travel", "travel"], ["Lifestyle", "lifestyle"], ["Opinion", "opinion"]];
+    const order = [["Kenya", "kenya"], ["Nairobi", "nairobi"], ["Politics", "politics"], ["World", "world"], ["Business", "business"], ["Sports", "sports"], ["Health", "health"], ["Travel", "travel"], ["Lifestyle", "lifestyle"], ["IMMA Living", "living"], ["Opinion", "opinion"]];
     order.forEach(([name, slug]) => { if (s.includes(slug)) items.push([name, `/news/${slug}/`]); });
     items.push(["History & Heritage", "/history/before-they-became-famous/"], ["Resource Centre", "/resources.html"], ["Business Directory", "/business-directory/"]);
     return items;

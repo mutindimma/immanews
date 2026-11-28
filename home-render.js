@@ -64,10 +64,11 @@
     const all = data.stories.map((s) => Object.assign({}, s, labels[s.key] ? { type: labels[s.key] } : {}))
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const byKey = (k) => all.find((s) => s.key === k);
-    const lead = byKey(settings.lead) || all.find((s) => s.featured) || all[0];
+    const newsOnly = all.filter((s) => s.category !== "IMMA Living");
+    const lead = byKey(settings.lead) || newsOnly.find((s) => s.featured) || newsOnly[0] || all[0];
     if (!lead) return { main: '<p class="empty">Stories will appear here soon.</p>', count: 0 };
     const featured = (settings.featured || []).map(byKey).filter((s) => s && s !== lead);
-    const support = featured.concat(all.filter((s) => s !== lead && !featured.includes(s))).slice(0, 3);
+    const support = featured.concat(newsOnly.filter((s) => s !== lead && !featured.includes(s))).slice(0, 3);
     const top = [lead, ...support];
     const rest = all.filter((s) => !top.includes(s));
     const latest = rest.slice(0, 5);
@@ -99,10 +100,11 @@
           <p class="byline">A weekly series, every Sunday</p></div></div></div></section>`;
       },
       living: () => {
-        const list = all.filter((s) => ["Health", "Travel", "Lifestyle"].includes(s.category) || s.feature === "imma-living").slice(0, 3);
+        const living = all.filter((s) => s.category === "IMMA Living");   // newest first: the latest is featured automatically
+        const list = living.concat(all.filter((s) => !living.includes(s) && (["Health", "Travel", "Lifestyle"].includes(s.category) || s.feature === "imma-living"))).slice(0, 3);
         if (!list.length) return "";
         return `<section class="living" data-section="living" aria-labelledby="h-living"><div class="wrap">
-          <div class="sec-head"><h2 id="h-living">IMMA Living</h2><a href="/news/health/">Health, food &amp; travel →</a></div>
+          <div class="sec-head"><h2 id="h-living">IMMA Living</h2><a href="${living.length ? "/news/living/" : "/news/health/"}">${living.length ? "All IMMA Living →" : "Health, food &amp; travel →"}</a></div>
           <div class="hsec--three"><div class="hsec-grid">${list.map((s) => story(s, { size: [600, 400], sizes: "(max-width: 820px) 100vw, 30vw" })).join("")}</div></div></div></section>`;
       },
       resources: () => {

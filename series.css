@@ -172,3 +172,82 @@ body.bf { background: var(--bf-paper); }
 .ab-links a { margin-right: 12px; }
 .ab-policy a, .ab-links a { color: var(--bf-gold); }
 @media (max-width: 560px) { .author-box { grid-template-columns: 1fr; } .ab-photo { width: 64px; height: 64px; } }
+
+/* =====================================================================
+   IMMA Living — lifestyle magazine pages (art--living, landing page)
+   ===================================================================== */
+.art--living, .lv-landing, .lv-topic, .lv-topics {
+  --lv-ivory: #F8F5EF; --lv-olive: #69725B; --lv-gold: #B8A078; --lv-ink: #292929; --lv-line: #E4DDD0;
+}
+:root[data-theme="dark"] .art--living, :root[data-theme="dark"] .lv-landing, :root[data-theme="dark"] .lv-topic { --lv-ivory: #16140f; --lv-ink: #EDE8DE; --lv-line: #3a352b; --lv-olive: #A9B394; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .art--living, :root:not([data-theme="light"]) .lv-landing, :root:not([data-theme="light"]) .lv-topic { --lv-ivory: #16140f; --lv-ink: #EDE8DE; --lv-line: #3a352b; --lv-olive: #A9B394; } }
+body.bf:has(.art--living), body.bf:has(.lv-landing) { background: #F8F5EF; }
+:root[data-theme="dark"] body.bf:has(.art--living), :root[data-theme="dark"] body.bf:has(.lv-landing) { background: #16140f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.bf:has(.art--living), :root:not([data-theme="light"]) body.bf:has(.lv-landing) { background: #16140f; } }
+.art--living { max-width: 760px; color: var(--lv-ink); }
+.art--living .bf-kicker, .art--living .bf-kicker a { color: var(--lv-olive); letter-spacing: .24em; }
+.art--living .bf-kicker i { color: var(--lv-gold); }
+.art--living .bf-head h1 { font-weight: 600; font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.08; letter-spacing: -.015em; color: var(--lv-ink); }
+.art--living .bf-dek { font-size: 1.24rem; color: var(--lv-ink); opacity: .8; max-width: 640px; }
+.art--living .bf-meta { border-color: var(--lv-line); }
+.art--living .bf-meta i { color: var(--lv-gold); }
+.art--living .art-hero { margin: 32px 0 40px; }
+@media (min-width: 1000px) { .art--living .art-hero { margin: 40px -120px 48px; } }
+.art--living .art-hero img { aspect-ratio: 3 / 2; object-fit: cover; border: 0; }
+.art--living figcaption { border-left: 1px solid var(--lv-gold); }
+.art--living .bf-cap { font-style: italic; color: var(--lv-ink); }
+.art--living .bf-credit { color: var(--lv-ink); opacity: .7; font-size: .76rem; letter-spacing: .01em; }
+.art--living .bf-credit a { color: inherit; }
+.art--living .bf-body { color: var(--lv-ink); font-size: 1.16rem; line-height: 1.85; }
+.art--living .bf-body h2 { text-align: left; font-weight: 600; font-size: clamp(1.45rem, 3vw, 1.85rem); margin: 2.4em 0 .7em; padding-top: 1.4em; border-top: 1px solid var(--lv-line); position: relative; color: var(--lv-ink); }
+.art--living .bf-body h2::before { content: ""; position: absolute; top: -1px; left: 0; width: 56px; height: 1px; background: var(--lv-gold); }
+.art--living .bf-body a { color: var(--lv-olive); }
+.art--living .lv-lede::first-letter { float: left; font-family: var(--bf-serif-head); font-weight: 600; font-size: 4.4em; line-height: .84; padding: 8px 12px 0 0; color: var(--lv-olive); }
+.lv-figure { margin: 2em 0; }
+.lv-figure img { width: 100%; height: auto; border: 0 !important; filter: none !important; }
+.lv-figure--portrait img { max-width: 520px; margin: 0 auto; }
+.art--living .art-tools { border-color: var(--lv-line); }
+.art--living .art-toc { background: transparent; border-color: var(--lv-line); }
+.art--living .bf-sources { border-top: 1px solid var(--lv-line); }
+.art--living .bf-sources h2 { font-weight: 600; }
+
+/* Colour palette cards: click a swatch to copy its HEX code */
+.lv-palettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.6em 0 .4em; }
+.lv-palette { background: var(--surface); border: 1px solid var(--lv-line); padding: 18px 18px 14px; }
+.lv-palette h3 { font-family: var(--bf-serif-head); font-weight: 600; font-size: 1.1rem; margin: 0 0 12px; color: var(--lv-ink); }
+.lv-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lv-swatch { display: grid; gap: 6px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: var(--lv-ink); }
+.lv-chip { display: block; aspect-ratio: 1 / 1; border: 1px solid rgba(0,0,0,.08); transition: transform .15s; }
+.lv-swatch:hover .lv-chip, .lv-swatch:focus-visible .lv-chip { transform: translateY(-2px); }
+.lv-swatch:focus-visible { outline: 2px solid var(--lv-gold); outline-offset: 3px; }
+.lv-swatch b { font: 600 .82rem var(--font-ui); }
+.lv-swatch code { font: 500 .76rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; opacity: .75; }
+.lv-swatch.copied code::after { content: " ✓ copied"; color: var(--lv-olive); font-family: var(--font-ui); }
+.lv-copy-status { min-height: 1.2em; font: 500 .85rem var(--font-ui); color: var(--lv-olive); margin: 0; }
+@media (max-width: 560px) { .lv-palettes { grid-template-columns: 1fr; } }
+
+/* Newsletter and back link at the end of an IMMA Living article */
+.lv-newsletter { margin: 40px 0 8px; padding: 26px; background: var(--surface); border: 1px solid var(--lv-line); border-top: 2px solid var(--lv-gold); }
+.lv-newsletter h2 { font-family: var(--bf-serif-head); font-weight: 600; font-size: 1.4rem; margin: 0 0 6px; color: var(--lv-ink); }
+.lv-newsletter p { margin: 0 0 14px; font-family: var(--bf-serif-body); }
+.lv-newsletter form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.lv-newsletter input[type=email] { padding: 11px 12px; border: 1px solid var(--lv-line); background: var(--surface); color: var(--text); }
+.lv-consent { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; font: 400 .8rem var(--font-ui); color: var(--muted); }
+.lv-newsletter .sf-status { grid-column: 1 / -1; margin: 0; font: 500 .85rem var(--font-ui); }
+.lv-back { margin: 18px 0 0; font: 600 .9rem var(--font-ui); }
+.lv-back a { color: var(--lv-olive); }
+@media (max-width: 560px) { .lv-newsletter form { grid-template-columns: 1fr; } }
+
+/* IMMA Living landing page */
+.lv-landing { padding: 8px 0 24px; }
+.lv-feature { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: center; color: var(--lv-ink); }
+.lv-feature-img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.lv-kicker { font: 700 .72rem var(--font-ui); letter-spacing: .24em; text-transform: uppercase; color: var(--lv-olive); margin: 0 0 10px; }
+.lv-feature h2 { font-family: var(--bf-serif-head); font-weight: 600; font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.1; margin: 0 0 14px; }
+.lv-feature h2 a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.lv-dek { font: italic 400 1.12rem/1.6 var(--bf-serif-body); margin: 0 0 12px; }
+.lv-meta { font: 500 .82rem var(--font-ui); opacity: .7; margin: 0 0 18px; }
+.lv-topic { font-family: var(--bf-serif-head); font-weight: 600; font-size: 1.4rem; text-align: left !important; border-top: 1px solid var(--lv-line); padding-top: 14px; }
+.lv-topics { font: 400 .88rem var(--font-ui); color: var(--muted); text-align: center; padding: 8px 0 24px; }
+@media (max-width: 820px) { .lv-feature { grid-template-columns: 1fr; gap: 18px; } }
+@media print { .lv-newsletter, .lv-back { display: none !important; } .lv-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.bf:has(.art--living) { background: #fff; } }

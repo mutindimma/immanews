@@ -65,9 +65,9 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="ut-bar">
     <div class="wrap ut-inner">
-      <span class="ut-date" data-today>Thursday, 26 November 2026</span>
+      <span class="ut-date" data-today>Saturday, 28 November 2026</span>
       <span class="ut-weather" data-weather-mini hidden></span>
-      <a class="ut-election" href="https://www.iebc.or.ke/" target="_blank" rel="noopener" title="Kenya General Election: Tuesday 10 August 2027 (IEBC)"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Elections 2027 <b data-election-days>257</b> <span data-election-label>days to go</span></a>
+      <a class="ut-election" href="https://www.iebc.or.ke/" target="_blank" rel="noopener" title="Kenya General Election: Tuesday 10 August 2027 (IEBC)"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Elections 2027 <b data-election-days>255</b> <span data-election-label>days to go</span></a>
       <span class="ut-links">
         <a href="/advertise.html">Advertise</a>
         <a href="#sf-newsletter" data-newsletter-link>Newsletter</a>
@@ -293,6 +293,8 @@
         (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copyLink) : Promise.reject()).then(function () { b.textContent = "Link copied"; }, function () { prompt("Copy this link:", b.dataset.copyLink); });
       });
     });
+    var nl = document.querySelector("[data-living-newsletter]");
+    if (nl) nl.addEventListener("submit", function (e) { e.preventDefault(); if (window.IMMA_NEWSLETTER && window.IMMA_NEWSLETTER.subscribe) window.IMMA_NEWSLETTER.subscribe(nl); });
     window.addEventListener("DOMContentLoaded", function () {
       var A = window.IMMA_AUTH, box = document.querySelector("[data-story-body]");
       if (!A || !A.configured || !box) return;

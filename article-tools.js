@@ -31,6 +31,20 @@
     try { localStorage.setItem("imma_text", String(size)); } catch (e) {}
   }));
 
+  // IMMA Living colour palettes: click a swatch to copy its HEX code
+  const status = document.querySelector(".lv-copy-status");
+  document.querySelectorAll("[data-hex]").forEach((b) => b.addEventListener("click", async () => {
+    const hex = b.dataset.hex;
+    let ok = false;
+    try { await navigator.clipboard.writeText(hex); ok = true; } catch (e) {
+      const t = document.createElement("textarea"); t.value = hex; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
+    }
+    document.querySelectorAll(".lv-swatch.copied").forEach((x) => x.classList.remove("copied"));
+    if (ok) { b.classList.add("copied"); if (status) status.textContent = b.querySelector("b").textContent + " (" + hex + ") copied."; }
+    else if (status) status.textContent = "Copy this colour code: " + hex;
+  }));
+
   // Print
   const pr = document.querySelector("[data-print]");
   if (pr) pr.addEventListener("click", () => print());

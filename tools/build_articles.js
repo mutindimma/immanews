@@ -182,7 +182,7 @@ function author(s) {
   const id = s.author && AUTHORS[s.author] && AUTHORS[s.author].published !== false ? s.author : "desk";
   if (s.author && id !== s.author) problems.push(`author "${s.author}" not found or not published (used the Editorial Desk): ${s.title}`);
   const a = AUTHORS[id];
-  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : `${SITE}/masthead.html#editorial-desk`;
+  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : `${SITE}/masthead.html#editorial-desk`;
   return { id, ...a, url };
 }
 function authorLd(a) {
@@ -316,7 +316,7 @@ function card(s, { eager = false } = {}) {
           </a>`;
 }
 function related(s) {
-  const same = stories.filter((o) => o !== s && o.category === s.category);
+  const same = stories.filter((o) => o !== s && o.category === s.category).sort((a, b) => (b.subcategory === s.subcategory) - (a.subcategory === s.subcategory));
   const other = stories.filter((o) => o !== s && o.category !== s.category);
   return [...same.slice(0, 3), ...other].slice(0, 4);
 }
@@ -336,6 +336,34 @@ function dirWidget(s) {
     <section class="wrap" data-bd-widget data-cats="${cats}" data-title="${esc(title)}" aria-label="${esc(title)}" hidden></section>`;
 }
 
+// ---------- IMMA Living: credited photographs and colour palettes ----------
+// A photograph: { image, alt, caption, credit, source, licence, licenceUrl, portrait }
+function creditLine(ph) {
+  if (!ph || !ph.credit) return "";
+  return `<span class="bf-credit">Photo: ${esc(ph.credit)}${ph.source ? `, <a href="${esc(ph.source)}" target="_blank" rel="noopener">original</a>` : ""}${ph.licence ? `. Licence: ${ph.licenceUrl ? `<a href="${esc(ph.licenceUrl)}" target="_blank" rel="noopener license">${esc(ph.licence)}</a>` : esc(ph.licence)}` : ""}.</span>`;
+}
+function photoFigure(ph) {
+  if (!ph || !ph.image) return "";
+  const src = U.resizable(ph.image) ? img(ph.image, 1200) : local(ph.image);
+  const set = U.isLocalSet(ph.image) ? ` srcset="${[480, 800, 1200, 1600].map((w) => esc(img(ph.image, w)) + " " + w + "w").join(", ")}" sizes="(max-width: 860px) 100vw, 760px"` : "";
+  return `<figure class="bf-figure lv-figure${ph.portrait ? " lv-figure--portrait" : ""}">
+        <img src="${esc(src)}"${set} alt="${esc(ph.alt || "")}" loading="lazy" decoding="async">
+        <figcaption>${ph.caption ? `<span class="bf-cap">${esc(ph.caption)}</span>` : ""}${creditLine(ph)}</figcaption>
+      </figure>`;
+}
+// A palette: { name, colours: [[name, "#RRGGBB"], ...] }; readers click a swatch to copy its code
+function paletteCards(list) {
+  if (!list || !list.length) return "";
+  return `<div class="lv-palettes" role="list">${list.map((p) => `
+        <div class="lv-palette" role="listitem">
+          <h3>${esc(p.name)}</h3>
+          <div class="lv-swatches">${p.colours.map(([n, hex]) => `<button type="button" class="lv-swatch" data-hex="${esc(hex)}" aria-label="Copy ${esc(n)} colour code ${esc(hex)}"><span class="lv-chip" style="background:${esc(hex)}"></span><b>${esc(n)}</b><code>${esc(hex)}</code></button>`).join("")}</div>
+        </div>`).join("")}
+      </div>
+      <p class="lv-copy-status" role="status" aria-live="polite"></p>`;
+}
+const isLivingTitle = (s) => s.category === "IMMA Living" && / \| IMMA Living$/.test(s.seoTitle || "");
+
 // ---------- story page ----------
 function storyPage(s) {
   const p = U.storyPath(s), url = SITE + p;
@@ -344,9 +372,10 @@ function storyPage(s) {
   const alt = altText(s);
   const desc = s.description || (s.summary.length > 155 ? s.summary.slice(0, 152).replace(/\s+\S*$/, "") + "…" : s.summary);
   const seo = s.seoTitle || s.title;
-  const title = (seo + " | IMMA News").length <= 60 ? seo + " | IMMA News" : seo;
+  const title = isLivingTitle(s) ? seo : (seo + " | IMMA News").length <= 60 ? seo + " | IMMA News" : seo;
   const published = iso(s.published || s.date), modified = iso(s.updated || s.published || s.date);
-  const isGuide = ["Health", "Travel"].includes(s.category);
+  const isLiving = s.category === "IMMA Living";
+  const isGuide = isLiving || ["Health", "Travel"].includes(s.category);
   const secUrl = `${SITE}/news/${U.section(s.category)}/`;
   const sources = s.sources && s.sources.length ? s.sources : s.source ? [{ name: s.source, url: s.sourceUrl }] : [];
   const minutes = Math.max(1, Math.round(words(s) / 220));
@@ -359,7 +388,8 @@ function storyPage(s) {
       description: desc, image: im.list, thumbnailUrl: im.resizable ? img(s.image, 480, 300) : im.src,
       datePublished: published, dateModified: modified,
       author: [authorLd(a)], publisher: { "@id": ORG_ID },
-      articleSection: s.category, inLanguage: "en-KE", wordCount: words(s), isAccessibleForFree: true,
+      articleSection: s.subcategory ? `${s.category}: ${s.subcategory}` : s.category, keywords: s.keywords && s.keywords.length ? s.keywords.join(", ") : undefined,
+      inLanguage: "en-KE", wordCount: words(s), isAccessibleForFree: true,
       locationCreated: { "@type": "Place", name: "Nairobi, Kenya" },
       citation: sources.filter((x) => x.url).map((x) => ({ "@type": "CreativeWork", name: x.name, url: x.url })),
       copyrightHolder: { "@id": ORG_ID }, copyrightYear: Number(s.date.slice(0, 4)) },
@@ -375,8 +405,13 @@ function storyPage(s) {
   <meta property="article:modified_time" content="${modified}">
   <meta property="article:section" content="${esc(s.category)}">
   <meta property="article:author" content="${esc(a.url)}">
-  <meta name="author" content="${esc(a.name)}">`;
+  <meta name="author" content="${esc(a.name)}">${s.keywords && s.keywords.length ? `
+  <meta name="keywords" content="${esc(s.keywords.join(", "))}">` : ""}`;
   let body = s.format === "markdown" ? markdown(s.body) : paragraphs(s.body, s.extraImages);
+  // IMMA Living blocks written into the text as [[palettes]] and [[photo:name]]
+  body = body.replace(/<p>\[\[palettes\]\]<\/p>/g, () => paletteCards(s.palettes))
+             .replace(/<p>\[\[photo:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => photoFigure((s.photos || {})[k]));
+  if (isLiving) body = body.replace("<p>", '<p class="lv-lede">');
   // Long guides get a table of contents (every main heading gets an address)
   const heads = [];
   body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => { const id = "s-" + (U.slugify(inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "and").replace(/&[a-z#0-9]+;/g, ""), 50) || heads.length + 1); heads.push([id, inner.replace(/<[^>]+>/g, "")]); return `<h2 id="${id}">${inner}</h2>`; });
@@ -394,13 +429,13 @@ function storyPage(s) {
     <nav class="bf-crumbs wrap" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">›</span>
       <a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a><span aria-hidden="true">›</span>
-      <span aria-current="page">${esc(s.seoTitle || s.title)}</span>
+      <span aria-current="page">${esc(s.title)}</span>
     </nav>
 
     <div class="read-progress" aria-hidden="true"></div>
-    <article class="bf-article art" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
+    <article class="bf-article art${isLiving ? " art--living" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
       <header class="bf-head">
-        <p class="bf-kicker"><a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a>${kind ? " " + kind : ""}</p>
+        <p class="bf-kicker"><a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
         <h1>${esc(s.title)}</h1>
         <p class="bf-dek">${esc(s.summary)}</p>
         <p class="bf-meta">By <a href="${esc(a.url.replace(SITE, ""))}" rel="author"><b>${esc(a.name)}</b></a> <i>·</i> <time datetime="${published}">${longDate(s.published || s.date)}</time>${s.updated && s.updated !== s.date ? ` <i>·</i> Updated <time datetime="${modified}">${longDate(s.updated)}</time>` : ""} <i>·</i> ${minutes} min read</p>
@@ -417,7 +452,7 @@ function storyPage(s) {
 
       <figure class="bf-figure art-hero">
         <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 860px) 100vw, 820px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""} fetchpriority="high" decoding="async">
-        ${s.caption || aiImage ? `<figcaption><span class="bf-cap">${aiImage && !/AI-generated|AI generated/i.test(s.caption || "") ? "AI-generated illustration. " : ""}${esc(s.caption || "")}</span></figcaption>` : ""}
+        ${s.caption || aiImage || s.imageCredit ? `<figcaption><span class="bf-cap">${aiImage && !/AI-generated|AI generated/i.test(s.caption || "") ? "AI-generated illustration. " : ""}${esc(s.caption || "")}</span>${creditLine(s.imageCredit)}</figcaption>` : ""}
       </figure>
 ${toc}
       <div class="bf-body" data-story-body>
@@ -433,18 +468,31 @@ ${toc}
       </div>
 ${sources.length ? `
       <section class="bf-sources" aria-labelledby="src-title">
-        <h2 id="src-title">Sources</h2>
+        <h2 id="src-title">${isLiving ? "Sources &amp; References" : "Sources"}</h2>
         <ol>${sources.map((x) => `
           <li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</li>`).join("")}
         </ol>
-        <p class="bf-note">${s.sources ? "Written for IMMA News using the sources above." : "Based on reporting by the source above. Written for IMMA News."} Spotted an error? <a href="/corrections.html">Tell us</a>.</p>
-      </section>` : ""}
+        <p class="bf-note">${s.editorialNote ? esc(s.editorialNote) : s.sources ? "Written for IMMA News using the sources above." : "Based on reporting by the source above. Written for IMMA News."} Spotted an error? <a href="/corrections.html">Tell us</a>.</p>
+      </section>` : ""}${isLiving ? `
+      <section class="lv-newsletter" aria-labelledby="lv-nl-h">
+        <h2 id="lv-nl-h">IMMA Living, every Saturday</h2>
+        <p>New ideas for beautiful, practical and intentional living, in the IMMA News newsletter.</p>
+        <form data-living-newsletter novalidate>
+          <label class="sr-only" for="lv-email">Email address</label>
+          <input id="lv-email" type="email" name="email" required autocomplete="email" placeholder="Your email address">
+          <button class="btn" type="submit">Subscribe</button>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <label class="lv-consent"><input type="checkbox" name="consent" required> I agree to receive the IMMA News newsletter and accept the <a href="/privacy.html#newsletter">Privacy Policy</a>.</label>
+          <p class="sf-status" role="status"></p>
+        </form>
+      </section>
+      <p class="lv-back"><a href="/news/living/">← Back to IMMA Living</a></p>` : ""}
 ${authorBox(a)}
     </article>
 ${dirWidget(s)}
 
     <aside class="bf-more wrap" aria-labelledby="more-title">
-      <h2 id="more-title">More from IMMA News</h2>
+      <h2 id="more-title">${isLiving ? "More from IMMA Living" : "More from IMMA News"}</h2>
       <div class="bf-more-list">${related(s).map((o) => card(o)).join("")}
       </div>
       <p class="art-all"><a href="/news/${U.section(s.category)}/">All ${esc(sectionName(s.category))} stories →</a></p>
@@ -459,6 +507,8 @@ ${dirWidget(s)}
         (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copyLink) : Promise.reject()).then(function () { b.textContent = "Link copied"; }, function () { prompt("Copy this link:", b.dataset.copyLink); });
       });
     });
+    var nl = document.querySelector("[data-living-newsletter]");
+    if (nl) nl.addEventListener("submit", function (e) { e.preventDefault(); if (window.IMMA_NEWSLETTER && window.IMMA_NEWSLETTER.subscribe) window.IMMA_NEWSLETTER.subscribe(nl); });
     window.addEventListener("DOMContentLoaded", function () {
       var A = window.IMMA_AUTH, box = document.querySelector("[data-story-body]");
       if (!A || !A.configured || !box) return;
@@ -476,8 +526,24 @@ const SECTION_SEO = {
   world: ["World News for Kenyan Readers | IMMA News", "International news that matters in Kenya: global business, science, space, courts and diplomacy, explained by IMMA News in Nairobi."],
   sports: ["Kenya Sports News: Athletics, Rugby, Football | IMMA News", "Kenyan sports news: athletics and cross-country, Kenya Cup rugby, Premier League football and Kenyan athletes competing at home and abroad."],
   health: ["Health Guides for Kenyans | IMMA News", "Practical health and nutrition guides for Kenyans: healthy weight, high-protein Kenyan meals and how to get safe medical care in Kenya."],
+  living: ["IMMA Living: Homes, Food & Lifestyle in Kenya | IMMA News", "IMMA Living: ideas for beautiful, practical and intentional living in Kenya, from homes and interiors to food, gardening and wellness. New every Saturday."],
   travel: ["Kenya Travel & Passport Guides | IMMA News", "Step-by-step Kenyan travel guides: passports, eCitizen applications, fees and requirements, explained clearly by IMMA News."]
 };
+const LIVING_TOPICS = ["Homes & Interiors", "Home Organisation", "Food & Recipes", "Entertaining", "Gardening", "Health & Wellness", "Family & Lifestyle", "Cleaning & Home Care"];
+function livingFeature(s) {
+  const pic = U.resizable(s.image) ? img(s.image, 1200, 800) : local(s.image);
+  const set = U.resizable(s.image) ? ` srcset="${[800, 1200, 1600].map((w) => esc(img(s.image, w, Math.round(w * 2 / 3))) + " " + w + "w").join(", ")}" sizes="(max-width: 860px) 100vw, 60vw"` : "";
+  return `<article class="lv-feature">
+      <a class="lv-feature-img" href="${esc(U.storyPath(s))}" tabindex="-1" aria-hidden="true"><img src="${esc(pic)}"${set} alt="" width="1200" height="800" fetchpriority="high" decoding="async"></a>
+      <div class="lv-feature-text">
+        <p class="lv-kicker">Latest · ${esc(s.subcategory || "IMMA Living")}</p>
+        <h2><a href="${esc(U.storyPath(s))}">${esc(s.title)}</a></h2>
+        <p class="lv-dek">${esc(s.summary)}</p>
+        <p class="lv-meta"><time datetime="${esc(s.date)}">${esc(longDate(s.date))}</time> · ${Math.max(1, Math.round(words(s) / 220))} min read</p>
+        <a class="btn" href="${esc(U.storyPath(s))}">Read the article</a>
+      </div>
+    </article>`;
+}
 function listPage({ p, h1, intro, list, seo, crumbs }) {
   const url = SITE + p;
   const [title, desc] = seo;
@@ -497,10 +563,15 @@ function listPage({ p, h1, intro, list, seo, crumbs }) {
       <h1>${esc(h1)}</h1>
       <p class="bf-intro">${esc(intro)}</p>
     </header>
-    <section class="bf-more wrap art-list" aria-label="${esc(h1)}">
+    ${p === "/news/living/" && list.length ? `<section class="wrap lv-landing" aria-label="Latest from IMMA Living">${livingFeature(list[0])}</section>
+    ${LIVING_TOPICS.map((t) => [t, list.slice(1).filter((s) => s.subcategory === t)]).filter(([, l]) => l.length).map(([t, l]) => `<section class="bf-more wrap art-list" aria-labelledby="t-${U.slugify(t)}">
+      <h2 id="t-${U.slugify(t)}" class="lv-topic">${esc(t)}</h2>
+      <div class="bf-more-list">${l.map((s) => card(s)).join("")}</div>
+    </section>`).join("")}
+    <p class="wrap lv-topics"><b>IMMA Living covers:</b> ${LIVING_TOPICS.map(esc).join(" · ")}. New articles every Saturday.</p>` : `<section class="bf-more wrap art-list" aria-label="${esc(h1)}">
       <div class="bf-more-list">${list.map((s, i) => card(s, { eager: i === 0 })).join("")}
       </div>
-    </section>
+    </section>`}
     <nav class="wrap art-sections" aria-label="Other sections">
       <h2>Browse by section</h2>
       <p>${sections.map((c) => `<a class="chip" href="/news/${U.section(c)}/">${esc(sectionName(c))}</a>`).join(" ")}</p>
@@ -527,6 +598,12 @@ function write(rel, html) {
 for (const s of stories) write(U.storyPath(s), storyPage(s));
 for (const c of sections) {
   const sec = U.section(c), name = sectionName(c);
+  if (sec === "living") {
+    write(`/news/living/`, listPage({ p: `/news/living/`, h1: "IMMA Living", list: stories.filter((s) => s.category === c),
+      intro: "Ideas for beautiful, practical and intentional living: homes and interiors, organisation, food, entertaining, gardening, wellness and family life. New every Saturday.",
+      seo: SECTION_SEO.living, crumbs: [["Home", "/"], ["IMMA Living", "/news/living/"]] }));
+    continue;
+  }
   const list = stories.filter((s) => s.category === c);
   write(`/news/${sec}/`, listPage({
     p: `/news/${sec}/`, h1: `${name} News`, list,
