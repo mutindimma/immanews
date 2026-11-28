@@ -17,7 +17,7 @@
     "made-in-kenya": { name: "Made in Kenya", dek: "Kenyan makers, founders and the things they build." },
     "weekend-edition": { name: "The Weekend Edition", dek: "Longer reads for slower days." }
   };
-  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "btbf", "living", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
+  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
   const TYPES = { analysis: "Analysis", opinion: "Opinion", sponsored: "Sponsored", guide: "Guide", explainer: "Explainer" };
 
   // What kind of piece this is, so readers can tell news from analysis, opinion and paid content
@@ -65,7 +65,7 @@
     const all = data.stories.map((s) => Object.assign({}, s, labels[s.key] ? { type: labels[s.key] } : {}))
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const byKey = (k) => all.find((s) => s.key === k);
-    const newsOnly = all.filter((s) => s.category !== "IMMA Living");
+    const newsOnly = all.filter((s) => s.category !== "IMMA Living" && s.category !== "IMMA Style");   // magazine sections have their own bands
     const lead = byKey(settings.lead) || newsOnly.find((s) => s.featured) || newsOnly[0] || all[0];
     if (!lead) return { main: '<p class="empty">Stories will appear here soon.</p>', count: 0 };
     const featured = (settings.featured || []).map(byKey).filter((s) => s && s !== lead);
@@ -109,6 +109,21 @@
           <div class="sec-head"><h2 id="h-living">IMMA Living</h2><a href="${living.length ? "/news/living/" : "/news/health/"}">${living.length ? "All IMMA Living →" : "Health, food &amp; travel →"}</a></div>
           <div class="hsec--three"><div class="hsec-grid">${list.map((s) => story(s, { size: [600, 400], sizes: "(max-width: 820px) 100vw, 30vw" })).join("")}</div></div></div></section>`;
       },
+      style: () => {
+        const list = all.filter((s) => s.category === "IMMA Style");   // newest first: the latest edition is featured automatically
+        if (!list.length) return "";
+        const ed = list[0], more = list.slice(1, 4);
+        return `<section class="sty-band" data-section="style" aria-labelledby="h-style"><div class="wrap">
+          <div class="sty-band-mast"><h2 id="h-style" class="sty-wordmark">IMMA <span>STYLE</span></h2><p>The art of being beautifully yourself.</p></div>
+          <div class="sty-band-grid">
+            <a class="sty-band-img" href="${esc(ed.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(ed, 800, 600))}" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+            <div class="sty-band-text"><p class="sty-kicker">${esc(ed.subcategory || "IMMA Style")}${ed.edition ? ` · Edition ${esc(ed.edition)}` : ""}</p>
+              <h3><a href="${esc(ed.url)}">${esc(ed.title)}</a></h3><p class="dek">${esc(ed.summary)}</p>
+              <a class="sty-link" href="${esc(ed.url)}">Read the feature</a> <a class="sty-link sty-link--quiet" href="/news/style/">The magazine →</a></div>
+          </div>
+          ${more.length ? `<ol class="sty-band-more">${more.map((s) => `<li><small>${esc(s.subcategory || "IMMA Style")}</small><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join("")}</ol>` : ""}
+        </div></section>`;
+      },
       resources: () => {
         const cats = (data.resources || []).filter((c) => c.ready).slice(0, 6);
         if (!cats.length) return "";
@@ -139,7 +154,7 @@
     });
 
     const order = (settings.order && settings.order.length ? settings.order.filter((k) => blocks[k]).concat(DEFAULT_ORDER.filter((k) => !(settings.order || []).includes(k))) : DEFAULT_ORDER);
-    const full = new Set(["tih", "btbf", "living"]);   // full-width bands
+    const full = new Set(["tih", "btbf", "living", "style"]);   // full-width bands
     const parts = order.filter((k) => !hidden.has(k)).map((k) => [k, blocks[k]()]).filter(([, h]) => h);
 
     const leadHtml = `<section class="lead" data-section="lead" aria-label="Lead story">

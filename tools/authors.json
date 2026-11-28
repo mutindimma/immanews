@@ -50,5 +50,19 @@
       "Cleaning and home care"
     ],
     "sameAs": []
+  },
+  "style-desk": {
+    "type": "Organization",
+    "published": true,
+    "name": "IMMA Style Editorial Desk",
+    "jobTitle": "IMMA Style, Nairobi",
+    "bio": "IMMA Style is the fashion and beauty magazine of IMMA News, publishing original editorial guidance every Wednesday on timeless wardrobes, beauty, hair and African design.",
+    "knowsAbout": [
+      "Fashion",
+      "Beauty",
+      "Hair care",
+      "African design",
+      "Personal style"
+    ]
   }
 }

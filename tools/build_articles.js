@@ -190,7 +190,7 @@ function author(s) {
   const id = s.author && AUTHORS[s.author] && AUTHORS[s.author].published !== false ? s.author : "desk";
   if (s.author && id !== s.author) problems.push(`author "${s.author}" not found or not published (used the Editorial Desk): ${s.title}`);
   const a = AUTHORS[id];
-  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : `${SITE}/masthead.html#editorial-desk`;
+  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : `${SITE}/masthead.html#editorial-desk`;
   return { id, ...a, url };
 }
 function authorLd(a) {
@@ -364,11 +364,28 @@ function paletteCards(list) {
   if (!list || !list.length) return "";
   return `<div class="lv-palettes" role="list">${list.map((p) => `
         <div class="lv-palette" role="listitem">
-          <h3>${esc(p.name)}</h3>
+          <h3>${esc(p.name)}</h3>${p.note ? `<p class="lv-palette-note">${esc(p.note)}</p>` : ""}
           <div class="lv-swatches">${p.colours.map(([n, hex]) => `<button type="button" class="lv-swatch" data-hex="${esc(hex)}" aria-label="Copy ${esc(n)} colour code ${esc(hex)}"><span class="lv-chip" style="background:${esc(hex)}"></span><b>${esc(n)}</b><code>${esc(hex)}</code></button>`).join("")}</div>
         </div>`).join("")}
       </div>
       <p class="lv-copy-status" role="status" aria-live="polite"></p>`;
+}
+// ---------- IMMA Style: capsule wardrobe, body-shape cards, typographic cover ----------
+function capsuleGrid(list) {
+  if (!list || !list.length) return "";
+  return `<ol class="sty-capsule">${list.map((x, i) => `<li><span class="sty-num">${String(i + 1).padStart(2, "0")}</span><b>${esc(x)}</b></li>`).join("")}</ol>`;
+}
+function shapeCards(list) {
+  if (!list || !list.length) return "";
+  return `<div class="sty-shapes">${list.map((x) => `<div class="sty-shape"><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div>`;
+}
+function styleCover(s) {
+  return `<div class="sty-cover" role="img" aria-label="${esc(s.title)}">
+        <p class="sty-cover-mast">IMMA <span>STYLE</span></p>
+        <p class="sty-cover-issue">${esc(s.subcategory || "")}${s.edition ? ` · Edition ${esc(s.edition)}` : ""} · ${esc(longDate(s.date))}</p>
+        <p class="sty-cover-line">${esc(s.coverLine || s.title)}</p>
+        <p class="sty-cover-tag">The art of being beautifully yourself.</p>
+      </div>`;
 }
 const isLivingTitle = (s) => s.category === "IMMA Living" && / \| IMMA Living$/.test(s.seoTitle || "");
 
@@ -382,7 +399,8 @@ function storyPage(s) {
   const seo = s.seoTitle || s.title;
   const title = isLivingTitle(s) ? seo : (seo + " | IMMA News").length <= 60 ? seo + " | IMMA News" : seo;
   const published = iso(s.published || s.date), modified = iso(s.updated || s.published || s.date);
-  const isLiving = s.category === "IMMA Living";
+  const isStyle = s.category === "IMMA Style";
+  const isLiving = s.category === "IMMA Living" || isStyle;   // IMMA Style shares the magazine article features
   const isGuide = isLiving || ["Health", "Travel"].includes(s.category);
   const secUrl = `${SITE}/news/${U.section(s.category)}/`;
   const sources = s.sources && s.sources.length ? s.sources : s.source ? [{ name: s.source, url: s.sourceUrl }] : [];
@@ -409,7 +427,7 @@ function storyPage(s) {
   const heroSrc = im.resizable ? img(s.image, 1600, 900) : local(s.image) || "/images/og-image.png";
   const heroSet = im.resizable ? `${img(s.image, 800, 450)} 800w, ${img(s.image, 1200, 675)} 1200w, ${img(s.image, 1600, 900)} 1600w` : "";
   const preload = im.resizable ? `<link rel="preload" as="image" href="${esc(heroSrc)}" imagesrcset="${esc(heroSet)}" imagesizes="(max-width: 860px) 100vw, 820px" fetchpriority="high">` : "";
-  const meta = `<meta property="article:published_time" content="${published}">
+  const meta = (isStyle ? `<link rel="stylesheet" href="/imma-style.css">\n  ` : "") + `<meta property="article:published_time" content="${published}">
   <meta property="article:modified_time" content="${modified}">
   <meta property="article:section" content="${esc(s.category)}">
   <meta property="article:author" content="${esc(a.url)}">
@@ -418,7 +436,9 @@ function storyPage(s) {
   let body = s.format === "markdown" ? markdown(s.body) : paragraphs(s.body, s.extraImages);
   // IMMA Living blocks written into the text as [[palettes]] and [[photo:name]]
   body = body.replace(/<p>\[\[palettes\]\]<\/p>/g, () => paletteCards(s.palettes))
-             .replace(/<p>\[\[photo:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => photoFigure((s.photos || {})[k]));
+             .replace(/<p>\[\[photo:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => photoFigure((s.photos || {})[k]))
+             .replace(/<p>\[\[capsule\]\]<\/p>/g, () => capsuleGrid(s.capsule))
+             .replace(/<p>\[\[shapes\]\]<\/p>/g, () => shapeCards(s.shapes));
   if (isLiving) body = body.replace("<p>", '<p class="lv-lede">');
   // Long guides get a table of contents (every main heading gets an address)
   const heads = [];
@@ -441,9 +461,9 @@ function storyPage(s) {
     </nav>
 
     <div class="read-progress" aria-hidden="true"></div>
-    <article class="bf-article art${isLiving ? " art--living" : ""}${s.accent === "festive" ? " art--festive" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
+    <article class="bf-article art${isStyle ? " art--style" : isLiving ? " art--living" : ""}${s.accent === "festive" ? " art--festive" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
       <header class="bf-head">
-        <p class="bf-kicker"><a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
+        <p class="bf-kicker"><a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${s.edition ? ` <i>·</i> Edition ${esc(s.edition)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
         <h1>${esc(s.title)}</h1>
         <p class="bf-dek">${esc(s.summary)}</p>
         <p class="bf-meta">By <a href="${esc(a.url.replace(SITE, ""))}" rel="author"><b>${esc(a.name)}</b></a> <i>·</i> <time datetime="${published}">${longDate(s.published || s.date)}</time>${s.updated && s.updated !== s.date ? ` <i>·</i> Updated <time datetime="${modified}">${longDate(s.updated)}</time>` : ""} <i>·</i> ${minutes} min read</p>
@@ -458,10 +478,10 @@ function storyPage(s) {
         </div>
       </header>
 
-      <figure class="bf-figure art-hero">
+      ${s.coverStyle === "type" ? styleCover(s) : `<figure class="bf-figure art-hero">
         <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 860px) 100vw, 820px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""} fetchpriority="high" decoding="async">
         ${s.caption || aiImage || s.imageCredit ? `<figcaption><span class="bf-cap">${aiImage && !/AI-generated|AI generated/i.test(s.caption || "") ? "AI-generated illustration. " : ""}${esc(s.caption || "")}</span>${creditLine(s.imageCredit)}</figcaption>` : ""}
-      </figure>
+      </figure>`}
 ${toc}
       <div class="bf-body" data-story-body>
       ${body}
@@ -476,16 +496,16 @@ ${toc}
       </div>
 ${sources.length || (isLiving && s.editorialNote) ? `
       <section class="bf-sources" aria-labelledby="src-title">
-        <h2 id="src-title">${isLiving ? "Sources &amp; References" : "Sources"}</h2>
-        ${sources.length ? "" : '<p class="bf-note">This article is original IMMA Living editorial guidance and does not draw on outside research.</p>'}
+        <h2 id="src-title">${isStyle ? "Editorial references" : isLiving ? "Sources &amp; References" : "Sources"}</h2>
+        ${sources.length ? "" : `<p class="bf-note">This article is original ${isStyle ? "IMMA Style" : "IMMA Living"} editorial guidance and does not draw on outside research.</p>`}
         <ol>${sources.map((x) => `
           <li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}${x.publisher || x.date ? ` <span class="src-meta">${esc([x.publisher, x.date ? longDate(x.date) : ""].filter(Boolean).join(", "))}</span>` : ""}${x.note ? ` <span class="src-tag">${esc(x.note)}</span>` : ""}</li>`).join("")}
         </ol>
         <p class="bf-note">${s.editorialNote ? esc(s.editorialNote) : s.sources ? "Written for IMMA News using the sources above." : "Based on reporting by the source above. Written for IMMA News."} Spotted an error? <a href="/corrections.html">Tell us</a>.</p>
       </section>` : ""}${isLiving ? `
       <section class="lv-newsletter" aria-labelledby="lv-nl-h">
-        <h2 id="lv-nl-h">IMMA Living, every Saturday</h2>
-        <p>New ideas for beautiful, practical and intentional living, in the IMMA News newsletter.</p>
+        <h2 id="lv-nl-h">${isStyle ? "IMMA Style, every Wednesday" : "IMMA Living, every Saturday"}</h2>
+        <p>${isStyle ? "Fashion, beauty and the art of being beautifully yourself, in the IMMA News newsletter." : "New ideas for beautiful, practical and intentional living, in the IMMA News newsletter."}</p>
         <form data-living-newsletter novalidate>
           <label class="sr-only" for="lv-email">Email address</label>
           <input id="lv-email" type="email" name="email" required autocomplete="email" placeholder="Your email address">
@@ -495,13 +515,13 @@ ${sources.length || (isLiving && s.editorialNote) ? `
           <p class="sf-status" role="status"></p>
         </form>
       </section>
-      <p class="lv-back"><a href="/news/living/">← Back to IMMA Living</a></p>` : ""}
+      <p class="lv-back"><a href="/news/${isStyle ? "style" : "living"}/">← Back to ${isStyle ? "IMMA Style" : "IMMA Living"}</a></p>` : ""}
 ${authorBox(a)}
     </article>
 ${dirWidget(s)}
 
     <aside class="bf-more wrap" aria-labelledby="more-title">
-      <h2 id="more-title">${isLiving && related(s).some((o) => o.category === "IMMA Living") ? "More from IMMA Living" : "More from IMMA News"}</h2>
+      <h2 id="more-title">${isLiving && related(s).some((o) => o.category === s.category) ? "More from " + esc(s.category) : "More from IMMA News"}</h2>
       <div class="bf-more-list">${related(s).map((o) => card(o)).join("")}
       </div>
       <p class="art-all"><a href="/news/${U.section(s.category)}/">All ${esc(sectionName(s.category))} stories →</a></p>
@@ -536,6 +556,7 @@ const SECTION_SEO = {
   sports: ["Kenya Sports News: Athletics, Rugby, Football | IMMA News", "Kenyan sports news: athletics and cross-country, Kenya Cup rugby, Premier League football and Kenyan athletes competing at home and abroad."],
   health: ["Health Guides for Kenyans | IMMA News", "Practical health and nutrition guides for Kenyans: healthy weight, high-protein Kenyan meals and how to get safe medical care in Kenya."],
   living: ["IMMA Living: Homes, Food & Lifestyle in Kenya | IMMA News", "IMMA Living: ideas for beautiful, practical and intentional living in Kenya, from homes and interiors to food, gardening and wellness. New every Saturday."],
+  style: ["IMMA Style: Fashion & Beauty for Kenyan Women | IMMA News", "IMMA Style, the fashion and beauty magazine of IMMA News: timeless wardrobes, beauty, hair and African design for Kenyan women. New every Wednesday."],
   travel: ["Kenya Travel & Passport Guides | IMMA News", "Step-by-step Kenyan travel guides: passports, eCitizen applications, fees and requirements, explained clearly by IMMA News."]
 };
 const LIVING_TOPICS = ["Homes & Interiors", "Home Organisation", "Food & Recipes", "Entertaining", "Gardening", "Health & Wellness", "Family & Lifestyle", "Cleaning & Home Care"];
@@ -553,6 +574,31 @@ function livingFeature(s) {
       </div>
     </article>`;
 }
+const STYLE_TOPICS = [["The Fashion Edit", "Wardrobes, tailoring and timeless style"], ["The Beauty Edit", "Skin, make-up and fragrance"], ["The Hair Edit", "Natural hair, braids, wigs and care"],
+  ["Style at Every Age", "Elegance for every decade"], ["Made in Africa", "African designers, makers and textiles"], ["The Style List", "Considered edits and essentials"]];
+function styleLanding(list) {
+  const ed = list[0];
+  return `<section class="wrap sty-landing" aria-label="IMMA Style">
+      ${ed ? `<article class="sty-feature">
+        <a class="sty-feature-cover" href="${esc(U.storyPath(ed))}" aria-hidden="true" tabindex="-1">${ed.coverStyle === "type" ? `<span class="sty-cover sty-cover--small"><span class="sty-cover-mast">IMMA <span>STYLE</span></span><span class="sty-cover-line">${esc(ed.coverLine || ed.title)}</span></span>` : `<img src="${esc(U.resizable(ed.image) ? img(ed.image, 1200) : local(ed.image))}" alt="" loading="eager" decoding="async">`}</a>
+        <div class="sty-feature-text">
+          <p class="sty-kicker">The latest edition · ${esc(ed.subcategory || "")}${ed.edition ? ` · Edition ${esc(ed.edition)}` : ""}</p>
+          <h2><a href="${esc(U.storyPath(ed))}">${esc(ed.title)}</a></h2>
+          <p class="sty-dek">${esc(ed.summary)}</p>
+          <p class="sty-meta"><time datetime="${esc(ed.date)}">${esc(longDate(ed.date))}</time> · ${Math.max(1, Math.round(words(ed) / 220))} min read</p>
+          <a class="sty-link" href="${esc(U.storyPath(ed))}">Read the feature</a>
+        </div>
+      </article>` : `<p class="sty-empty">The first edition of IMMA Style is coming soon.</p>`}
+    </section>
+    <section class="wrap sty-cats" aria-labelledby="sty-cats-h">
+      <h2 id="sty-cats-h" class="sty-h">The editorial categories</h2>
+      <ul>${STYLE_TOPICS.map(([t, d]) => { const n = list.filter((s) => s.subcategory === t).length; return `<li><b>${esc(t)}</b><span>${esc(d)}</span><small>${n ? `${n} ${n === 1 ? "feature" : "features"}` : "Coming soon"}</small></li>`; }).join("")}</ul>
+    </section>
+    ${list.length > 1 ? `<section class="bf-more wrap art-list" aria-labelledby="sty-prev-h">
+      <h2 id="sty-prev-h" class="sty-h">Previous editions</h2>
+      <div class="bf-more-list">${list.slice(1).map((s) => card(s)).join("")}</div>
+    </section>` : ""}`;
+}
 function listPage({ p, h1, intro, list, seo, crumbs }) {
   const url = SITE + p;
   const [title, desc] = seo;
@@ -562,7 +608,7 @@ function listPage({ p, h1, intro, list, seo, crumbs }) {
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) }];
   const first = list[0];
   const preload = first && U.resizable(first.image) ? `<link rel="preload" as="image" href="${esc(img(first.image, 480, 300))}" imagesrcset="${esc(img(first.image, 480, 300))} 480w, ${esc(img(first.image, 800, 500))} 800w" imagesizes="(max-width: 700px) 40vw, 260px">` : "";
-  return head({ title, description: desc, url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld, preload }) + topbar() + `
+  return head({ title, description: desc, url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld, preload, extra: p === "/news/style/" ? { meta: '<link rel="stylesheet" href="/imma-style.css">' } : "" }) + topbar() + `
 
   <main class="bf-page" id="main">
     <nav class="bf-crumbs wrap" aria-label="Breadcrumb">
@@ -572,7 +618,7 @@ function listPage({ p, h1, intro, list, seo, crumbs }) {
       <h1>${esc(h1)}</h1>
       <p class="bf-intro">${esc(intro)}</p>
     </header>
-    ${p === "/news/living/" && list.length ? `<section class="wrap lv-landing" aria-label="Latest from IMMA Living">${livingFeature(list[0])}</section>
+    ${p === "/news/style/" ? styleLanding(list) : p === "/news/living/" && list.length ? `<section class="wrap lv-landing" aria-label="Latest from IMMA Living">${livingFeature(list[0])}</section>
     ${LIVING_TOPICS.map((t) => [t, list.slice(1).filter((s) => s.subcategory === t)]).filter(([, l]) => l.length).map(([t, l]) => `<section class="bf-more wrap art-list" aria-labelledby="t-${U.slugify(t)}">
       <h2 id="t-${U.slugify(t)}" class="lv-topic">${esc(t)}</h2>
       <div class="bf-more-list">${l.map((s) => card(s)).join("")}</div>
@@ -607,6 +653,12 @@ function write(rel, html) {
 for (const s of stories) write(U.storyPath(s), storyPage(s));
 for (const c of sections) {
   const sec = U.section(c), name = sectionName(c);
+  if (sec === "style") {
+    write(`/news/style/`, listPage({ p: `/news/style/`, h1: "IMMA Style", list: stories.filter((s) => s.category === c),
+      intro: "The art of being beautifully yourself. Fashion, beauty, hair and African design, with timeless wardrobes for every age and budget. New every Wednesday.",
+      seo: SECTION_SEO.style, crumbs: [["Home", "/"], ["IMMA Style", "/news/style/"]] }));
+    continue;
+  }
   if (sec === "living") {
     write(`/news/living/`, listPage({ p: `/news/living/`, h1: "IMMA Living", list: stories.filter((s) => s.category === c),
       intro: "Ideas for beautiful, practical and intentional living: homes and interiors, organisation, food, entertaining, gardening, wellness and family life. New every Saturday.",
@@ -710,7 +762,8 @@ try {
 const homeData = {
   stories: stories.map((s) => ({ key: storyKey(s), title: s.title, url: U.storyPath(s), date: s.date, category: s.category, summary: s.summary,
     image: s.image || "", thumb: U.resizable(s.image) ? img(s.image, 264, 176) : (s.image || ""), caption: s.caption || "", featured: !!s.featured,
-    type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined })),
+    type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined,
+    subcategory: s.category === "IMMA Style" ? s.subcategory : undefined, edition: s.category === "IMMA Style" ? s.edition : undefined })),
   series: SERIES.map((s) => ({ key: storyKey(s), title: s.title, url: s.url, date: s.date, summary: s.summary, image: s.image, edition: s.edition, series: true })),
   history: TIH.latest ? { edition_date: TIH.latest.edition_date, edition_no: TIH.latest.edition_no, slug: TIH.latest.slug, title: TIH.latest.title, dek: TIH.latest.dek, sections: TIH.latest.sections } : null,
   resources

@@ -12,10 +12,10 @@
   const toast = (msg, kind) => { const d = document.createElement("div"); d.className = "notice " + (kind || "ok"); d.setAttribute("role", "status"); d.textContent = msg; d.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.2)"; document.body.appendChild(d); setTimeout(() => d.remove(), 4500); };
   const SECTIONS = {
     latest: "Latest news", kenya: "Kenya", world: "International", business: "Business & Economy", sports: "Sports",
-    "morning-brief": "The IMMA Morning Brief", "kenya-explained": "Kenya Explained", tih: "Today in History", btbf: "Before They Became Famous", living: "IMMA Living",
+    "morning-brief": "The IMMA Morning Brief", "kenya-explained": "Kenya Explained", tih: "Today in History", btbf: "Before They Became Famous", living: "IMMA Living", style: "IMMA Style",
     "made-in-kenya": "Made in Kenya", "weekend-edition": "The Weekend Edition", resources: "Kenya Citizen Resource Centre", directory: "Business directory", newsletter: "Newsletter sign-up"
   };
-  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "btbf", "living", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
+  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
   const LABELS = { "": "Automatic (news, or guide for Health/Travel)", news: "News", analysis: "Analysis", opinion: "Opinion", explainer: "Explainer", guide: "Guide", sponsored: "Sponsored" };
   const FONTS = { "": "Playfair Display (default)", "Libre Baskerville": "Libre Baskerville" };
   const stories = NEWS.filter((s) => !s.url).slice().sort((a, b) => b.date.localeCompare(a.date)).map((s) => ({ key: A.storyKey(s), title: s.title, date: s.date, category: s.category }));
