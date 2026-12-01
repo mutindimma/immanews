@@ -36,3 +36,12 @@
 @media (max-width: 1000px) { .vd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .vd-card--big { grid-template-columns: 1fr; } .vd-card--big .vd-text { padding: 14px 16px 16px; } }
 @media (max-width: 560px) { .vd-grid { grid-template-columns: 1fr; } }
+
+/* Homepage band */
+.vd-home[hidden] { display: none; }
+.vd-grid--home { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.vd-grid--home .vd-text { padding: 12px 14px 14px; }
+.vd-grid--home .vd-card h3 { font-size: .95rem; }
+.vd-home-note { margin: 12px 0 0; font: 400 .78rem var(--font-ui); color: var(--muted); }
+@media (max-width: 1000px) { .vd-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vd-grid--home { grid-template-columns: 1fr; } }

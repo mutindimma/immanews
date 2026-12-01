@@ -17,7 +17,7 @@
     "made-in-kenya": { name: "Made in Kenya", dek: "Kenyan makers, founders and the things they build." },
     "weekend-edition": { name: "The Weekend Edition", dek: "Longer reads for slower days." }
   };
-  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
+  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "videos", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
   const TYPES = { analysis: "Analysis", opinion: "Opinion", sponsored: "Sponsored", guide: "Guide", explainer: "Explainer" };
 
   // What kind of piece this is, so readers can tell news from analysis, opinion and paid content
@@ -92,6 +92,12 @@
       business: () => sectionBlock("business", "Business & Economy", "/news/business/", inSec(["Business"])),
       sports: () => sectionBlock("sports", "Sports", "/news/sports/", inSec(["Sports"]), { three: true }),
       tih: () => TIH ? TIH.teaser(data.history || null) : "",
+      // Videos from official YouTube channels: filled in the browser by videos.js (hidden until loaded)
+      videos: () => `<section class="feature-band vd-home" data-section="videos" data-videos="home" hidden aria-labelledby="h-videos"><div class="wrap">
+          <div class="sec-head"><h2 id="h-videos">Videos</h2><a href="/videos/">All videos →</a></div>
+          <div class="vd-grid vd-grid--home"></div>
+          <p class="vd-home-note">From official channels on YouTube, including the BBC, DW, the UN, WHO, World Athletics, FIFA and the Olympics. Press play to watch here.</p>
+        </div></section>`,
       btbf: () => {
         const ed = (data.series || [])[0];
         if (!ed) return "";
@@ -154,7 +160,7 @@
     });
 
     const order = (settings.order && settings.order.length ? settings.order.filter((k) => blocks[k]).concat(DEFAULT_ORDER.filter((k) => !(settings.order || []).includes(k))) : DEFAULT_ORDER);
-    const full = new Set(["tih", "btbf", "living", "style"]);   // full-width bands
+    const full = new Set(["tih", "videos", "btbf", "living", "style"]);   // full-width bands
     const parts = order.filter((k) => !hidden.has(k)).map((k) => [k, blocks[k]()]).filter(([, h]) => h);
 
     const leadHtml = `<section class="lead" data-section="lead" aria-label="Lead story">
