@@ -14,7 +14,7 @@ alter table public.intel_sources add column if not exists public_headlines boole
 
 update public.intel_settings
    set value = value || jsonb_build_object('public_exclude_pattern',
-     '\m(war|wars|warfare|airstrikes?|air strikes?|missiles?|shelling|troops|invasion|ceasefire|militants?|militias?|insurgen\w*|rebels?|bomb\w*|drone strikes?|armed|frontline|hostages?|massacre|gunmen|gunfire|shooting|shot dead|terror\w*|al-shabaab|jihadis\w*|clashes|killed|killing|genocide|gaza|hamas|hezbollah|idf|rsf|coup|ukraine|ukrainian|russia|russian|israel|israeli|iran|sudan|sudanese|mercenar\w*|soldiers?|recruited to fight)\M'),
+     '\m(war|wars|warfare|airstrikes?|air strikes?|missiles?|shelling|troops|invasion|ceasefire|militants?|militias?|insurgen\w*|rebels?|bomb\w*|drone strikes?|armed|frontline|hostages?|massacre|gunmen|gunfire|shooting|shot dead|terror\w*|al-shabaab|jihadis\w*|clashes|killed|killing|genocide|gaza|hamas|hezbollah|idf|rsf|coup|ukraine|ukrainian|russia|russian|israel|israeli|iran|sudan|sudanese|mercenar\w*|soldiers?|recruited to fight|lebanon|lebanese|middle east|palestin\w*|west bank|settlers?|security council|peace and security|peacekeep\w*|kills?|explosions?|explosives?|attacks?|attacked|tensions|nuclear weapons|dr congo|drc|m23|somalia|yemen|syria|afghanistan|myanmar|haiti|sahel|refugees? flee)\M'),
        updated_at = now()
  where key = 'policy';
 

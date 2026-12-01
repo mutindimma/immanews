@@ -176,7 +176,7 @@
           <select id="cat-${it.id}" data-act="category">${CATEGORIES.concat(CATEGORIES.includes(it.category) ? [] : [it.category]).filter(Boolean).map((c) => `<option${c === it.category ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
           ${it.related_count > 0 ? `<button type="button" data-act="related">${it.related_count} related</button>` : ""}
           <button type="button" data-act="duplicate">Duplicate</button>
-          <button type="button" class="danger" data-act="rejected" title="Also removes it from the public Around the Web list">Reject</button>
+          <button type="button" class="danger" data-act="rejected" title="Also removes it from Around the Web and the Videos page">Reject</button>
           <button type="button" data-act="archived">Archive</button>
           ${it.status !== "new" ? `<button type="button" data-act="new">Back to review</button>` : ""}
         </div>
@@ -457,12 +457,12 @@
     const row = (s) => {
       const st = !s.enabled ? ["", "Disabled"] : s.consecutive_failures ? ["bad", "Failing"] : s.last_success_at ? ["ok", "Healthy"] : ["warn", "Waiting"];
       return `<tr>
-        <td><b>${esc(s.name)}</b><br><a class="ni-small" href="${esc(safeUrl(s.feed_url))}" target="_blank" rel="noopener noreferrer">${esc(s.feed_url)}</a></td>
+        <td><b>${esc(s.name)}</b>${s.kind === "video" ? ' <span class="ni-tag">YouTube</span>' : ""}<br><a class="ni-small" href="${esc(safeUrl(s.feed_url))}" target="_blank" rel="noopener noreferrer">${esc(s.feed_url)}</a></td>
         <td>${esc(s.category)}<br><span class="ni-muted ni-small">${esc(s.country)}</span></td>
         <td><span class="ni-dot ${st[0]}"></span>${st[1]}${s.last_error ? `<br><span class="ni-err">${esc(s.last_error)}</span>` : ""}</td>
         <td>${s.refresh_minutes} min<br><span class="ni-muted ni-small">P${s.priority} · R${s.reliability}</span></td>
         <td>${esc(ago(s.last_success_at))}<br><span class="ni-muted ni-small">${s.total_failures} failures / ${s.total_fetches} fetches</span></td>
-        <td class="ni-small">${s.terms_reviewed ? "Reviewed" : "<b>Not reviewed</b>"}<br>${s.store_summary ? `Summary ≤ ${s.summary_max} chars` : "Headline &amp; link only"}<br>${s.republish_allowed ? "Republishing allowed" : "No republishing"}<br>${s.public_headlines !== false ? "In Around the Web" : "<b>Hidden from Around the Web</b>"}</td>
+        <td class="ni-small">${s.terms_reviewed ? "Reviewed" : "<b>Not reviewed</b>"}<br>${s.store_summary ? `Summary ≤ ${s.summary_max} chars` : "Headline &amp; link only"}<br>${s.republish_allowed ? "Republishing allowed" : "No republishing"}<br>${s.public_headlines !== false ? (s.kind === "video" ? "On the Videos page" : "In Around the Web") : "<b>Hidden from public pages</b>"}</td>
         <td><div class="ni-actions"><button type="button" data-src-edit="${s.id}">Edit</button>${s.enabled ? `<button type="button" data-src-refresh="${s.id}">Fetch now</button>` : ""}<button type="button" data-src-toggle="${s.id}">${s.enabled ? "Disable" : "Enable"}</button></div></td></tr>`;
     };
     panel.innerHTML = `
@@ -484,11 +484,13 @@
   function editSource(s) {
     const v = s || { name: "", publisher: "", feed_url: "", site_url: "", category: "Kenya", country: "Kenya", region: "Africa", enabled: false, refresh_minutes: 15, priority: 3, reliability: 3,
       licence_terms: "Not yet reviewed. Internal editorial monitoring only; no republication.", permitted_uses: "Headline, link, date and publisher summary for internal research. Link to the original.",
-      terms_url: "", terms_reviewed: false, store_summary: true, summary_max: 300, republish_allowed: false, public_headlines: true, notes: "" };
+      terms_url: "", terms_reviewed: false, store_summary: true, summary_max: 300, republish_allowed: false, public_headlines: true, kind: "news", notes: "" };
     const num = (n, l, min, max) => `<label>${l}<input type="number" name="${n}" min="${min}" max="${max}" value="${esc(v[n])}" required></label>`;
     $("#dlg-title").textContent = s ? "Edit source" : "Add RSS or Atom feed";
     $("#dlg-body").innerHTML = `
       <form class="ni-form" id="sf" novalidate>
+        <label>Type<select name="kind"><option value="news"${v.kind !== "video" ? " selected" : ""}>News feed (RSS / Atom)</option><option value="video"${v.kind === "video" ? " selected" : ""}>YouTube channel (videos page)</option></select>
+          <span class="hint">YouTube channel address: https://www.youtube.com/feeds/videos.xml?channel_id=UC…</span></label>
         <div class="ni-grid2">
           <label>Name<input name="name" value="${esc(v.name)}" required maxlength="120"></label>
           <label>Publisher<input name="publisher" value="${esc(v.publisher)}"></label>
@@ -513,7 +515,7 @@
             <label><input type="checkbox" name="terms_reviewed"${v.terms_reviewed ? " checked" : ""}> An editor has read this publisher's terms</label>
             <label><input type="checkbox" name="store_summary"${v.store_summary ? " checked" : ""}> Store the publisher's summary (internal use only)</label>
             <label><input type="checkbox" name="republish_allowed"${v.republish_allowed ? " checked" : ""}> The terms allow republishing (rare; even then nothing is republished automatically)</label>
-            <label><input type="checkbox" name="public_headlines"${v.public_headlines !== false ? " checked" : ""}> Show this source's headlines (headline, link and outlet name only) in the public “Around the Web” list</label>
+            <label><input type="checkbox" name="public_headlines"${v.public_headlines !== false ? " checked" : ""}> Show publicly: headlines in “Around the Web” (news feeds) or videos on the Videos page (YouTube channels)</label>
           </div>
           ${num("summary_max", "Maximum summary length (characters, 0 = none)", 0, 1000)}
         </fieldset>
@@ -552,7 +554,7 @@
         category: el.category.value, country: el.country.value.trim() || "Kenya", region: el.region.value.trim() || "Africa",
         refresh_minutes: +el.refresh_minutes.value, priority: +el.priority.value, reliability: +el.reliability.value,
         licence_terms: el.licence_terms.value.trim() || "Not yet reviewed.", permitted_uses: el.permitted_uses.value.trim() || "Internal research only.", terms_url: el.terms_url.value.trim() || null,
-        terms_reviewed: el.terms_reviewed.checked, store_summary: el.store_summary.checked, republish_allowed: el.republish_allowed.checked, public_headlines: el.public_headlines.checked, summary_max: +el.summary_max.value,
+        terms_reviewed: el.terms_reviewed.checked, store_summary: el.store_summary.checked, republish_allowed: el.republish_allowed.checked, public_headlines: el.public_headlines.checked, kind: el.kind.value, summary_max: +el.summary_max.value,
         notes: el.notes.value.trim() || null, enabled: el.enabled.checked };
       if (row.name.length < 2) return (msg.textContent = "Enter a name.");
       if (!/^https?:\/\//i.test(row.feed_url)) return (msg.textContent = "Enter the feed address, starting with https://");

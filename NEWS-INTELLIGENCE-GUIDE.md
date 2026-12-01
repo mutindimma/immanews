@@ -141,3 +141,22 @@ The "Feed monitoring" tab shows:
   - Headlines that match the stricter public exclusion list (`intel_settings.policy.public_exclude_pattern`), which covers violence, terrorism, war and war-related places and groups.
 - **To remove one headline:** click **Reject** on it in the dashboard. It disappears from the list within seconds.
 - **Search engines:** the page is `noindex, follow`. It holds other publishers' headlines rather than IMMA journalism, so it stays out of Google's index and can't be treated as thin or duplicate content.
+
+## Videos (automatic, public)
+
+`/videos/` (linked in the main menu and the footer) shows recent videos from official YouTube channels. They are collected automatically through YouTube's public channel feeds (`https://www.youtube.com/feeds/videos.xml?channel_id=…`), by the same scheduled job as the news feeds. No YouTube API key is needed.
+
+- **Starting channels** (each verified on 1 Dec 2026):
+  - BBC News Africa, DW Africa, United Nations and WHO.
+  - World Athletics, FIFA and Olympic Games.
+  - CAF was left out: no active official channel could be confirmed.
+- **Playback:**
+  - Before a reader presses play, only YouTube's thumbnail image loads (from `i.ytimg.com`).
+  - Pressing play opens YouTube's official embedded player in privacy-enhanced mode (`youtube-nocookie.com`).
+  - Videos are never downloaded or re-uploaded, and every card links to the video and the channel on YouTube.
+- **Shown:** videos from the last 30 days, newest first.
+- **Filtered:** the same public exclusion list as Around the Web (no war, conflict or violence). Click **Reject** on a video in the dashboard to remove it.
+- **To add a channel:** Sources & licensing → Add, set **Type: YouTube channel**, and use the address `https://www.youtube.com/feeds/videos.xml?channel_id=UC…`. Test it before enabling it.
+- **Data:** `public.imma_videos()` in `supabase/videos.sql`, tested by `supabase/videos-tests.sql`.
+- **Search engines:** the page is `noindex, follow`, because the videos are other organisations' content.
+- **Rate limit:** all channels share one website (youtube.com), so the one-request-per-website rule fetches one channel every 5 minutes. With 7 channels, each is refreshed roughly every 35–60 minutes.
