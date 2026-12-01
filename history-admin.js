@@ -87,6 +87,7 @@
       ${field("title", "Headline", r.title)}${field("dek", "Standfirst", r.dek, "textarea")}
       <div class="ha-grid">${field("seo_title", "SEO title", r.seo_title, "text", "≤ 70 characters")}${field("tags", "Tags", (r.tags || []).join(", "), "text", "comma-separated")}</div>
       ${field("description", "Meta description", r.description, "textarea", "≤ 170 characters")}
+      <div class="ha-grid">${field("cover_date", "Typographic cover: date", (r.cover || {}).date, "text", "optional, e.g. 29 November 1929")}${field("cover_line", "Typographic cover: line", (r.cover || {}).line)}</div>
       <h3>Sections <span class="ha-hint">Empty sections are hidden on the site. Only verified events with sources.</span></h3>
       <div id="secs">${(r.sections || []).map(sectionHtml).join("")}</div>
       <button type="button" class="btn-outline" id="add-sec">+ Add section</button>
@@ -165,6 +166,7 @@
     });
     return { edition_date: v("edition_date"), edition_no: Number(v("edition_no")) || null, slug: v("slug"), status: v("status"), author: v("author") || "desk",
       title: v("title"), dek: v("dek") || null, seo_title: v("seo_title") || null, description: v("description") || null,
-      tags: v("tags").split(",").map((t) => t.trim()).filter(Boolean), sections, closing: v("closing") || null, sources };
+      tags: v("tags").split(",").map((t) => t.trim()).filter(Boolean), sections, closing: v("closing") || null, sources,
+      ...(v("cover_date") ? { cover: { date: v("cover_date"), line: v("cover_line") || undefined } } : {}) };
   }
 })();

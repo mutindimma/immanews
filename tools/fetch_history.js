@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const sb = {}; vm.createContext(sb);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "config.js"), "utf8") + ";this.SUPABASE = SUPABASE;", sb);
 const { url, anonKey } = sb.SUPABASE;
-const COLS = "edition_date,edition_no,slug,title,dek,seo_title,description,tags,author,sections,closing,sources,published_at,updated_at";
+const COLS = "*";   // every column readers may see (newer columns such as cover are picked up automatically)
 
 (async () => {
   const r = await fetch(`${url}/rest/v1/history_editions?select=${COLS}&order=edition_date.desc`, { headers: { apikey: anonKey, Authorization: "Bearer " + anonKey } });

@@ -73,8 +73,19 @@
   }
 
   // The edition itself: lead story, then the timeline sections, then the closing words
+  // Typographic cover (used when no cleared photograph is available): { date: "29 November 1929", line: "…" }
+  function cover(ed) {
+    const c = ed.cover;
+    if (!c || !c.date) return "";
+    return `<div class="tih-cover" role="img" aria-label="${esc(c.date + (c.line ? ": " + c.line : ""))}">
+        <p class="tih-cover-kicker">Today in History</p>
+        <p class="tih-cover-date">${esc(c.date)}</p>
+        ${c.line ? `<p class="tih-cover-line">${esc(c.line)}</p>` : ""}
+        <p class="tih-cover-tag">${TAGLINE}</p>
+      </div>`;
+  }
   function renderBody(ed) {
-    return sectionsOf(ed).map((s) => {
+    return cover(ed) + sectionsOf(ed).map((s) => {
       const label = LABELS[s.type];
       if (s.type === "lead") {
         const e = s.events[0];
@@ -151,7 +162,7 @@
 
   // ---------- browser ----------
   const cfg = typeof SUPABASE !== "undefined" ? SUPABASE : root.SUPABASE;   // config.js
-  const COLS = "edition_date,edition_no,slug,title,dek,seo_title,description,tags,author,sections,closing,sources,updated_at";
+  const COLS = "*";
   api.fetchEditions = function (query) {
     if (!cfg || !cfg.url || !cfg.anonKey) return Promise.resolve(null);
     return fetch(`${cfg.url}/rest/v1/history_editions?select=${COLS}&${query}`, { headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey } })

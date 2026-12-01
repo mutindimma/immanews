@@ -36,6 +36,7 @@ create table if not exists public.history_editions (
   updated_at    timestamptz not null default now(),
   updated_by    uuid references auth.users(id) on delete set null
 );
+alter table public.history_editions add column if not exists cover jsonb;   -- { "date": "29 November 1929", "line": "…" }: typographic cover
 create index if not exists history_editions_date_idx on public.history_editions (edition_date desc);
 
 -- Keep updated_at / updated_by / published_at current

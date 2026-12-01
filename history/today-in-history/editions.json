@@ -2,6 +2,7 @@
  "note": "Published Today in History editions, saved from Supabase by tools/fetch_history.js. Do not edit by hand.",
  "editions": [
   {
+   "id": "08670bcd-3b67-47bf-a416-1adfdc9a06a8",
    "edition_date": "2026-11-28",
    "edition_no": 1,
    "slug": "today-in-history-november-28-2026",
@@ -188,8 +189,11 @@
      "publisher": "HISTORY"
     }
    ],
+   "status": "published",
    "published_at": "2026-11-28T21:05:38.613343+00:00",
-   "updated_at": "2026-11-28T21:05:38.613343+00:00"
+   "created_at": "2026-11-28T21:05:38.613343+00:00",
+   "updated_at": "2026-11-28T21:05:38.613343+00:00",
+   "updated_by": null
   }
  ]
 }

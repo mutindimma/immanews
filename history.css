@@ -161,3 +161,13 @@ body.tih-page { background: var(--tih-paper); color: var(--tih-ink); }
   body.tih-page, .tih-band { background: #fff; }
   .tih-finder, .tih-prevnext, .tih-related { display: none; }
 }
+
+/* typographic cover (no photograph) */
+.tih-cover { position: relative; text-align: center; background: var(--tih-paper-2); border: 1px solid var(--tih-rule); padding: clamp(34px, 7vw, 64px) 20px; margin: 18px 0 30px; overflow: hidden; }
+.tih-cover::before, .tih-cover::after { content: ""; position: absolute; left: 12px; right: 12px; height: 3px; border-top: 1px solid var(--tih-ink); border-bottom: 1px solid var(--tih-ink); }
+.tih-cover::before { top: 12px; } .tih-cover::after { bottom: 12px; }
+.tih-cover-kicker { font: 600 .74rem var(--font-ui); letter-spacing: .3em; text-transform: uppercase; color: var(--tih-gold); margin: 0 0 14px; }
+.tih-cover-date { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.4rem, 9vw, 5rem); line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: var(--tih-ink); margin: 0 0 16px; font-variant-numeric: lining-nums; }
+.tih-cover-line { font: italic clamp(1.15rem, 3vw, 1.6rem)/1.35 var(--font-head); color: var(--tih-ink); max-width: 30ch; margin: 0 auto 16px; }
+.tih-cover-tag { font: italic .95rem var(--font-body); color: var(--tih-muted); margin: 0; }
+.tih-body .tih-cover p { text-align: center; margin-left: auto; margin-right: auto; }
