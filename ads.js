@@ -63,9 +63,12 @@
     return (DATA.placements || []).find((p) => p.key === key) || null;
   }
 
+  // Category targeting only applies to the category banner (shown on a news section page).
+  // Other placements (homepage, sidebar, in-article…) have no category, so a campaign's
+  // categories must not hide it there.
   function candidates(key, category) {
     return (DATA.ads || []).filter((a) => a.placement === key && a.image &&
-      (!a.categories || !a.categories.length || (category && a.categories.includes(category))));
+      (key !== "category_banner" || !a.categories || !a.categories.length || (category && a.categories.includes(category))));
   }
 
   // Which placement a slot uses right now (phones: the top leaderboard becomes the mobile banner)
