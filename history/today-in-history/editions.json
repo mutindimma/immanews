@@ -2,6 +2,7 @@
  "note": "Published Today in History editions, saved from Supabase by tools/fetch_history.js. Do not edit by hand.",
  "editions": [
   {
+   "id": "806c624f-b1b9-4f23-8faf-54ffe44b12f9",
    "edition_date": "2026-12-01",
    "edition_no": 4,
    "slug": "today-in-history-december-1-2026",
@@ -19,88 +20,91 @@
     "December 1"
    ],
    "author": "desk",
-   "status": "published",
-   "cover": {
-    "date": "1 December 1988",
-    "line": "The first World AIDS Day"
-   },
    "sections": [
     {
      "type": "lead",
-     "heading": "The day the world began confronting AIDS together",
      "events": [
       {
-       "label": "Kenya and the world",
+       "body": "When the first World AIDS Day took place on 1 December 1988, the international response to HIV was still in its infancy. The virus had already exposed profound weaknesses in healthcare systems, while fear and discrimination compounded the suffering of people affected by the epidemic. ([UNAIDS](https://www.unaids.org/en/World_AIDS_Day); [CDC](https://www.cdc.gov/world-aids-day/))\n\nThe idea for an annual observance emerged from the World Health Organization, where communications officers James Bunn and Thomas Netter proposed a dedicated occasion to bring public attention to HIV. Their initiative helped establish a recurring opportunity for governments, health professionals and communities to address an emergency that could not be contained by national borders. ([WHO](https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over))\n\nIn Kenya, the anniversary has particular historical resonance. The country's first documented HIV diagnosis dates to 1984, according to both a national response planning document and historical research by Kenyan scholar Samwel Ongwen Okuro. By the time the international observance began, Kenya had already started establishing institutions to respond to the epidemic. ([Kenya operational plan](https://sustainability.unaids.org/wp-content/uploads/2024/06/Kenya_s-Operational-Plan-for-Enhancing-Country-Readiness-to-Sustain-a-Resilient-Hiv-Response-Beyond-2030-V8.pdf#page=9); [Okuro, 2022](https://www.sciencepublishinggroup.com/article/10.11648/j.ijhpebs.20220802.11))\n\nThe development of a national response was neither immediate nor straightforward. Okuro's research describes early official reluctance to confront the crisis and examines the increasingly important role of international development partners. The history of HIV in Kenya therefore encompasses not only medical discovery but also difficult decisions about political leadership, public resources and responsibility for healthcare.\n\nScience gradually changed what an HIV diagnosis could mean. The first antiretroviral medicine received approval in 1987, but the existence of a treatment did not guarantee that patients everywhere could obtain it. Over subsequent decades, improved therapies made long-term management of HIV possible for many people who could access appropriate care. ([NIH](https://hivinfo.nih.gov/understanding-hiv/hiv-aids-awareness-days/world-aids-day))\n\nPublic awareness developed its own visual language. In 1991, artists associated with the Visual AIDS collective in New York introduced the red ribbon, which became an internationally recognised emblem of solidarity. ([WHO](https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over))\n\nThe significance of World AIDS Day today extends beyond remembering the early years of the epidemic. It offers an occasion to recognise the contributions of healthcare workers, researchers, advocates and people living with HIV, while acknowledging the continuing importance of accessible services.\n\nFor Kenya, the history of the observance is also a reminder that scientific progress and public health progress are not identical. A medical breakthrough can transform individual lives, but its wider benefit depends on whether people can obtain care without discrimination or prohibitive barriers.",
        "year": 1988,
+       "label": "Kenya and the world",
        "title": "The first World AIDS Day",
-       "country": "Kenya",
        "topic": "Public health",
-       "body": "When the first World AIDS Day took place on 1 December 1988, the international response to HIV was still in its infancy. The virus had already exposed profound weaknesses in healthcare systems, while fear and discrimination compounded the suffering of people affected by the epidemic. ([UNAIDS](https://www.unaids.org/en/World_AIDS_Day); [CDC](https://www.cdc.gov/world-aids-day/))\n\nThe idea for an annual observance emerged from the World Health Organization, where communications officers James Bunn and Thomas Netter proposed a dedicated occasion to bring public attention to HIV. Their initiative helped establish a recurring opportunity for governments, health professionals and communities to address an emergency that could not be contained by national borders. ([WHO](https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over))\n\nIn Kenya, the anniversary has particular historical resonance. The country's first documented HIV diagnosis dates to 1984, according to both a national response planning document and historical research by Kenyan scholar Samwel Ongwen Okuro. By the time the international observance began, Kenya had already started establishing institutions to respond to the epidemic. ([Kenya operational plan](https://sustainability.unaids.org/wp-content/uploads/2024/06/Kenya_s-Operational-Plan-for-Enhancing-Country-Readiness-to-Sustain-a-Resilient-Hiv-Response-Beyond-2030-V8.pdf#page=9); [Okuro, 2022](https://www.sciencepublishinggroup.com/article/10.11648/j.ijhpebs.20220802.11))\n\nThe development of a national response was neither immediate nor straightforward. Okuro's research describes early official reluctance to confront the crisis and examines the increasingly important role of international development partners. The history of HIV in Kenya therefore encompasses not only medical discovery but also difficult decisions about political leadership, public resources and responsibility for healthcare.\n\nScience gradually changed what an HIV diagnosis could mean. The first antiretroviral medicine received approval in 1987, but the existence of a treatment did not guarantee that patients everywhere could obtain it. Over subsequent decades, improved therapies made long-term management of HIV possible for many people who could access appropriate care. ([NIH](https://hivinfo.nih.gov/understanding-hiv/hiv-aids-awareness-days/world-aids-day))\n\nPublic awareness developed its own visual language. In 1991, artists associated with the Visual AIDS collective in New York introduced the red ribbon, which became an internationally recognised emblem of solidarity. ([WHO](https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over))\n\nThe significance of World AIDS Day today extends beyond remembering the early years of the epidemic. It offers an occasion to recognise the contributions of healthcare workers, researchers, advocates and people living with HIV, while acknowledging the continuing importance of accessible services.\n\nFor Kenya, the history of the observance is also a reminder that scientific progress and public health progress are not identical. A medical breakthrough can transform individual lives, but its wider benefit depends on whether people can obtain care without discrimination or prohibitive barriers."
+       "country": "Kenya"
       }
-     ]
+     ],
+     "heading": "The day the world began confronting AIDS together"
     },
     {
      "type": "world",
-     "heading": "On this day",
      "events": [
       {
+       "body": "Rosa Parks was arrested in Montgomery, Alabama, after refusing to surrender her bus seat under racial segregation rules. The arrest helped precipitate the Montgomery bus boycott. ([US National Archives](https://www.archives.gov/education/lessons/rosa-parks); [Library of Congress](https://www.loc.gov/item/today-in-history/december-01))",
        "year": 1955,
        "title": "Rosa Parks is arrested in Montgomery, Alabama",
-       "country": "United States",
        "topic": "Democracy and rights",
-       "body": "Rosa Parks was arrested in Montgomery, Alabama, after refusing to surrender her bus seat under racial segregation rules. The arrest helped precipitate the Montgomery bus boycott. ([US National Archives](https://www.archives.gov/education/lessons/rosa-parks); [Library of Congress](https://www.loc.gov/item/today-in-history/december-01))"
+       "country": "United States"
       }
-     ]
+     ],
+     "heading": "On this day"
     }
    ],
    "closing": "**Today in History — The past is never forgotten.**",
    "sources": [
     {
+     "url": "https://www.unaids.org/en/World_AIDS_Day",
      "name": "World AIDS Day",
-     "publisher": "UNAIDS",
-     "url": "https://www.unaids.org/en/World_AIDS_Day"
+     "publisher": "UNAIDS"
     },
     {
+     "url": "https://www.cdc.gov/world-aids-day/",
      "name": "World AIDS Day",
-     "publisher": "US Centers for Disease Control and Prevention",
-     "url": "https://www.cdc.gov/world-aids-day/"
+     "publisher": "US Centers for Disease Control and Prevention"
     },
     {
+     "url": "https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over",
      "name": "Why the HIV epidemic is not over",
-     "publisher": "World Health Organization",
-     "url": "https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over"
+     "publisher": "World Health Organization"
     },
     {
+     "url": "https://sustainability.unaids.org/wp-content/uploads/2024/06/Kenya_s-Operational-Plan-for-Enhancing-Country-Readiness-to-Sustain-a-Resilient-Hiv-Response-Beyond-2030-V8.pdf#page=9",
      "name": "Kenya's operational plan for enhancing country readiness to sustain a resilient HIV response beyond 2030",
-     "publisher": "Government of Kenya / UNAIDS",
-     "url": "https://sustainability.unaids.org/wp-content/uploads/2024/06/Kenya_s-Operational-Plan-for-Enhancing-Country-Readiness-to-Sustain-a-Resilient-Hiv-Response-Beyond-2030-V8.pdf#page=9"
+     "publisher": "Government of Kenya / UNAIDS"
     },
     {
-     "name": "A History of HIV and AIDS Responses in Kenya, 1983–2003 (Samwel Ongwen Okuro)",
-     "publisher": "International Journal of HIV/AIDS Prevention, Education and Behavioural Science",
+     "url": "https://www.sciencepublishinggroup.com/article/10.11648/j.ijhpebs.20220802.11",
      "date": "2022-09-29",
-     "url": "https://www.sciencepublishinggroup.com/article/10.11648/j.ijhpebs.20220802.11"
+     "name": "A History of HIV and AIDS Responses in Kenya, 1983–2003 (Samwel Ongwen Okuro)",
+     "publisher": "International Journal of HIV/AIDS Prevention, Education and Behavioural Science"
     },
     {
+     "url": "https://hivinfo.nih.gov/understanding-hiv/hiv-aids-awareness-days/world-aids-day",
      "name": "World AIDS Day",
-     "publisher": "US National Institutes of Health (HIVinfo)",
-     "url": "https://hivinfo.nih.gov/understanding-hiv/hiv-aids-awareness-days/world-aids-day"
+     "publisher": "US National Institutes of Health (HIVinfo)"
     },
     {
+     "url": "https://www.archives.gov/education/lessons/rosa-parks",
      "name": "The Arrest Records of Rosa Parks",
-     "publisher": "US National Archives",
-     "url": "https://www.archives.gov/education/lessons/rosa-parks"
+     "publisher": "US National Archives"
     },
     {
+     "url": "https://www.loc.gov/item/today-in-history/december-01",
      "name": "Today in History: December 1",
-     "publisher": "Library of Congress",
-     "url": "https://www.loc.gov/item/today-in-history/december-01"
+     "publisher": "Library of Congress"
     }
    ],
-   "published_at": "2026-12-01T13:41:56.714Z",
-   "updated_at": "2026-12-01T13:41:56.714Z"
+   "status": "published",
+   "published_at": "2026-12-01T13:48:11.715253+00:00",
+   "created_at": "2026-12-01T13:48:11.715253+00:00",
+   "updated_at": "2026-12-01T13:48:11.715253+00:00",
+   "updated_by": null,
+   "cover": {
+    "date": "1 December 1988",
+    "line": "The first World AIDS Day"
+   }
   },
   {
+   "id": "de1507f4-490f-4555-b048-f77de74b4763",
    "edition_date": "2026-11-30",
    "edition_no": 3,
    "slug": "today-in-history-november-30-2026",
@@ -118,79 +122,81 @@
     "constitutional history"
    ],
    "author": "desk",
-   "status": "published",
-   "cover": {
-    "date": "30 November",
-    "line": "1966: independence · 2021: a republic"
-   },
    "sections": [
     {
      "type": "lead",
-     "heading": "Barbados: one date, two milestones of sovereignty",
      "events": [
       {
-       "label": "Around the world on this day",
+       "body": "A country can become independent without immediately abandoning the monarchy of its former colonial ruler. Barbados illustrates that distinction particularly well: two of its most important constitutional anniversaries fall on the same day, separated by 55 years.\n\nOn 30 November 1966, Barbados gained independence from Britain. On 30 November 2021, it took another step in its constitutional evolution, becoming a republic with Dame Sandra Mason as its inaugural president. ([House of Commons Library](https://commonslibrary.parliament.uk/research-briefings/cbp-11314/); [Associated Press via PBS](https://www.pbs.org/newshour/world/barbados-becomes-a-republic-after-bidding-farewell-to-british-monarchy))\n\nThe island's relationship with Britain had developed over centuries. English settlement began in the seventeenth century, and colonial rule became deeply intertwined with the plantation economy and the enslavement of Africans. The history of Barbados is consequently also part of the wider history of the African diaspora. ([The Guardian](https://www.theguardian.com/world/2021/nov/30/at-the-stroke-of-midnight-barbados-becomes-the-worlds-newest-republic))\n\nIndependence gave the Caribbean country responsibility for its own affairs. It did not, however, end the constitutional monarchy. Queen Elizabeth II remained head of state, represented locally by a governor-general. This arrangement distinguished the office of head of state from that of the prime minister, who led the government.\n\nChanging that arrangement required domestic constitutional action rather than another declaration of independence. In 2021, the Barbadian legislature approved amendments establishing a presidency in place of the monarchy. Parliament selected Mason, then governor-general, to become the first holder of the new office. ([House of Commons Library](https://commonslibrary.parliament.uk/research-briefings/cbp-11314/); [Barbados Today](https://barbadostoday.bb/2021/12/01/republicanism-a-decades-long-journey/))\n\nThe transition was marked in Bridgetown by a public ceremony. For a country already governing itself, the change concerned the identity and constitutional authority of its head of state rather than the acquisition of independence for a second time.\n\nBarbados also retained its Commonwealth membership. Becoming a republic did not require severing every institutional connection with Britain or other former colonies.\n\nFor Kenyan readers, the distinction between independence and republican status is especially relevant. It invites a closer examination of how former colonies adapted inherited institutions to their own national circumstances. Constitutional change can occur in stages, and different societies need not follow identical paths.\n\nToday's double anniversary therefore offers more than an occasion to remember the lowering of one flag or the inauguration of a president. It illustrates how political independence and the design of national institutions are related but distinct questions, and how a sovereign country can continue reshaping its constitutional identity long after colonial rule has ended.",
        "year": 1966,
+       "label": "Around the world on this day",
        "title": "Barbados: one date, two milestones of sovereignty",
-       "country": "Barbados",
        "topic": "Independence",
-       "body": "A country can become independent without immediately abandoning the monarchy of its former colonial ruler. Barbados illustrates that distinction particularly well: two of its most important constitutional anniversaries fall on the same day, separated by 55 years.\n\nOn 30 November 1966, Barbados gained independence from Britain. On 30 November 2021, it took another step in its constitutional evolution, becoming a republic with Dame Sandra Mason as its inaugural president. ([House of Commons Library](https://commonslibrary.parliament.uk/research-briefings/cbp-11314/); [Associated Press via PBS](https://www.pbs.org/newshour/world/barbados-becomes-a-republic-after-bidding-farewell-to-british-monarchy))\n\nThe island's relationship with Britain had developed over centuries. English settlement began in the seventeenth century, and colonial rule became deeply intertwined with the plantation economy and the enslavement of Africans. The history of Barbados is consequently also part of the wider history of the African diaspora. ([The Guardian](https://www.theguardian.com/world/2021/nov/30/at-the-stroke-of-midnight-barbados-becomes-the-worlds-newest-republic))\n\nIndependence gave the Caribbean country responsibility for its own affairs. It did not, however, end the constitutional monarchy. Queen Elizabeth II remained head of state, represented locally by a governor-general. This arrangement distinguished the office of head of state from that of the prime minister, who led the government.\n\nChanging that arrangement required domestic constitutional action rather than another declaration of independence. In 2021, the Barbadian legislature approved amendments establishing a presidency in place of the monarchy. Parliament selected Mason, then governor-general, to become the first holder of the new office. ([House of Commons Library](https://commonslibrary.parliament.uk/research-briefings/cbp-11314/); [Barbados Today](https://barbadostoday.bb/2021/12/01/republicanism-a-decades-long-journey/))\n\nThe transition was marked in Bridgetown by a public ceremony. For a country already governing itself, the change concerned the identity and constitutional authority of its head of state rather than the acquisition of independence for a second time.\n\nBarbados also retained its Commonwealth membership. Becoming a republic did not require severing every institutional connection with Britain or other former colonies.\n\nFor Kenyan readers, the distinction between independence and republican status is especially relevant. It invites a closer examination of how former colonies adapted inherited institutions to their own national circumstances. Constitutional change can occur in stages, and different societies need not follow identical paths.\n\nToday's double anniversary therefore offers more than an occasion to remember the lowering of one flag or the inauguration of a president. It illustrates how political independence and the design of national institutions are related but distinct questions, and how a sovereign country can continue reshaping its constitutional identity long after colonial rule has ended."
+       "country": "Barbados"
       }
-     ]
+     ],
+     "heading": "Barbados: one date, two milestones of sovereignty"
     },
     {
      "type": "world",
-     "heading": "On this day",
      "events": [
       {
+       "body": "([Barbados.org](https://barbados.org/indepen.htm))",
        "year": 1966,
        "title": "Barbados achieves independence from Britain",
-       "country": "Barbados",
        "topic": "Independence",
-       "body": "([Barbados.org](https://barbados.org/indepen.htm))"
+       "country": "Barbados"
       },
       {
+       "body": "([Barbados.org](https://barbados.org/indepen.htm))",
        "year": 2021,
        "title": "Barbados becomes a republic",
-       "country": "Barbados",
        "topic": "Democracy and rights",
-       "body": "([Barbados.org](https://barbados.org/indepen.htm))"
+       "country": "Barbados"
       }
-     ]
+     ],
+     "heading": "On this day"
     }
    ],
    "closing": "**Today in History — The past is never forgotten.**",
    "sources": [
     {
+     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11314/",
      "name": "Barbados becomes a republic",
-     "publisher": "UK House of Commons Library",
-     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11314/"
+     "publisher": "UK House of Commons Library"
     },
     {
+     "url": "https://www.pbs.org/newshour/world/barbados-becomes-a-republic-after-bidding-farewell-to-british-monarchy",
      "name": "Barbados becomes a republic after bidding farewell to British monarchy",
-     "publisher": "Associated Press via PBS NewsHour",
-     "url": "https://www.pbs.org/newshour/world/barbados-becomes-a-republic-after-bidding-farewell-to-british-monarchy"
+     "publisher": "Associated Press via PBS NewsHour"
     },
     {
-     "name": "Republicanism — a decades-long journey",
-     "publisher": "Barbados Today",
+     "url": "https://barbadostoday.bb/2021/12/01/republicanism-a-decades-long-journey/",
      "date": "2021-12-01",
-     "url": "https://barbadostoday.bb/2021/12/01/republicanism-a-decades-long-journey/"
+     "name": "Republicanism — a decades-long journey",
+     "publisher": "Barbados Today"
     },
     {
-     "name": "Barbados parts way with Queen and becomes world's newest republic",
-     "publisher": "The Guardian",
+     "url": "https://www.theguardian.com/world/2021/nov/30/at-the-stroke-of-midnight-barbados-becomes-the-worlds-newest-republic",
      "date": "2021-11-30",
-     "url": "https://www.theguardian.com/world/2021/nov/30/at-the-stroke-of-midnight-barbados-becomes-the-worlds-newest-republic"
+     "name": "Barbados parts way with Queen and becomes world's newest republic",
+     "publisher": "The Guardian"
     },
     {
+     "url": "https://barbados.org/indepen.htm",
      "name": "Independence celebrations",
-     "publisher": "Barbados.org",
-     "url": "https://barbados.org/indepen.htm"
+     "publisher": "Barbados.org"
     }
    ],
-   "published_at": "2026-12-01T13:41:56.713Z",
-   "updated_at": "2026-12-01T13:41:56.713Z"
+   "status": "published",
+   "published_at": "2026-12-01T13:48:11.715253+00:00",
+   "created_at": "2026-12-01T13:48:11.715253+00:00",
+   "updated_at": "2026-12-01T13:48:11.715253+00:00",
+   "updated_by": null,
+   "cover": {
+    "date": "30 November",
+    "line": "1966: independence · 2021: a republic"
+   }
   },
   {
    "id": "71501326-5b93-4c90-b8ee-e616d524588e",
