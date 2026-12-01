@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-01T13:31:00.398Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-01T13:41:56.816Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-
+  <url>
+    <loc>https://immanews.com/history/today-in-history/today-in-history-december-1-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01</news:publication_date>
+      <news:title>Today in History: How World AIDS Day Began — and What It Means for Kenya</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://immanews.com/history/today-in-history/today-in-history-november-30-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30</news:publication_date>
+      <news:title>Today in History: The Day Barbados Chose a President Over a Crown</news:title>
+    </news:news>
+  </url>
 </urlset>
