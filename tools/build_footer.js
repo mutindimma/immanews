@@ -40,7 +40,7 @@ function pages(dir) {
   let out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (["history", "news", "authors", "business-directory", "rss"].includes(path.relative(ROOT, p).split(path.sep)[0])) out = out.concat(pages(p)); }
+    if (e.isDirectory()) { if (["history", "news", "authors", "business-directory", "rss", "around-the-web"].includes(path.relative(ROOT, p).split(path.sep)[0])) out = out.concat(pages(p)); }
     else if (e.name.endsWith(".html") && !SKIP.has(e.name) && !e.name.startsWith("google")) out.push(p);
   }
   return out;

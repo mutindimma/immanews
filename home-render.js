@@ -183,6 +183,7 @@
       </div>
       <aside class="home-side" aria-label="More">
         <section class="side-mod" data-trending hidden aria-labelledby="h-trend"><h2 id="h-trend">Most read</h2><ol class="trending"></ol><p class="trending-note">Based on readers' visits over the last 7 days.</p></section>
+        <section class="side-mod atw-side" data-atw="side" hidden aria-labelledby="h-atw"><h2 id="h-atw">Around the Web</h2><ul class="atw-list"></ul><p class="atw-more"><a href="/around-the-web/">More headlines from other newsrooms →</a></p><p class="atw-note">Links to other news organisations' websites. Updated automatically.</p></section>
         <section class="countdown" id="election" aria-label="Kenya Elections 2027 countdown">
           <span class="kicker">Kenya Elections 2027</span>
           <b data-election-days></b><span data-election-label>days to go</span>

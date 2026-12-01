@@ -48,6 +48,7 @@
     columns: [
       { title: "Explore IMMA", links: [
         { label: "Latest News", href: "/news/", show: "always" },
+        { label: "Around the Web", href: "/around-the-web/", show: "always" },
         { label: "Politics & Governance", href: "/index.html?c=Politics", show: "auto" },
         { label: "Business & Economy", href: "/index.html?c=Business", show: "auto" },
         { label: "Sports", href: "/index.html?c=Sports", show: "auto" },

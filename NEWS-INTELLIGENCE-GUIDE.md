@@ -127,3 +127,17 @@ The "Feed monitoring" tab shows:
 - The last fetch, the next scheduled fetch, the schedule and the last scheduled run.
 - Feed API usage (30 days).
 - AI usage and the spending limit.
+
+## Around the Web (automatic, public)
+
+`/around-the-web/` and the "Around the Web" box in the homepage sidebar list **other outlets' headlines with links**, updated automatically every few minutes from the same feeds. Readers see only the headline, the outlet name, the time and the category. Every link opens the story on the publisher's own site (`target="_blank" rel="noopener nofollow"`). No article text, summaries or photos are shown.
+
+- **Data:** `public.around_the_web()` in `supabase/around-the-web.sql`, tested by `supabase/around-the-web-tests.sql`. It is the only public way into the intelligence data.
+- **What is shown:**
+  - Headlines from the last 48 hours, from enabled sources with **"Show this source's headlines in Around the Web"** ticked. This is on by default and set in Sources & licensing.
+  - One headline per event, ranked by editorial priority. Readers can switch to the latest headlines first.
+- **What is left out automatically:**
+  - Conflict-flagged stories.
+  - Headlines that match the stricter public exclusion list (`intel_settings.policy.public_exclude_pattern`), which covers violence, terrorism, war and war-related places and groups.
+- **To remove one headline:** click **Reject** on it in the dashboard. It disappears from the list within seconds.
+- **Search engines:** the page is `noindex, follow`. It holds other publishers' headlines rather than IMMA journalism, so it stays out of Google's index and can't be treated as thin or duplicate content.
