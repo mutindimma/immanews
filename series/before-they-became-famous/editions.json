@@ -5,7 +5,8 @@
     "slug": "before-they-became-famous",
     "category": "History & Heritage",
     "description": "An original IMMA News series exploring the formative years of remarkable personalities through documented historical research. A new edition every Sunday.",
-    "editorialNote": "Before They Became Famous is an original IMMA News editorial series based on documented historical research. Historical photographs are reproduced under their respective licences."
+    "editorialNote": "Before They Became Famous is an original IMMA News editorial series based on documented historical research. Historical photographs are reproduced under their respective licences.",
+    "intro": "An original IMMA News series that returns to the early chapters of remarkable lives: the childhoods, first jobs, setbacks and turning points that came before public recognition. Every edition is built from documented historical research, with its sources published alongside the story."
   },
   "editions": [
     {
@@ -19,6 +20,7 @@
       "excerpt": "An orphan, a livestock herder, a carpenter and a water-meter reader. Discover the man before the presidency.",
       "author": "IMMA News Editorial Desk",
       "topic": "Kenyan History",
+      "category": "Politics & Leadership",
       "seoTitle": "Jomo Kenyatta Before Politics: From Carpenter to President",
       "metaDescription": "Discover Jomo Kenyatta's extraordinary early life as an orphan, carpenter, cook and water-meter reader before becoming Kenya's first president.",
       "tags": [
@@ -111,6 +113,7 @@
       "excerpt": "Before the Olympic medals and the marathon records, Eliud Kipchoge was a schoolboy from Nandi. Discover the runner before the fame.",
       "author": "IMMA News Editorial Desk",
       "topic": "Kenyan Sport",
+      "category": "Sport",
       "seoTitle": "Eliud Kipchoge Before Fame: Childhood, Education and Early Career",
       "metaDescription": "Discover Eliud Kipchoge's childhood in Nandi, early education, partnership with Patrick Sang and remarkable journey from schoolboy to world champion.",
       "tags": [

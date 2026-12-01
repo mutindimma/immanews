@@ -24,6 +24,30 @@
     list();
   });
   $("#new").addEventListener("click", () => edit(null));
+  $("#suggestions").addEventListener("click", suggestions);
+  $("#editions").addEventListener("click", () => { $("#editions").hidden = true; $("#suggestions").hidden = false; list(); });
+
+  // ---------- Before They Became Famous: reader suggestions (supabase/series-suggestions.sql) ----------
+  async function suggestions() {
+    $("#suggestions").hidden = true; $("#editions").hidden = false;
+    panel.innerHTML = `<p class="muted">Loading suggestions…</p>`;
+    const { data, error } = await db.from("series_suggestions").select("id,person,field,reason,reader_name,reader_email,status,created_at").order("created_at", { ascending: false }).limit(200);
+    if (error) { panel.innerHTML = `<div class="notice bad">Could not load suggestions: ${esc(error.message)}. Has <code>supabase/series-suggestions.sql</code> been run?</div>`; return; }
+    const STAT = ["new", "shortlisted", "declined", "done"];
+    panel.innerHTML = `<div class="card"><h2 style="margin-top:0">Before They Became Famous: reader suggestions</h2>
+      <p class="muted">Sent from “Who should we feature next?” on the series pages. Research and verify before commissioning; reader details are only for contacting them about their suggestion.</p>
+      ${data.length ? `<table class="ha-table"><thead><tr><th>Received</th><th>Person</th><th>Why</th><th>From</th><th>Status</th></tr></thead><tbody>${data.map((r) => `
+        <tr><td>${esc(new Date(r.created_at).toLocaleString("en-GB", { timeZone: "Africa/Nairobi", dateStyle: "medium", timeStyle: "short" }))}</td>
+        <td><b>${esc(r.person)}</b>${r.field ? `<br><small class="muted">${esc(r.field)}</small>` : ""}</td>
+        <td style="white-space:pre-wrap;max-width:420px">${esc(r.reason)}</td>
+        <td>${esc(r.reader_name || "—")}${r.reader_email ? `<br><small><a href="mailto:${esc(r.reader_email)}">${esc(r.reader_email)}</a></small>` : ""}</td>
+        <td><select data-sg="${r.id}" aria-label="Status for ${esc(r.person)}">${STAT.map((s) => `<option${s === r.status ? " selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`
+      : `<p>No suggestions yet.</p>`}</div>`;
+    panel.querySelectorAll("[data-sg]").forEach((sel) => sel.addEventListener("change", async () => {
+      const { error: e2 } = await db.from("series_suggestions").update({ status: sel.value }).eq("id", sel.dataset.sg);
+      if (e2) fail(e2); else toast("Status saved.");
+    }));
+  }
   dlg.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) dlg.close(); });
 
   // ---------- list ----------

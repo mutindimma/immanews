@@ -1,0 +1,76 @@
+{
+  "/images/history/before-they-became-famous/jomo-kenyatta/jomo-kenyatta-nairobi-1949.jpg": {
+    "width": 960,
+    "height": 1446,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/jomo-kenyatta-nairobi-1949-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/jomo-kenyatta-nairobi-1949-800.webp",
+        "w": 800
+      }
+    ]
+  },
+  "/images/history/before-they-became-famous/jomo-kenyatta/nairobi-street-scene-1900-1923.jpg": {
+    "width": 1400,
+    "height": 975,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/nairobi-street-scene-1900-1923-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/nairobi-street-scene-1900-1923-800.webp",
+        "w": 800
+      },
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/nairobi-street-scene-1900-1923-1200.webp",
+        "w": 1200
+      }
+    ]
+  },
+  "/images/history/before-they-became-famous/jomo-kenyatta/indian-bazaar-nairobi-1910-1912.jpg": {
+    "width": 1100,
+    "height": 1111,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/indian-bazaar-nairobi-1910-1912-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/history/before-they-became-famous/jomo-kenyatta/indian-bazaar-nairobi-1910-1912-800.webp",
+        "w": 800
+      }
+    ]
+  },
+  "/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-a.webp": {
+    "width": 1200,
+    "height": 1554,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-a-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-a-800.webp",
+        "w": 800
+      }
+    ]
+  },
+  "/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-b.webp": {
+    "width": 1200,
+    "height": 1584,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-b-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-b-800.webp",
+        "w": 800
+      }
+    ]
+  }
+}
