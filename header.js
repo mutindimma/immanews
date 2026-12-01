@@ -24,7 +24,7 @@
     const items = [["Home", "/"]];
     const order = [["Kenya", "kenya"], ["Nairobi", "nairobi"], ["Politics", "politics"], ["World", "world"], ["Business", "business"], ["Sports", "sports"], ["Health", "health"], ["Travel", "travel"], ["Lifestyle", "lifestyle"], ["IMMA Living", "living"], ["IMMA Style", "style"], ["Opinion", "opinion"]];
     order.forEach(([name, slug]) => { if (s.includes(slug)) items.push([name, `/news/${slug}/`]); });
-    items.push(["History & Heritage", "/history/before-they-became-famous/"], ["Videos", "/videos/"], ["Resource Centre", "/resources.html"], ["Business Directory", "/business-directory/"]);
+    items.push(["History & Heritage", "/history/before-they-became-famous/"], ["Today in History", "/history/today-in-history/"], ["Videos", "/videos/"], ["Resource Centre", "/resources.html"], ["Business Directory", "/business-directory/"]);
     return items;
   }
 

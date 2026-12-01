@@ -142,7 +142,9 @@ p { margin: 0 0 1em; }
 .mh-nav { border-top: 1px solid var(--line); background: var(--surface); }
 .mh-nav ul { display: flex; flex-wrap: nowrap; justify-content: safe center; list-style: none; padding: 0; margin: 0 auto; gap: 0; overflow-x: auto; scrollbar-width: none; }
 .mh-nav ul::-webkit-scrollbar { display: none; }
-.mh-nav a { display: block; padding: 11px 13px; font: 600 .86rem var(--font-ui); color: var(--text); border-bottom: 2px solid transparent; white-space: nowrap; }
+.mh-nav a { display: block; padding: 11px 8px; font: 600 .82rem var(--font-ui); color: var(--text); border-bottom: 2px solid transparent; white-space: nowrap; }
+/* 15 sections: one line on standard desktops; on smaller laptops wrap to two centred lines instead of hiding links */
+@media (min-width: 901px) and (max-width: 1299px) { .mh-nav ul { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
 .mh-nav a:hover { color: var(--link); }
 .mh-nav a[aria-current="page"] { border-bottom-color: var(--gold); }
 /* Gold hairline under the whole masthead */
