@@ -60,9 +60,31 @@ def render_body(ed):
             out.append(f'      <div class="bf-rule" aria-hidden="true"><span>✦</span></div>\n      <h2>{e(block[3:])}</h2>')
         elif block:
             cls = ' class="bf-lede"' if first else ""
-            out.append(f"      <p{cls}>{e(block)}</p>")
+            out.append(f"      <p{cls}>{inline(block)}</p>")
             first = False
     return "\n".join(out)
+
+
+def inline(text):
+    """Escape, then allow **bold** and *italic* (nothing else)."""
+    t = e(text)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"(?<![*\w])\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", t)
+
+
+def render_timeline(ed):
+    """Optional historical timeline: [{"year": "1984", "title": "...", "text": "..."}]"""
+    items = ed.get("timeline") or []
+    if not items:
+        return ""
+    lis = ""
+    for i in items:
+        text = f"<p>{inline(i['text'])}</p>" if i.get("text") else ""
+        lis += f'\n          <li><span class="bf-tl-year">{e(i.get("year", ""))}</span><div><b>{e(i["title"])}</b>{text}</div></li>'
+    return ('\n      <section class="bf-timeline" aria-labelledby="bf-tl-title">'
+            '\n        <div class="bf-rule" aria-hidden="true"><span>✦</span></div>'
+            '\n        <h2 id="bf-tl-title">Historical timeline</h2>'
+            f'\n        <ol>{lis}\n        </ol>\n      </section>')
 
 
 def head(title, desc, url, image, image_alt, extra="", noindex=False, og_type="website"):
@@ -192,6 +214,7 @@ def article_page(series, ed, eds):
       <div class="bf-body">
 {render_body(ed)}
       </div>
+{render_timeline(ed)}
 
       <div class="bf-share" aria-label="Share this article">
         <span>Share</span>
