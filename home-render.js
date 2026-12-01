@@ -184,6 +184,7 @@
       count: all.length,
       main: `<div class="wrap"><div class="home-grid">
       <div class="home-main">
+      ${TIH && TIH.strip && !hidden.has("tih") ? TIH.strip(data.history || null) : ""}
       ${leadHtml}
       <div class="ad-slot ad-slot--premium" data-ad-slot="home_premium" hidden><span class="ad-label">&nbsp;</span><div class="ad-frame"></div></div>
       ${beforeBand.map(([, h]) => h).join("\n")}

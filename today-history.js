@@ -155,8 +155,24 @@
     </div></section>`;
   }
 
+  // Compact "Today in History" strip for the top of the homepage (under the top stories)
+  function strip(ed, today) {
+    if (!ed) return `<section class="tih-strip" data-tih-strip hidden></section>`;
+    const isToday = ed.edition_date === (today || nairobiToday());
+    const lead = leadOf(ed);
+    const e = lead && lead.event;
+    const title = lead ? lead.section.heading || e.title : ed.title;
+    return `<section class="tih-strip" data-tih-strip data-slug="${esc(ed.slug)}" aria-label="Today in History">
+        <a class="tih-strip-link" href="${esc(url(ed))}">
+          <span class="tih-strip-label"><b>Today in History</b> <time datetime="${esc(ed.edition_date)}">${isToday ? esc(dayMonth(ed.edition_date)) : "Latest edition · " + esc(longDate(ed.edition_date))}</time></span>
+          <span class="tih-strip-main">${e && e.year ? `<span class="tih-strip-year">${esc(e.year)}</span>` : ""}<span class="tih-strip-title">${esc(title)}</span></span>
+          <span class="tih-strip-cta">Read ${isToday ? "today's" : "the latest"} edition <span aria-hidden="true">→</span></span>
+        </a>
+      </section>`;
+  }
+
   const api = { ORDER, LABELS, PERIODS, TAGLINE, BASE, periodOf, dayMonth, longDate, fullDate, nairobiToday, url, editionNo, md, inline, plain, figure,
-    sectionsOf, leadOf, events, renderBody, sourcesList, teaser, esc };
+    sectionsOf, leadOf, events, renderBody, sourcesList, teaser, strip, esc };
   if (typeof module === "object" && module.exports) { module.exports = api; return; }
   root.IMMA_TIH = api;
 
@@ -177,6 +193,8 @@
       if (!ed) return;   // nothing published yet: the band stays hidden (nothing is ever made up)
       const tmp = document.createElement("div"); tmp.innerHTML = teaser(ed);
       box.replaceWith(tmp.firstElementChild);
+      const s = document.querySelector("[data-tih-strip]");
+      if (s) { tmp.innerHTML = strip(ed); s.replaceWith(tmp.firstElementChild); }
     });
   }
   // /history/today-in-history/edition.html?s=<slug>: an edition published since the last site build
