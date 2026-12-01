@@ -2,6 +2,7 @@
  "note": "Published Today in History editions, saved from Supabase by tools/fetch_history.js. Do not edit by hand.",
  "editions": [
   {
+   "id": "71501326-5b93-4c90-b8ee-e616d524588e",
    "edition_date": "2026-11-29",
    "edition_no": 2,
    "slug": "today-in-history-november-29-2026",
@@ -17,78 +18,80 @@
     "Literature"
    ],
    "author": "desk",
-   "status": "published",
-   "cover": {
-    "date": "29 November 1929",
-    "line": "The first flight over the South Pole"
-   },
    "sections": [
     {
      "type": "lead",
-     "heading": "1929 — Humanity flies over the South Pole for the first time",
      "events": [
       {
-       "label": "Around the world on this day",
+       "body": "Ninety-seven years ago today, American explorer Richard E. Byrd and three fellow expedition members accomplished a remarkable feat in aviation history.\n\nTheir aircraft, the *Floyd Bennett*, became the first to fly over the geographical South Pole.\n\nThe expedition included pilot Bernt Balchen, radio operator Harold June and photographer Ashley McKinley.\n\nOperating from an Antarctic expedition base, the crew confronted extreme environmental conditions and the limitations of early aviation technology.\n\nTheir achievement demonstrated the potential of aircraft to support exploration and scientific research in one of the least accessible regions on Earth. ([Ohio State University Libraries](https://library.osu.edu/conquering-the-ice/the-south-pole-flight); [Guinness World Records](https://www.guinnessworldrecords.com/world-records/first-flight-over-the-south-pole); [South Pole ASMA](https://www.southpole.aq/activities/historic.html))",
        "year": 1929,
+       "label": "Around the world on this day",
        "title": "Humanity flies over the South Pole for the first time",
-       "country": "Antarctica",
        "topic": "Exploration",
-       "body": "Ninety-seven years ago today, American explorer Richard E. Byrd and three fellow expedition members accomplished a remarkable feat in aviation history.\n\nTheir aircraft, the *Floyd Bennett*, became the first to fly over the geographical South Pole.\n\nThe expedition included pilot Bernt Balchen, radio operator Harold June and photographer Ashley McKinley.\n\nOperating from an Antarctic expedition base, the crew confronted extreme environmental conditions and the limitations of early aviation technology.\n\nTheir achievement demonstrated the potential of aircraft to support exploration and scientific research in one of the least accessible regions on Earth. ([Ohio State University Libraries](https://library.osu.edu/conquering-the-ice/the-south-pole-flight); [Guinness World Records](https://www.guinnessworldrecords.com/world-records/first-flight-over-the-south-pole); [South Pole ASMA](https://www.southpole.aq/activities/historic.html))"
+       "country": "Antarctica"
       }
-     ]
+     ],
+     "heading": "1929 — Humanity flies over the South Pole for the first time"
     },
     {
      "type": "born",
-     "heading": "Born on this day",
      "events": [
       {
+       "body": "The American novelist best remembered for *Little Women* was born on November 29, 1832.\n\nHer literary career explored family relationships, financial hardship, independence and the ambitions of young women.\n\nHer own experiences of family responsibilities and economic difficulties helped inform a body of writing that continues to resonate with readers across generations.\n\nPublished in 1868, *Little Women* became one of the enduring classics of American literature. ([Library of Congress](https://www.loc.gov/item/today-in-history/november-29/))",
        "year": 1832,
        "title": "Louisa May Alcott",
-       "country": "United States",
        "topic": "Arts and culture",
-       "body": "The American novelist best remembered for *Little Women* was born on November 29, 1832.\n\nHer literary career explored family relationships, financial hardship, independence and the ambitions of young women.\n\nHer own experiences of family responsibilities and economic difficulties helped inform a body of writing that continues to resonate with readers across generations.\n\nPublished in 1868, *Little Women* became one of the enduring classics of American literature. ([Library of Congress](https://www.loc.gov/item/today-in-history/november-29/))"
+       "country": "United States"
       }
-     ]
+     ],
+     "heading": "Born on this day"
     },
     {
      "type": "didyouknow",
-     "heading": "Did you know?",
      "events": [
       {
+       "body": "Although an aircraft successfully flew over the South Pole in 1929, another 27 years passed before an aeroplane actually landed there.\n\nThe first successful landing took place in 1956, during preparations for international scientific research in Antarctica.\n\nThe permanent American scientific station at the South Pole was officially inaugurated in January 1957. ([South Pole ASMA](https://www.southpole.aq/activities/historic.html))",
        "year": 1956,
        "title": "",
-       "country": "Antarctica",
        "topic": "Exploration",
-       "body": "Although an aircraft successfully flew over the South Pole in 1929, another 27 years passed before an aeroplane actually landed there.\n\nThe first successful landing took place in 1956, during preparations for international scientific research in Antarctica.\n\nThe permanent American scientific station at the South Pole was officially inaugurated in January 1957. ([South Pole ASMA](https://www.southpole.aq/activities/historic.html))"
+       "country": "Antarctica"
       }
-     ]
+     ],
+     "heading": "Did you know?"
     }
    ],
    "closing": "*History reminds us that the world we inherit is shaped by decisions, discoveries and struggles that began long before us.*\n\n**Today in History — The past is never forgotten.**\n\n*An original daily editorial feature by IMMA News.*",
    "sources": [
     {
+     "url": "https://library.osu.edu/conquering-the-ice/the-south-pole-flight",
      "name": "The South Pole Flight (Conquering the Ice)",
-     "publisher": "Ohio State University Libraries",
-     "url": "https://library.osu.edu/conquering-the-ice/the-south-pole-flight"
+     "publisher": "Ohio State University Libraries"
     },
     {
+     "url": "https://www.guinnessworldrecords.com/world-records/first-flight-over-the-south-pole",
      "name": "First flight over the South Pole",
-     "publisher": "Guinness World Records",
-     "url": "https://www.guinnessworldrecords.com/world-records/first-flight-over-the-south-pole"
+     "publisher": "Guinness World Records"
     },
     {
+     "url": "https://www.southpole.aq/activities/historic.html",
      "name": "Activities: Historic",
-     "publisher": "South Pole Antarctic Specially Managed Area",
-     "url": "https://www.southpole.aq/activities/historic.html"
+     "publisher": "South Pole Antarctic Specially Managed Area"
     },
     {
+     "url": "https://www.loc.gov/item/today-in-history/november-29/",
      "name": "Today in History: November 29",
-     "publisher": "Library of Congress",
-     "url": "https://www.loc.gov/item/today-in-history/november-29/"
+     "publisher": "Library of Congress"
     }
    ],
-   "published_at": "2026-12-01T13:29:22.854Z",
-   "updated_at": "2026-12-01T13:29:22.854Z"
+   "status": "published",
+   "published_at": "2026-12-01T13:30:47.428192+00:00",
+   "created_at": "2026-12-01T13:30:47.428192+00:00",
+   "updated_at": "2026-12-01T13:30:47.428192+00:00",
+   "updated_by": null,
+   "cover": {
+    "date": "29 November 1929",
+    "line": "The first flight over the South Pole"
+   }
   },
   {
    "id": "08670bcd-3b67-47bf-a416-1adfdc9a06a8",
@@ -282,7 +285,8 @@
    "published_at": "2026-11-28T21:05:38.613343+00:00",
    "created_at": "2026-11-28T21:05:38.613343+00:00",
    "updated_at": "2026-11-28T21:05:38.613343+00:00",
-   "updated_by": null
+   "updated_by": null,
+   "cover": null
   }
  ]
 }
