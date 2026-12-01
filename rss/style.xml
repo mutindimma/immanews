@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: IMMA Style</title>
+  <link>https://immanews.com/news/style/</link>
+  <atom:link href="https://immanews.com/rss/style.xml" rel="self" type="application/rss+xml"/>
+  <description>Fashion, beauty and personal style.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: IMMA Style</title><link>https://immanews.com/news/style/</link></image>
+  <lastBuildDate>Sat, 28 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels</title>
+    <link>https://immanews.com/news/style/quiet-luxury-wardrobe-kenya/</link>
+    <guid isPermaLink="true">https://immanews.com/news/style/quiet-luxury-wardrobe-kenya/</guid>
+    <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA Style Editorial Desk</dc:creator>
+    <category>IMMA Style</category>
+    <description>Forget conspicuous logos and extravagant shopping trips. The most compelling wardrobes are built on beautiful proportions, thoughtful details and the confidence to develop a style of one&apos;s own.</description>
+  </item>
+</channel>
+</rss>

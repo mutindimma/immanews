@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: IMMA Living</title>
+  <link>https://immanews.com/news/living/</link>
+  <atom:link href="https://immanews.com/rss/living.xml" rel="self" type="application/rss+xml"/>
+  <description>Homes, food, family and intentional living.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: IMMA Living</title><link>https://immanews.com/news/living/</link></image>
+  <lastBuildDate>Sat, 28 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>The Christmas We Can Afford: Finding Joy in Kenya&apos;s Season of Rising Prices</title>
+    <link>https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/</link>
+    <guid isPermaLink="true">https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/</guid>
+    <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA Living Editorial Desk</dc:creator>
+    <category>IMMA Living</category>
+    <description>With food and transport costs climbing as December approaches, Kenyan families face a difficult question: how do we preserve the magic of Christmas without sacrificing our financial peace in January?</description>
+    <media:content url="https://immanews.com/images/stories/christmas-tabletop-1600.webp" medium="image">
+      <media:credit role="photographer">Mira Bozhko</media:credit>
+      <media:license href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</media:license>
+    </media:content>
+  </item>
+  <item>
+    <title>Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune</title>
+    <link>https://immanews.com/news/living/quiet-luxury-affordable-home-decor/</link>
+    <guid isPermaLink="true">https://immanews.com/news/living/quiet-luxury-affordable-home-decor/</guid>
+    <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA Living Editorial Desk</dc:creator>
+    <category>IMMA Living</category>
+    <description>An elegant home is not necessarily an expensive one. Discover how to transform your living space into a sophisticated sanctuary without stretching your finances.</description>
+    <media:content url="https://immanews.com/images/stories/quiet-luxury-living-room-1600.webp" medium="image">
+      <media:credit role="photographer">Jarosław Ceborski</media:credit>
+      <media:license href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</media:license>
+    </media:content>
+  </item>
+</channel>
+</rss>

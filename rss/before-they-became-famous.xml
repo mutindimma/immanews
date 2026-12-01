@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: Before They Became Famous</title>
+  <link>https://immanews.com/history/before-they-became-famous/</link>
+  <atom:link href="https://immanews.com/rss/before-they-became-famous.xml" rel="self" type="application/rss+xml"/>
+  <description>A signature IMMA News series on the early lives of remarkable people. New editions every Sunday.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: Before They Became Famous</title><link>https://immanews.com/history/before-they-became-famous/</link></image>
+  <lastBuildDate>Sun, 29 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>Before the World Records: Eliud Kipchoge, the Village Boy Who Ran into History</title>
+    <link>https://immanews.com/history/before-they-became-famous/eliud-kipchoge-before-the-world-records.html</link>
+    <guid isPermaLink="true">https://immanews.com/history/before-they-became-famous/eliud-kipchoge-before-the-world-records.html</guid>
+    <pubDate>Sun, 29 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Before They Became Famous</category>
+    <description>Before the Olympic medals and the marathon records, Eliud Kipchoge was a schoolboy from Nandi. Discover the runner before the fame.</description>
+    <media:content url="https://immanews.com/images/history/before-they-became-famous/eliud-kipchoge/eliud-kipchoge-berlin-marathon-2015-a.webp" medium="image">
+      <media:credit role="photographer">Denis Barthel / Wikimedia Commons</media:credit>
+      <media:license>CC BY-SA 4.0</media:license>
+    </media:content>
+  </item>
+  <item>
+    <title>Before He Became Mzee: The Fascinating Life of Jomo Kenyatta Before Politics</title>
+    <link>https://immanews.com/history/before-they-became-famous/jomo-kenyatta-before-politics.html</link>
+    <guid isPermaLink="true">https://immanews.com/history/before-they-became-famous/jomo-kenyatta-before-politics.html</guid>
+    <pubDate>Tue, 24 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Before They Became Famous</category>
+    <description>An orphan, a livestock herder, a carpenter and a water-meter reader. Discover the man before the presidency.</description>
+    <media:content url="https://immanews.com/images/history/before-they-became-famous/jomo-kenyatta/jomo-kenyatta-nairobi-1949.jpg" medium="image">
+      <media:credit role="photographer">Gopal Singh, Star Studio / Amarjit Chandan Archive</media:credit>
+      <media:license>CC BY-SA 4.0</media:license>
+    </media:content>
+  </item>
+</channel>
+</rss>

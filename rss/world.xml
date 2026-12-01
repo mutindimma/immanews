@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: World News</title>
+  <link>https://immanews.com/news/world/</link>
+  <atom:link href="https://immanews.com/rss/world.xml" rel="self" type="application/rss+xml"/>
+  <description>International news that matters to Kenyan readers.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: World News</title><link>https://immanews.com/news/world/</link></image>
+  <lastBuildDate>Wed, 25 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>US Jury Finds Huawei Guilty of Trade Secrets Conspiracy and Bank Fraud</title>
+    <link>https://immanews.com/news/world/huawei-guilty-trade-secrets-conspiracy/</link>
+    <guid isPermaLink="true">https://immanews.com/news/world/huawei-guilty-trade-secrets-conspiracy/</guid>
+    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>International</category>
+    <description>A federal jury in Brooklyn has convicted the Chinese telecoms giant on 10 of 12 counts but cleared it of racketeering, the most serious charge. Huawei says it will appeal.</description>
+    <media:content url="https://images.unsplash.com/photo-1779517670485-2976bc8e81b2?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Vong Vathanak / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>China Flies Its First Foreign Astronaut as Pakistan&apos;s Zeeshan Ali Heads to Tiangong</title>
+    <link>https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/</link>
+    <guid isPermaLink="true">https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/</guid>
+    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>International</category>
+    <description>The Shenzhou-24 spacecraft has lifted off from northwest China carrying two Chinese astronauts and Muhammad Zeeshan Ali, the first non-Chinese astronaut to visit China&apos;s space station.</description>
+    <media:content url="https://images.unsplash.com/photo-1541185934-01b600ea069c?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">SpaceX / Unsplash</media:credit>
+    </media:content>
+  </item>
+</channel>
+</rss>

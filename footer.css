@@ -206,3 +206,7 @@
   .sf *, .sf-cta *, .sf-dialog * { transition: none !important; scroll-behavior: auto !important; }
 }
 @media print { .sf-cta, .sf-news, .sf-legal, .sf-social, .sf-btn-wa { display: none !important; } }
+
+/* RSS link in the legal bar: a small, discreet feed icon */
+.sf-rss { display: inline-flex; align-items: center; gap: 5px; }
+.sf-rss-icon { flex: none; color: var(--sf-gold, #C5A059); }

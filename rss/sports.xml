@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: Sports</title>
+  <link>https://immanews.com/news/sports/</link>
+  <atom:link href="https://immanews.com/rss/sports.xml" rel="self" type="application/rss+xml"/>
+  <description>Kenyan and international sport.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: Sports</title><link>https://immanews.com/news/sports/</link></image>
+  <lastBuildDate>Mon, 23 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>Kenya&apos;s Mirriam Cherop Wins Thrilling Cross-Country Race in Spain</title>
+    <link>https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/</link>
+    <guid isPermaLink="true">https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/</guid>
+    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Sports</category>
+    <description>Kenyan distance runner Mirriam Cherop produced a powerful finishing sprint to win the women&apos;s race at the Cross Internacional de Atapuerca in Spain, defeating two Ethiopian challengers in a World Athletics Cross Country Tour Gold event.</description>
+    <media:content url="https://images.unsplash.com/photo-1760114852702-9c65fe257a52?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Sincerely Media / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener</title>
+    <link>https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/</link>
+    <guid isPermaLink="true">https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/</guid>
+    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Sports</category>
+    <description>Defending champions Kabras Sugar began their 2026/27 Kenya Cup campaign with a 20-15 victory over rivals KCB Rugby in Kakamega. Rayvone Ambale scored twice as the champions extended their remarkable unbeaten run.</description>
+    <media:content url="https://images.unsplash.com/photo-1791714997655-bd35fd515db9?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Xander Sauviller / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>Liverpool Thrash Manchester United 4-0 in Premier League Showdown</title>
+    <link>https://immanews.com/news/sports/liverpool-beat-manchester-united-4-0/</link>
+    <guid isPermaLink="true">https://immanews.com/news/sports/liverpool-beat-manchester-united-4-0/</guid>
+    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Sports</category>
+    <description>Liverpool secured an emphatic 4-0 victory over ten-man Manchester United on Sunday, November 22, in a difficult first match for United manager Mauricio Pochettino.</description>
+    <media:content url="https://immanews.com/images/stories/football-stadium-aerial-1600.webp" medium="image">
+      <media:credit role="photographer">Antonio Ochoa / Pexels</media:credit>
+    </media:content>
+  </item>
+</channel>
+</rss>

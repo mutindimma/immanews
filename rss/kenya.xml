@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: Kenya News</title>
+  <link>https://immanews.com/news/kenya/</link>
+  <atom:link href="https://immanews.com/rss/kenya.xml" rel="self" type="application/rss+xml"/>
+  <description>News from across Kenya, including Nairobi and national politics.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: Kenya News</title><link>https://immanews.com/news/kenya/</link></image>
+  <lastBuildDate>Wed, 25 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>eCitizen Users Told to Change Passwords as Government Probes Hacking Claim</title>
+    <link>https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/</guid>
+    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Kenya</category>
+    <description>The State Department for Immigration and Citizen Services says it is investigating online reports that hackers took data from eCitizen. It has not confirmed a breach, but is urging users to switch to strong, unique passwords.</description>
+    <media:content url="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Dan Nelson / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>KWS Begins Rhino-by-Rhino Count at Ol Pejeta After 17 Deaths</title>
+    <link>https://immanews.com/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/</guid>
+    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Kenya</category>
+    <description>Wildlife officials have started an audit of the black rhinos at Ol Pejeta Conservancy in Laikipia after 17 died this year. The conservancy says none of the deaths was caused by poaching.</description>
+    <media:content url="https://images.unsplash.com/photo-1790866268427-52d90d386804?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Dmitrii Zhodzishskii / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>Ruto Adds Ksh5 Billion to Hustler Fund and Lifts Loans to Ksh150,000</title>
+    <link>https://immanews.com/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/</guid>
+    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Kenya</category>
+    <description>President Ruto says the government will add a further Ksh5 billion to the Hustler Fund and move about 4.5 million regular borrowers to a loan product offering up to Ksh150,000 each.</description>
+    <media:content url="https://images.unsplash.com/photo-1637997840862-9aafaf835eed?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Kevin Menya / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>Opposition Quits IEBC Talks, Saying 2027 Reform Concerns Were Ignored</title>
+    <link>https://immanews.com/news/politics/opposition-quits-iebc-talks-2027-reforms/</link>
+    <guid isPermaLink="true">https://immanews.com/news/politics/opposition-quits-iebc-talks-2027-reforms/</guid>
+    <pubDate>Thu, 19 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Politics</category>
+    <description>Rigathi Gachagua and other opposition figures left a consultative session with the electoral commission, complaining that the issues they wanted discussed had been left off the programme. President William Ruto hit back hours later.</description>
+    <media:content url="https://images.unsplash.com/photo-1675855549790-20aabcde8db2?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">engin akyurt / Unsplash</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>Nine Killed in Two Nairobi Construction Collapses in Two Days</title>
+    <link>https://immanews.com/news/nairobi/nairobi-building-collapses-nine-killed/</link>
+    <guid isPermaLink="true">https://immanews.com/news/nairobi/nairobi-building-collapses-nine-killed/</guid>
+    <pubDate>Sat, 14 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Nairobi</category>
+    <description>An unfinished eight-storey block near the SGR terminus came down on Friday, killing six. Less than a day later, a wall at a Riverside excavation site fell on workers, killing at least three.</description>
+    <media:content url="https://images.unsplash.com/photo-1741916541913-7203d2be5e6e?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Salvador Rios / Unsplash</media:credit>
+    </media:content>
+  </item>
+</channel>
+</rss>

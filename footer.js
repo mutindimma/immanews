@@ -95,7 +95,7 @@
       { label: "Terms of Use", href: "/terms.html", show: "always" },
       { label: "Editorial Policy", href: "/editorial-policy.html", show: "always" },
       { label: "Sitemap", href: "/sitemap.html", show: "always" },
-      { label: "RSS Feed", href: "/feed.xml", show: "always" },
+      { label: "RSS Feeds", href: "/rss/", show: "always" },
       { label: "Accessibility", href: "/accessibility.html", show: "always" }
     ],
     owner: {
@@ -245,6 +245,8 @@
     '<path d="M11.2 3.2 18.8 16.8M18.8 3.2 11.2 16.8" stroke="#fff" stroke-width=".8"/>' +
     '<ellipse cx="15" cy="10" rx="3" ry="5.8" fill="#000"/><ellipse cx="15" cy="10" rx="1.9" ry="5.8" fill="#BB0000"/>' +
     '<ellipse cx="15" cy="10" rx=".55" ry="1.5" fill="#fff"/><path d="M15 5.3v2.4M15 12.3v2.4" stroke="#fff" stroke-width=".5"/></svg>';
+  const isRss = (h) => /^\/(rss\/|feed\.xml)/.test(h || "");
+  const RSS_ICON = '<svg class="sf-rss-icon" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="currentColor"><circle cx="5" cy="19" r="2.2"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5z"/><path d="M3 4a17 17 0 0 1 17 17h-3A14 14 0 0 0 3 7z"/></svg>';
   const ICON = {
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3.5l1.7 4.4-2.2 1.4a11 11 0 0 0 6.2 6.2l1.4-2.2L20 14.5V18a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
@@ -335,7 +337,7 @@ ${renderNewsletter(s)}
   <nav aria-label="Legal"><ul>
     ${legal.slice(0, 2).map((l) => `<li><a href="${esc(safeHref(l.href))}"${ext(l.href)}>${esc(l.label)}</a></li>`).join("")}
     <li><button type="button" class="sf-linkbtn" data-cookie-settings>Cookie Settings</button></li>
-    ${legal.slice(2).map((l) => `<li><a href="${esc(safeHref(l.href))}"${ext(l.href)}>${esc(l.label)}</a></li>`).join("")}
+    ${legal.slice(2).map((l) => `<li><a href="${esc(safeHref(l.href))}"${ext(l.href)}${isRss(l.href) ? ' class="sf-rss"' : ""}>${isRss(l.href) ? RSS_ICON : ""}${esc(l.label)}</a></li>`).join("")}
   </ul></nav>
   <button type="button" class="sf-top" data-back-to-top>${ICON.up}<span>Back to top</span></button>
 </div></div>

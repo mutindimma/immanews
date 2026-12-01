@@ -1,0 +1,25 @@
+/* Follow IMMA News (/rss/) — public feed directory. Uses the site's navy/gold tokens. */
+.rss-hero { background: var(--navy, #0B192C); color: #F4F1EA; border-bottom: 3px solid var(--gold, #C5A059); padding: 26px 0 40px; }
+.rss-crumbs { font: 500 .82rem var(--font-ui); color: rgba(244, 241, 234, .75); margin-bottom: 22px; }
+.rss-crumbs a { color: rgba(244, 241, 234, .9); }
+.rss-hero .kicker { color: var(--gold, #C5A059); }
+.rss-hero h1 { font: 700 clamp(2.1rem, 5vw, 3.2rem)/1.08 var(--font-head); color: #fff; margin: 8px 0 12px; }
+.rss-lead { max-width: 640px; margin: 0; font: 400 1.08rem/1.7 var(--font-body); color: rgba(244, 241, 234, .9); }
+.rss-body { padding: 36px 0 56px; max-width: 980px; }
+.rss-body h2 { font: 700 1.45rem var(--font-head); margin: 0 0 14px; padding-top: 12px; border-top: 2px solid var(--text); }
+.rss-body section + section { margin-top: 40px; }
+.rss-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rss-list--main { grid-template-columns: 1fr; }
+.rss-feed { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold, #C5A059); }
+.rss-feed-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rss-feed h3 { margin: 0; font: 700 1.12rem var(--font-ui); }
+.rss-n { font: 600 .75rem var(--font-ui); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.rss-feed p { margin: 6px 0 12px; font: 400 .95rem/1.55 var(--font-body); color: var(--text); }
+.rss-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+.rss-copy input { min-width: 0; min-height: 42px; padding: 0 10px; border: 1px solid var(--line); background: var(--soft); color: var(--text); font: 500 .85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.rss-copy .btn, .rss-copy .btn-outline { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.rss-how ol { padding-left: 1.3em; font: 400 1rem/1.7 var(--font-body); }
+.rss-how li { margin-bottom: 8px; }
+.rss-note { padding: 14px 16px; background: var(--soft); border-left: 3px solid var(--gold, #C5A059); font: 400 .92rem/1.6 var(--font-body); }
+@media (max-width: 760px) { .rss-list { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .rss-copy { grid-template-columns: 1fr 1fr; } .rss-copy input { grid-column: 1 / -1; } }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>IMMA News: Health</title>
+  <link>https://immanews.com/news/health/</link>
+  <atom:link href="https://immanews.com/rss/health.xml" rel="self" type="application/rss+xml"/>
+  <description>Health news and practical guides.</description>
+  <language>en-ke</language>
+  <copyright>© 2026 IMMA Media</copyright>
+  <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News: Health</title><link>https://immanews.com/news/health/</link></image>
+  <lastBuildDate>Mon, 23 Nov 2026 03:00:00 GMT</lastBuildDate>
+  <ttl>60</ttl>
+  <item>
+    <title>Medically Assisted Weight Loss: Safe Options and Medical Support Explained</title>
+    <link>https://immanews.com/news/health/medically-assisted-weight-loss-kenya/</link>
+    <guid isPermaLink="true">https://immanews.com/news/health/medically-assisted-weight-loss-kenya/</guid>
+    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Health</category>
+    <description>Managing weight safely often involves more than willpower alone. This guide outlines medically supervised programmes, prescription treatments, procedures, safety risks, and how to access care in Kenya.</description>
+    <media:content url="https://immanews.com/images/stories/doctor-patient-consultation-1600.webp" medium="image">
+      <media:credit role="photographer">Thirdman / Pexels</media:credit>
+    </media:content>
+  </item>
+  <item>
+    <title>7 High-Protein, High-Fibre Kenyan Meals for Healthy Weight Management</title>
+    <link>https://immanews.com/news/health/high-protein-high-fibre-kenyan-meals/</link>
+    <guid isPermaLink="true">https://immanews.com/news/health/high-protein-high-fibre-kenyan-meals/</guid>
+    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
+    <dc:creator>IMMA News</dc:creator>
+    <category>Health</category>
+    <description>Balanced meals rich in protein and dietary fibre help promote fullness and steady energy. Here are seven affordable, flavourful Kenyan-inspired recipes with estimated nutrition and practical preparation tips.</description>
+    <media:content url="https://images.unsplash.com/photo-1666181551815-b9adecb24e46?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
+      <media:credit role="photographer">Keesha&apos;s Kitchen / Unsplash</media:credit>
+    </media:content>
+  </item>
+</channel>
+</rss>
