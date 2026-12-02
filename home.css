@@ -363,3 +363,13 @@ body.home .tih-band, .hp-btbf, .hp-videos, .hp-useful, .hp-nl {
   :root:not([data-theme="light"]) .hp-head.hp-head--life h2, :root:not([data-theme="light"]) .hp-head.hp-head--life h2 span, :root:not([data-theme="light"]) .hp-head.hp-head--life .hp-head-dek, :root:not([data-theme="light"]) .hp-head.hp-head--life .hp-head-link { color: #fff !important; }
   :root:not([data-theme="light"]) .hp-head.hp-head--edu h2, :root:not([data-theme="light"]) .hp-head.hp-head--edu h2 span, :root:not([data-theme="light"]) .hp-head.hp-head--edu .hp-head-dek, :root:not([data-theme="light"]) .hp-head.hp-head--edu .hp-head-link { color: #14213D !important; }
 }
+
+/* Kenya Elections 2027 countdown: a compact widget in the Kenya column */
+.ut-flag { display: inline-grid; grid-template-rows: repeat(3, 3px); width: 14px; border: 1px solid rgba(0, 0, 0, .25); flex: none; }
+.ut-flag i:nth-child(1) { background: #000; } .ut-flag i:nth-child(2) { background: #BB0000; } .ut-flag i:nth-child(3) { background: #006600; }
+body.home .hp-countdown .kicker { display: inline-flex; align-items: center; gap: 8px; }
+body.home .hp-countdown--desk { display: block; margin-top: 16px; padding: 12px 14px 12px; border: 1px solid var(--hair); border-top: 3px solid var(--red); background: var(--paper-2); }
+body.home .hp-countdown--desk .kicker { font-size: .68rem; letter-spacing: .12em; }
+body.home .hp-countdown--desk .hp-countdown-n { margin: 8px 0 4px; }
+body.home .hp-countdown--desk b { font-size: 2rem; }
+body.home .hp-countdown--desk p:last-child { margin: 0; font-size: .78rem; line-height: 1.45; }

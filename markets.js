@@ -10,10 +10,10 @@
   if (bar) bar.hidden = false;
 
   const ROWS = [
-    { id: "usdkes", name: "USD / KES" },
-    { id: "eurkes", name: "EUR / KES" },
-    { id: "gbpkes", name: "GBP / KES" },
-    { id: "gold",   name: "Gold (oz)" },
+    { id: "usdkes", name: "USD/KES" },
+    { id: "eurkes", name: "EUR/KES" },
+    { id: "gbpkes", name: "GBP/KES" },
+    { id: "gold",   name: "Gold" },
     { id: "btc",    name: "Bitcoin" }
   ];
   list.innerHTML = ROWS.map((r) =>
@@ -79,7 +79,7 @@
     const time = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(11, 16);   // Nairobi time
     const ok = [...list.querySelectorAll("b")].some((b) => b.textContent !== "—" && b.textContent !== "…");
     // the source names are shown with the time, so readers know where each price comes from
-    if (t) t.innerHTML = ok ? `${time} EAT · Data: <a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener" title="Currency rates (daily)">currency-api</a>, <a href="https://gold-api.com/" target="_blank" rel="noopener">gold-api</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a>` : "Market data is unavailable right now.";
+    if (t) t.innerHTML = ok ? `Updated ${time} EAT (Nairobi time).<br>Exchange rates: <a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener">currency-api</a> (daily rates; change since the previous day).<br>Gold: <a href="https://gold-api.com/" target="_blank" rel="noopener">gold-api</a> (US dollars per troy ounce).<br>Bitcoin: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> (change over 24 hours).<br>For information only, not financial advice.` : "Market data is unavailable right now.";
   }
   loadAll();
   setInterval(loadAll, 5 * 60 * 1000); // refresh every 5 minutes

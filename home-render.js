@@ -185,8 +185,11 @@
       .filter((d) => d.list.length)
       .sort((a, b) => dOrder.indexOf(a.key) - dOrder.indexOf(b.key));
     const days = daysToElection();
-    const countdown = `<aside class="countdown hp-countdown" id="election" aria-label="Kenya Elections 2027 countdown">
-          <span class="kicker">Kenya Elections 2027</span>
+    // Kenya Elections 2027 countdown: a compact widget in the Kenya column (below the News section
+    // if there is no Kenya column). header.js and script.js keep the number current.
+    const inKenya = desks.some((d) => d.key === "kenya") && !hidden.has("news");
+    const countdown = `<aside class="countdown hp-countdown${inKenya ? " hp-countdown--desk" : ""}" id="election" aria-label="Kenya Elections 2027 countdown">
+          <span class="kicker"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Kenya Elections 2027</span>
           <p class="hp-countdown-n"><b data-election-days>${days > 0 ? days : ""}</b> <span data-election-label>${days > 1 ? "days to go" : days === 1 ? "day to go" : ""}</span></p>
           <p>Tuesday 10 August 2027 · <a href="https://www.iebc.or.ke/" target="_blank" rel="noopener">IEBC information</a></p>
         </aside>`;
@@ -196,8 +199,9 @@
             <h3 class="hp-desk-h" id="h-${d.key}"><a href="${esc(d.path)}">${esc(d.name)}</a></h3>
             ${card(d.list[0], { kicker: sectionLabel(d.list[0]) !== d.name, size: [480, 360], widths: [240, 320, 480, 720], sizes: "(max-width: 700px) 120px, 25vw" })}
             ${d.list.length > 1 ? `<ul class="hp-desk-more">${d.list.slice(1, 3).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a> <time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time></li>`).join("")}</ul>` : ""}
+            ${d.key === "kenya" ? countdown : ""}
           </section>`).join("")}</div>
-        ${countdown}
+        ${inKenya ? "" : countdown}
       </div></section>` : `<div class="wrap">${countdown}</div>`;
 
     // Signature features (Morning Brief, Kenya Explained, ...) appear once they have stories
