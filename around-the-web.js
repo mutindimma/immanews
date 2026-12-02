@@ -24,13 +24,13 @@
     if (!r.ok) throw new Error("HTTP " + r.status);
     return (await r.json()).filter((x) => x.title && safe(x.url));
   }
-  const link = (x, cls) => `<a class="${cls}" href="${esc(safe(x.url))}" target="_blank" rel="noopener nofollow" aria-label="${esc(x.title)} (${esc(x.outlet)}, opens in a new tab)">`;
+  const link = (x, cls, label) => `<a class="${cls}" href="${esc(safe(x.url))}" target="_blank" rel="noopener nofollow"${label === false ? "" : ` aria-label="${esc(x.title)} (${esc(x.outlet)}, opens in a new tab)"`}>`;
 
   function side(box) {
     load(8, "top").then((rows) => {
       if (!rows.length) return;
       box.querySelector(".atw-list").innerHTML = rows.map((x) => `
-        <li>${link(x, "atw-link")}<span class="atw-outlet">${esc(x.outlet)}</span><span class="atw-title">${esc(x.title)}</span></a>
+        <li>${link(x, "atw-link", false)}<span class="atw-outlet">${esc(x.outlet)}</span><span class="atw-title">${esc(x.title)}</span><span class="sr-only"> (opens in a new tab)</span></a>
           <span class="atw-time">${esc(ago(x.published_at))}</span></li>`).join("");
       box.hidden = false;
     }).catch(() => {});

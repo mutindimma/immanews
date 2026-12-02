@@ -919,8 +919,10 @@ const home = HOME.render(homeData, {});
 // Start downloading the lead story's photo before anything else (faster Largest Contentful Paint)
 const lead = homeData.stories.find((s) => s.key === home.lead);
 if (lead && U.resizable(lead.image)) {
+  // same picture sizes as the lead story in home-render.js (16:9)
+  const HR = HOME.HERO, at = (w) => img(lead.image, w, Math.round(w * HR.h / HR.w));
   inject("index.html", "<!-- HERO-PRELOAD:START -->", "<!-- HERO-PRELOAD:END -->",
-    `<link rel="preload" as="image" href="${esc(img(lead.image, 1200, 750))}" imagesrcset="${esc(img(lead.image, 800, 500))} 800w, ${esc(img(lead.image, 1200, 750))} 1200w, ${esc(img(lead.image, 1600, 1000))} 1600w" imagesizes="(max-width: 820px) 100vw, 55vw" fetchpriority="high">`);
+    `<link rel="preload" as="image" href="${esc(at(HR.w))}" imagesrcset="${HR.widths.map((w) => esc(at(w)) + " " + w + "w").join(", ")}" imagesizes="${HR.sizes}" fetchpriority="high">`);
 }
 console.log(`homepage: ${home.count} stories; lead: ${lead ? lead.title : "none"}`);
 

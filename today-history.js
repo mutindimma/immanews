@@ -127,6 +127,7 @@
   }
 
   // Homepage band: today's date, the featured event and photograph, three more events, two links
+  // Homepage section (2026 design): a large calendar date, the day's lead story and "Also on this day"
   function teaser(ed, today) {
     if (!ed) return `<section class="tih-band" data-section="tih" data-tih-home hidden></section>`;
     const isToday = ed.edition_date === (today || nairobiToday());
@@ -135,23 +136,24 @@
     const e = lead && lead.event;
     const im = e && e.image && e.image.src ? e.image : null;
     const m = im && SET.exec(im.src);
-    const pic = im ? `<a class="tih-band-img" href="${esc(url(ed))}" tabindex="-1" aria-hidden="true"><img src="${esc(m ? `/images/stories/${m[1]}-800.webp` : im.src)}" alt="" width="640" height="480" loading="lazy" decoding="async"></a>` : "";
+    const p = parts(ed.edition_date);
+    const pic = im ? `<div class="tih-band-img"><img src="${esc(m ? `/images/stories/${m[1]}-800.webp` : im.src)}" alt="${esc(im.alt || "")}" width="640" height="480" loading="lazy" decoding="async"></div>` : "";
     return `<section class="tih-band" data-section="tih" data-tih-home data-slug="${esc(ed.slug)}" aria-labelledby="h-tih"><div class="wrap">
-      <div class="sec-head"><h2 id="h-tih">Today in History</h2><a href="${BASE}">Explore the Archive →</a></div>
-      <p class="tih-band-date"><time datetime="${esc(ed.edition_date)}">${isToday ? esc(fullDate(ed.edition_date)) : "Latest edition · " + esc(longDate(ed.edition_date))}</time> <i>·</i> <span>${TAGLINE}</span></p>
-      <div class="tih-band-grid">
+      <div class="tih-band-head"><h2 id="h-tih">Today in History</h2><a href="${BASE}">Explore the archive <span aria-hidden="true">→</span></a></div>
+      <div class="tih-band-grid${more.length ? "" : " tih-band-grid--two"}">
+        <p class="tih-band-cal"><time datetime="${esc(ed.edition_date)}"><b>${p.d}</b><span>${MONTHS[p.m - 1]}</span></time><small>${isToday ? "Today's edition" : "Latest edition · " + p.y}</small></p>
         <article class="tih-band-lead">
           ${pic}
-          <div>
+          <div class="tih-band-body">
             ${e && e.year ? `<p class="tih-band-year">${esc(e.year)}</p>` : ""}
             <h3><a href="${esc(url(ed))}">${esc(lead ? lead.section.heading || e.title : ed.title)}</a></h3>
             <p class="dek">${esc(ed.dek || plain(e && e.body).slice(0, 220))}</p>
             ${im && im.credit ? `<p class="tih-band-credit">Image: ${esc(im.credit)}</p>` : ""}
+            <p class="tih-band-links"><a class="tih-band-read" href="${esc(url(ed))}">Read more<span class="sr-only">: ${esc(ed.title)}</span> <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
-        ${more.length ? `<ol class="tih-band-more">${more.map((x) => `<li><span class="tih-year">${esc(x.year)}</span><a href="${esc(x.url)}">${esc(x.title)}</a></li>`).join("")}</ol>` : ""}
+        ${more.length ? `<div class="tih-band-also"><h3 class="tih-also-h">Also on this day</h3><ol class="tih-band-more">${more.map((x) => `<li><span class="tih-year">${esc(x.year)}</span><a href="${esc(x.url)}">${esc(x.title)}</a></li>`).join("")}</ol></div>` : ""}
       </div>
-      <p class="tih-band-links"><a class="btn" href="${esc(url(ed))}">Read Today's History</a> <a class="btn-outline" href="${BASE}">Explore the Archive</a></p>
     </div></section>`;
   }
 

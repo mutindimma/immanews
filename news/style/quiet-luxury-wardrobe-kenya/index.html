@@ -70,32 +70,39 @@
   <div class="ut-bar">
     <div class="wrap ut-inner">
       <span class="ut-date" data-today>Wednesday, 2 December 2026</span>
-      <span class="ut-weather" data-weather-mini hidden></span>
-      <a class="ut-election" href="https://www.iebc.or.ke/" target="_blank" rel="noopener" title="Kenya General Election: Tuesday 10 August 2027 (IEBC)"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Elections 2027 <b data-election-days>251</b> <span data-election-label>days to go</span></a>
-      <span class="ut-links">
-        <a href="/advertise.html">Advertise</a>
-        <a href="#sf-newsletter" data-newsletter-link>Newsletter</a>
-        <a href="/signin.html" data-auth-link>Sign in</a>
-        <button type="button" class="ut-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-      </span>
+      <button type="button" class="ut-more" data-ut-more aria-expanded="false" aria-controls="ut-extra"><span>More</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="ut-extra" id="ut-extra">
+        <span class="ut-weather" data-weather-mini hidden></span>
+        <a class="ut-election" href="https://www.iebc.or.ke/" target="_blank" rel="noopener" title="Kenya General Election: Tuesday 10 August 2027 (IEBC)"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Elections 2027 <b data-election-days>251</b> <span data-election-label>days to go</span></a>
+        <span class="ut-links">
+          <a href="/advertise.html">Advertise</a>
+          <a href="#sf-newsletter" data-newsletter-link>Newsletter</a>
+          <a href="/signin.html" data-auth-link>Sign in</a>
+        </span>
+        <form class="mh-search ut-search" action="/index.html" method="get" role="search">
+          <label class="sr-only" for="mh-q">Search IMMA News</label>
+          <input id="mh-q" type="search" name="q" placeholder="Search IMMA News" autocomplete="off">
+          <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+        </form>
+        <div class="ut-markets" data-ut-markets hidden><span class="ut-mk-title">Markets</span><ul id="markets-list"></ul><span class="ut-mk-src" id="markets-updated"></span></div>
+      </div>
+      <button type="button" class="ut-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
   <header class="masthead" id="top">
     <div class="wrap mh-inner">
       <div class="mh-left">
         <button type="button" class="mh-menu" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Sections menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Sections</span></button>
-        <form class="mh-search" action="/index.html" method="get" role="search">
-          <label class="sr-only" for="mh-q">Search IMMA News</label>
-          <input id="mh-q" type="search" name="q" placeholder="Search" autocomplete="off">
-          <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-        </form>
+        <p class="mh-motto">Rooted in Africa.<br>Connected to the World.</p>
       </div>
-      <a class="mh-logo" href="/" aria-label="IMMA News home">
-        <img class="logo-light" src="/images/imma-news-masthead.webp" alt="IMMA News" width="219" height="160">
-        <img class="logo-dark" src="/images/imma-news-masthead-reverse.webp" alt="" width="219" height="160">
-      </a>
+      <div class="mh-center">
+        <a class="mh-logo" href="/" aria-label="IMMA News home">
+          <img class="logo-light" src="/images/imma-news-masthead-cobalt.webp" alt="IMMA News" width="219" height="160">
+          <img class="logo-dark" src="/images/imma-news-masthead-reverse.webp" alt="" width="219" height="160">
+        </a>
+        <p class="mh-tagline">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
+      </div>
       <div class="mh-right">
-        <p class="mh-tagline">Inform. Inspire. Educate.</p>
         <a class="mh-subscribe" href="#sf-newsletter" data-newsletter-link>Subscribe</a>
       </div>
     </div>
@@ -338,7 +345,7 @@
   <div class="sf-cta-copy"><p class="sf-eyebrow">Advertising &amp; partnerships</p><h2 id="sf-cta-h">Put Your Brand Where Kenya Reads.</h2><p>Discover advertising and partnership opportunities with IMMA News.</p></div>
   <div class="sf-cta-btns"><a class="sf-btn sf-btn-gold" href="/advertise.html">Advertise With Us</a><a class="sf-btn sf-btn-ghost" href="/advertise.html#packages">View Advertising Packages</a></div>
 </div></section>
-<footer class="sf" id="site-footer" data-site-footer data-cats="[&quot;Health&quot;,&quot;History &amp; Heritage&quot;,&quot;IMMA Living&quot;,&quot;IMMA Style&quot;,&quot;International&quot;,&quot;Kenya&quot;,&quot;Nairobi&quot;,&quot;Politics&quot;,&quot;Sports&quot;,&quot;Travel&quot;]" style="--sf-bg:#0B192C;--sf-gold:#C5A059;--sf-text:#FFFFFF;--sf-muted:#B9C1CD;--sf-line:#2B3A50">
+<footer class="sf" id="site-footer" data-site-footer data-cats="[&quot;Health&quot;,&quot;History &amp; Heritage&quot;,&quot;IMMA Living&quot;,&quot;IMMA Style&quot;,&quot;International&quot;,&quot;Kenya&quot;,&quot;Nairobi&quot;,&quot;Politics&quot;,&quot;Sports&quot;,&quot;Travel&quot;]" style="--sf-bg:#0038B8;--sf-gold:#FFDD00;--sf-text:#FFFFFF;--sf-muted:#DCE4F8;--sf-line:#2F5BC6">
 <section class="sf-news" aria-labelledby="sf-news-h"><div class="wrap sf-news-inner">
   <div class="sf-news-copy"><p class="sf-eyebrow">The IMMA News newsletter</p><h2 id="sf-news-h">Stay Informed. Stay Ahead.</h2><p>Kenya&#39;s news, insights and essential information, delivered to your inbox.</p></div>
   <form class="sf-news-form" data-newsletter novalidate>

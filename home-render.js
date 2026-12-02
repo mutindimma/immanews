@@ -1,22 +1,32 @@
-// IMMA News — homepage renderer.
+// IMMA News — homepage renderer (2026 redesign: News · Lifestyle · Education).
 // tools/build_articles.js uses it to write the homepage as real HTML (so readers without
 // JavaScript and search engines see every story); script.js uses it again in the browser
-// when administrators choose a different lead story, featured stories or section order.
-// Only published content is used: empty sections are not shown at all.
+// when administrators choose a different lead story, featured stories, labels or hidden sections.
+// Only published content is used: an empty section is not shown at all, and nothing is made up.
+//
+// Page order: B Top Stories · (premium advert) · C Latest News · D News desks + election countdown
+// · features · E IMMA Lifestyle · F IMMA Education · G Today in History · H Before They Became Famous
+// · I Videos · J Resource Centre + Around the Web · Directory · K The IMMA Edit (newsletter).
+// (A, the leaderboard advert, sits in index.html above the edition.)
 (function (root) {
   "use strict";
-  const U = typeof module === "object" && module.exports ? require("./story-url.js") : root.IMMA_URL;
-  const TIH = typeof module === "object" && module.exports ? require("./today-history.js") : root.IMMA_TIH;
+  const isNode = typeof module === "object" && module.exports;
+  const U = isNode ? require("./story-url.js") : root.IMMA_URL;
+  const TIH = isNode ? require("./today-history.js") : root.IMMA_TIH;
+  const TAX = isNode ? require("./taxonomy.js") : root.IMMA_TAXONOMY;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shortDate = (d) => new Date(String(d).slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const ELECTION = Date.UTC(2027, 7, 10);   // Tuesday 10 August 2027 (IEBC)
+  const daysToElection = () => { const n = new Date(Date.now() + 3 * 3600000); return Math.round((ELECTION - Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())) / 86400000); };
 
-  const SECTION_NAMES = { kenya: "Kenya", world: "International", business: "Business & Economy", sports: "Sports" };
   const FEATURES = {
     "morning-brief": { name: "The IMMA Morning Brief", dek: "What Kenya needs to know this morning." },
     "kenya-explained": { name: "Kenya Explained", dek: "The issues behind the headlines, made clear." },
     "made-in-kenya": { name: "Made in Kenya", dek: "Kenyan makers, founders and the things they build." },
     "weekend-edition": { name: "The Weekend Edition", dek: "Longer reads for slower days." }
   };
+  // Keys administrators can hide (home-admin.js). The page order itself is fixed by the design;
+  // a saved order still decides the order of the News desks (Kenya, World, Business, Sports).
   const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "videos", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
   const TYPES = { analysis: "Analysis", opinion: "Opinion", sponsored: "Sponsored", guide: "Guide", explainer: "Explainer" };
 
@@ -28,184 +38,247 @@
     if (opts.ai !== false && (s.imageAi || /AI-generated|AI generated/i.test(s.caption || ""))) out.push('<span class="tag tag--ai">AI-generated image</span>');
     return out.join(" ");
   }
-  const sectionLabel = (s) => s.series ? "History & Heritage" : s.category === "International" ? "World" : s.category;
-  const img = (s, w, h) => s.image ? (U && U.resizable(s.image) ? U.imageUrl(s.image, w, h) : s.image) : "/images/placeholder.svg";
-  const srcset = (s, sizes) => s.image && U && U.resizable(s.image) ? ` srcset="${sizes.map(([w, h]) => esc(U.imageUrl(s.image, w, h)) + " " + w + "w").join(", ")}"` : "";
+  const sectionLabel = (s) => s.series ? "History & Heritage" : TAX ? TAX.label(s.category) : (s.category === "International" ? "World" : s.category);
+  const pillarKey = (s) => (TAX ? TAX.pillarOf(s.category).key : (["IMMA Living", "IMMA Style", "Health", "Travel"].includes(s.category) ? "lifestyle" : "news"));
+  // The brand wordmarks of the two magazines keep their identity wherever they appear
+  const BRANDS = { "IMMA Living": "LIVING", "IMMA Style": "STYLE" };
+  const kicker = (s, extra) => {
+    const brand = BRANDS[s.category] ? `<span class="hp-brand">IMMA <b>${BRANDS[s.category]}</b></span>` : `<span>${esc(sectionLabel(s))}</span>`;
+    const t = tags(s);
+    return `<p class="hp-kicker">${brand}${extra ? ` <span class="hp-kicker-sub">${esc(extra)}</span>` : ""}${t ? " " + t : ""}</p>`;
+  };
 
-  function story(s, o = {}) {
-    const [w, h] = o.size || [600, 400];
-    const pic = o.image === false ? "" : `<a class="thumb" href="${esc(s.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(s, w, h))}"${srcset(s, [[w, h], [w * 2, h * 2]])} sizes="${o.sizes || "(max-width: 820px) 110px, 33vw"}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></a>`;
-    return `<article class="story${o.big ? " story--big" : ""}">
+  // Pictures: the right size for where they are shown, and alt text from the caption (credit removed).
+  // A story without a photo gets a text-only card, never an empty box.
+  const altOf = (s) => String(s.caption || "").replace(/\s*(Photo|Image|Picture)s?:\s.*$/i, "").replace(/\s+/g, " ").trim();
+  function picture(s, cls, w, h, widths, sizes, o = {}) {
+    if (!s.image) return "";
+    const r = h / w;
+    const one = (x) => (U && U.resizable(s.image) ? U.imageUrl(s.image, x, Math.round(x * r)) : s.image);
+    const set = U && U.resizable(s.image) ? [...new Set(widths.map((x) => one(x) + " " + x + "w"))] : [];
+    return `<div class="hp-pic ${cls}"><img src="${esc(one(w))}"${set.length > 1 ? ` srcset="${esc(set.join(", "))}" sizes="${sizes}"` : ""} alt="${esc(altOf(s))}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>`;
+  }
+  const meta = (s) => `<p class="hp-meta"><time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time></p>`;
+
+  // A story card: the whole card is one link (the headline), so keyboard and screen-reader
+  // users meet each story once.
+  function card(s, o = {}) {
+    const pic = o.image === false ? "" : picture(s, o.ratio || "hp-pic--43", ...(o.size || [600, 450]), o.widths || [400, 600, 900], o.sizes || "(max-width: 700px) 100vw, 25vw");
+    return `<article class="hp-card${pic ? "" : " hp-card--text"}${o.cls ? " " + o.cls : ""}">
           ${pic}
-          <p class="kicker">${esc(sectionLabel(s))} ${tags(s)}</p>
-          <h3><a href="${esc(s.url)}">${esc(s.title)}</a></h3>
-          ${o.dek === false ? "" : `<p>${esc(s.summary)}</p>`}
-          <p class="byline"><time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time></p>
+          <div class="hp-card-text">${o.kicker === false ? "" : kicker(s, o.sub)}
+          <h3 class="hp-h"><a href="${esc(s.url)}">${esc(s.title)}</a></h3>
+          ${o.dek ? `<p class="hp-dek">${esc(s.summary)}</p>` : ""}
+          ${o.meta === false ? "" : meta(s)}</div>
         </article>`;
   }
-
-  function sectionBlock(id, title, link, list, o = {}) {
-    if (!list.length) return "";
-    const [first, ...rest] = list;
-    const body = o.three
-      ? `<div class="hsec-grid">${list.slice(0, 3).map((s) => story(s, { size: [600, 400], sizes: "(max-width: 820px) 100vw, 30vw" })).join("")}</div>`
-      : `<div class="hsec-grid">${story(first, { big: true, size: [900, 600], sizes: "(max-width: 820px) 100vw, 55vw" })}<div class="hsec-list">${rest.slice(0, 4).map((s) => story(s, { image: false })).join("")}</div></div>`;
-    return `<section class="hsec${o.three ? " hsec--three" : ""}" data-section="${id}" aria-labelledby="h-${id}">
-        <div class="sec-head"><h2 id="h-${id}">${esc(title)}</h2>${link ? `<a href="${esc(link)}">More ${esc(title)} →</a>` : ""}</div>
-        ${body}
-      </section>`;
-  }
+  const head = (id, title, link, linkText, o = {}) => `<div class="hp-head${o.cls ? " " + o.cls : ""}">
+          <h2 id="h-${id}">${title}</h2>${o.dek ? `<p class="hp-head-dek">${esc(o.dek)}</p>` : ""}${link ? `<a class="hp-head-link" href="${esc(link)}">${esc(linkText)} <span aria-hidden="true">→</span></a>` : ""}
+        </div>`;
+  const chips = (pillar, categories, extra = []) => {
+    if (!TAX) return "";
+    const p = TAX.PILLARS.find((x) => x.key === pillar);
+    const list = TAX.activeSubs(p, categories).map((s) => [s.name, s.path]).concat(extra);
+    return list.length ? `<ul class="hp-chips" aria-label="${esc(p.name)} sections">${list.map(([n, u]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}</ul>` : "";
+  };
 
   /**
-   * data: { stories: [...], series: [...], resources: [...], directory: true }
+   * data: { stories: [...], series: [...], history, resources: [...], directory: true }
    * settings: { lead, featured: [], order: [], hidden: [], labels: {} }
    */
   function render(data, settings = {}) {
     const labels = settings.labels || {};
+    const hidden = new Set(settings.hidden || []);
     const all = data.stories.map((s) => Object.assign({}, s, labels[s.key] ? { type: labels[s.key] } : {}))
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const categories = [...new Set(all.map((s) => s.category))].concat((data.series || []).length ? ["History & Heritage"] : []);
     const byKey = (k) => all.find((s) => s.key === k);
-    const newsOnly = all.filter((s) => s.category !== "IMMA Living" && s.category !== "IMMA Style");   // magazine sections have their own bands
-    const lead = byKey(settings.lead) || newsOnly.find((s) => s.featured) || newsOnly[0] || all[0];
-    if (!lead) return { main: '<p class="empty">Stories will appear here soon.</p>', count: 0 };
-    const featured = (settings.featured || []).map(byKey).filter((s) => s && s !== lead);
-    const support = featured.concat(newsOnly.filter((s) => s !== lead && !featured.includes(s))).slice(0, 3);
-    const top = [lead, ...support];
-    const rest = all.filter((s) => !top.includes(s));
-    const latest = rest.slice(0, 5);
-    // Sections avoid repeating stories already shown above; with few stories they may repeat Latest
-    const inSec = (cats) => {
-      const fresh = all.filter((s) => cats.includes(s.category) && !top.includes(s) && !latest.includes(s));
-      return fresh.length ? fresh : all.filter((s) => cats.includes(s.category) && !top.includes(s)).slice(0, 3);
-    };
-    const hidden = new Set(settings.hidden || []);
+    const news = all.filter((s) => pillarKey(s) === "news");
+    const lifestyle = all.filter((s) => pillarKey(s) === "lifestyle"
+      && !(hidden.has("living") && s.category === "IMMA Living") && !(hidden.has("style") && s.category === "IMMA Style"));
+    const education = all.filter((s) => pillarKey(s) === "education");
 
-    const blocks = {
-      latest: () => latest.length ? `<section class="hsec" data-section="latest" aria-labelledby="h-latest">
-        <div class="sec-head"><h2 id="h-latest">Latest News</h2><a href="/news/">All stories →</a></div>
-        <ol class="river">${latest.map((s) => `<li><time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time>
-          <div><p class="kicker">${esc(sectionLabel(s))} ${tags(s)}</p><h3><a href="${esc(s.url)}">${esc(s.title)}</a></h3><p>${esc(s.summary)}</p></div>
-          <a href="${esc(s.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(s, 264, 176))}" alt="" width="132" height="88" loading="lazy" decoding="async"></a></li>`).join("")}</ol>
-      </section>` : "",
-      kenya: () => sectionBlock("kenya", "Kenya", "/news/kenya/", inSec(["Kenya", "Nairobi", "Politics"])),
-      world: () => sectionBlock("world", "World", "/news/world/", inSec(["International"])),
-      business: () => sectionBlock("business", "Business & Economy", "/news/business/", inSec(["Business"])),
-      sports: () => sectionBlock("sports", "Sports", "/news/sports/", inSec(["Sports"]), { three: true }),
-      tih: () => TIH ? TIH.teaser(data.history || null) : "",
-      // Videos from official YouTube channels: filled in the browser by videos.js (hidden until loaded)
-      videos: () => `<section class="feature-band vd-home" data-section="videos" data-videos="home" hidden aria-labelledby="h-videos"><div class="wrap">
-          <div class="sec-head"><h2 id="h-videos">Videos</h2><a href="/videos/">All videos →</a></div>
-          <div class="vd-grid vd-grid--home"></div>
-          <p class="vd-home-note">From official channels on YouTube, including the BBC, DW, the UN, WHO, World Athletics, FIFA and the Olympics. Press play to watch here.</p>
-        </div></section>`,
-      btbf: () => {
-        const ed = (data.series || [])[0];
-        if (!ed) return "";
-        return `<section class="feature-band" data-section="btbf" aria-labelledby="h-btbf"><div class="wrap">
-          <div class="sec-head"><h2 id="h-btbf">Before They Became Famous</h2><a href="/history/before-they-became-famous/">All editions →</a></div>
-          <div class="btbf"><a href="${esc(ed.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(ed.image)}" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
-          <div><p class="kicker">History &amp; Heritage · Edition ${esc(ed.edition || "")}</p><h3><a href="${esc(ed.url)}">${esc(ed.title)}</a></h3><p class="dek">${esc(ed.summary)}</p>
-          <p class="byline">A weekly series, every Sunday</p></div></div></div></section>`;
-      },
-      living: () => {
-        const living = all.filter((s) => s.category === "IMMA Living");   // newest first: the latest is featured automatically
-        const list = living.concat(all.filter((s) => !living.includes(s) && (["Health", "Travel", "Lifestyle"].includes(s.category) || s.feature === "imma-living"))).slice(0, 3);
-        if (!list.length) return "";
-        return `<section class="living" data-section="living" aria-labelledby="h-living"><div class="wrap">
-          <div class="sec-head"><h2 id="h-living">IMMA Living</h2><a href="${living.length ? "/news/living/" : "/news/health/"}">${living.length ? "All IMMA Living →" : "Health, food &amp; travel →"}</a></div>
-          <div class="hsec--three"><div class="hsec-grid">${list.map((s) => story(s, { size: [600, 400], sizes: "(max-width: 820px) 100vw, 30vw" })).join("")}</div></div></div></section>`;
-      },
-      style: () => {
-        const list = all.filter((s) => s.category === "IMMA Style");   // newest first: the latest edition is featured automatically
-        if (!list.length) return "";
-        const ed = list[0], more = list.slice(1, 4);
-        return `<section class="sty-band" data-section="style" aria-labelledby="h-style"><div class="wrap">
-          <div class="sty-band-mast"><h2 id="h-style" class="sty-wordmark">IMMA <span>STYLE</span></h2><p>The art of being beautifully yourself.</p></div>
-          <div class="sty-band-grid">
-            <a class="sty-band-img" href="${esc(ed.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(ed, 800, 600))}" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-            <div class="sty-band-text"><p class="sty-kicker">${esc(ed.subcategory || "IMMA Style")}${ed.edition ? ` · Edition ${esc(ed.edition)}` : ""}</p>
-              <h3><a href="${esc(ed.url)}">${esc(ed.title)}</a></h3><p class="dek">${esc(ed.summary)}</p>
-              <a class="sty-link" href="${esc(ed.url)}">Read the feature</a> <a class="sty-link sty-link--quiet" href="/news/style/">The magazine →</a></div>
+    // ---- B Top Stories: one lead and three supporting stories, from News ----
+    const pool = news.length ? news : all;
+    const lead = byKey(settings.lead) || pool.find((s) => s.featured) || pool[0];
+    if (!lead) return { main: '<div class="wrap"><p class="empty">Stories will appear here soon.</p></div>', count: 0 };
+    const featured = (settings.featured || []).map(byKey).filter((s) => s && s !== lead);
+    const support = featured.concat(pool.filter((s) => s !== lead && !featured.includes(s))).slice(0, 3);
+    const top = [lead, ...support];
+    const leadHtml = `<article class="hp-lead">
+          ${picture(lead, "hp-pic--169", 1200, 675, [800, 1200, 1600], "(max-width: 900px) 100vw, 60vw", { eager: true })}
+          <div class="hp-lead-text">${kicker(lead)}
+          <h3 class="hp-h hp-h--lead"><a href="${esc(lead.url)}">${esc(lead.title)}</a></h3>
+          <p class="hp-dek hp-dek--lead">${esc(lead.summary)}</p>
+          <p class="hp-meta">IMMA News · <time datetime="${esc(lead.date)}">${esc(shortDate(lead.date))}</time></p>
+          ${lead.caption ? `<p class="hp-cap">${esc(lead.caption)}</p>` : ""}</div>
+        </article>`;
+    const topHtml = `<section class="hp-top" data-section="lead" aria-labelledby="h-top"><div class="wrap">
+        <p class="hp-marker" id="h-top"><span>Top Stories</span></p>
+        <div class="hp-top-grid">
+          ${leadHtml}
+          ${support.length ? `<div class="hp-top-side" data-section="support">${support.map((s, i) => card(s, i === 0
+            ? { cls: "hp-card--top", ratio: "hp-pic--169", size: [640, 360], widths: [480, 640, 960], sizes: "(max-width: 900px) 100vw, 36vw", dek: true }
+            : { cls: "hp-card--row", size: [240, 180], widths: [240, 480], sizes: "120px" })).join("")}</div>` : ""}
+        </div>
+      </div></section>`;
+
+    // ---- C Latest News: compact list, plus Most read and the sidebar adverts ----
+    const latest = news.filter((s) => !top.includes(s)).slice(0, 6);
+    const latestHtml = hidden.has("latest") ? "" : `<section class="hp-latest" data-section="latest" aria-labelledby="h-latest"><div class="wrap">
+        ${head("latest", "Latest News", "/news/", "View all news")}
+        <div class="hp-latest-grid">
+          ${latest.length ? `<ol class="hp-river">${latest.map((s) => `<li class="hp-river-item">
+            <article class="hp-card hp-card--river">
+              ${picture(s, "hp-pic--43", 240, 180, [240, 480], "112px")}
+              <div class="hp-card-text">${kicker(s)}<h3 class="hp-h"><a href="${esc(s.url)}">${esc(s.title)}</a></h3>${meta(s)}</div>
+            </article></li>`).join("")}</ol>` : `<p class="empty">More news is on the way.</p>`}
+          <aside class="hp-rail" aria-label="Most read and advertising">
+            <section class="side-mod" data-trending hidden aria-labelledby="h-trend"><h2 id="h-trend">Most read</h2><ol class="trending"></ol><p class="trending-note">Based on readers' visits over the last 7 days.</p></section>
+            <div class="ad-slot ad-slot--side" data-ad-slot="sidebar"><span class="ad-label">&nbsp;</span><div class="ad-frame"></div></div>
+            <div class="ad-slot ad-slot--side-lg" data-ad-slot="sidebar_large" hidden></div>
+          </aside>
+        </div>
+      </div></section>`;
+
+    // ---- D News desks: one column per section that has stories (empty ones stay hidden) ----
+    const DESKS = TAX ? TAX.PILLARS[0].subs.map((s) => ({ key: s.key, name: s.name, path: s.path, cats: s.cats }))
+      : [{ key: "kenya", name: "Kenya", path: "/news/kenya/", cats: ["Kenya", "Nairobi"] }, { key: "world", name: "World", path: "/news/world/", cats: ["International"] }, { key: "sports", name: "Sports", path: "/news/sports/", cats: ["Sports"] }];
+    const near = { politics: "kenya", africa: "world", technology: "business" };
+    const saved = settings.order || [];
+    const rank = (k) => { const i = saved.indexOf(k); if (i >= 0) return i; const j = saved.indexOf(near[k]); return j >= 0 ? j + 0.5 : 100 + DESKS.findIndex((d) => d.key === k); };
+    const desks = DESKS.filter((d) => !hidden.has(d.key))
+      .map((d) => Object.assign(d, { list: all.filter((s) => d.cats.includes(s.category) && !top.includes(s)) }))
+      .filter((d) => d.list.length)
+      .sort((a, b) => (saved.length ? rank(a.key) - rank(b.key) : 0));
+    const days = daysToElection();
+    const countdown = `<aside class="countdown hp-countdown" id="election" aria-label="Kenya Elections 2027 countdown">
+          <span class="kicker">Kenya Elections 2027</span>
+          <p class="hp-countdown-n"><b data-election-days>${days > 0 ? days : ""}</b> <span data-election-label>${days > 1 ? "days to go" : days === 1 ? "day to go" : ""}</span></p>
+          <p>Tuesday 10 August 2027 · <a href="https://www.iebc.or.ke/" target="_blank" rel="noopener">IEBC information</a></p>
+        </aside>`;
+    const newsHtml = desks.length ? `<section class="hp-news" data-section="news" aria-labelledby="h-news"><div class="wrap">
+        ${head("news", "News", "/news/", "Explore News", { dek: "Kenya, Africa and the world, reported clearly." })}
+        <div class="hp-desks hp-desks--${Math.min(desks.length, 4)}">${desks.map((d) => `<section class="hp-desk" data-section="${d.key}" aria-labelledby="h-${d.key}">
+            <h3 class="hp-desk-h" id="h-${d.key}"><a href="${esc(d.path)}">${esc(d.name)}</a></h3>
+            ${card(d.list[0], { kicker: sectionLabel(d.list[0]) !== d.name, size: [480, 360], widths: [320, 480, 720], sizes: "(max-width: 700px) 100vw, 25vw" })}
+            ${d.list.length > 1 ? `<ul class="hp-desk-more">${d.list.slice(1, 3).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a> <time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time></li>`).join("")}</ul>` : ""}
+          </section>`).join("")}</div>
+        ${countdown}
+      </div></section>` : `<div class="wrap">${countdown}</div>`;
+
+    // Signature features (Morning Brief, Kenya Explained, ...) appear once they have stories
+    const featureHtml = Object.keys(FEATURES).filter((f) => !hidden.has(f)).map((f) => {
+      const list = all.filter((s) => s.feature === f).slice(0, 4);
+      if (!list.length) return "";
+      return `<section class="hp-feature hp-feature--${f}" data-section="${f}" aria-labelledby="h-${f}"><div class="wrap">
+        ${head(f, esc(FEATURES[f].name), null, null, { dek: FEATURES[f].dek })}
+        <div class="hp-grid hp-grid--${Math.min(list.length, 4)}">${list.map((s) => card(s)).join("")}</div>
+      </div></section>`;
+    }).join("");
+
+    // ---- E IMMA Lifestyle: one magazine feature, then a balanced grid ----
+    let lifeHtml = "";
+    if (lifestyle.length) {
+      const feat = lifestyle.find((s) => BRANDS[s.category]) || lifestyle[0];
+      const rest = lifestyle.filter((s) => s !== feat).slice(0, 4);
+      const sub = [feat.subcategory, feat.edition ? "Edition " + feat.edition : ""].filter(Boolean).join(" · ");
+      lifeHtml = `<section class="hp-life" data-section="lifestyle" aria-labelledby="h-lifestyle"><div class="wrap">
+        ${head("lifestyle", 'IMMA <span>Lifestyle</span>', "/lifestyle/", "Explore Lifestyle", { cls: "hp-head--life", dek: "Living well in Kenya: homes, style, health and travel." })}
+        ${chips("lifestyle", categories)}
+        <article class="hp-life-feature">
+          ${picture(feat, "hp-pic--43", 960, 720, [640, 960, 1280], "(max-width: 900px) 100vw, 58vw")}
+          <div class="hp-life-text">${kicker(feat, sub)}
+            <h3 class="hp-h hp-h--feature"><a href="${esc(feat.url)}">${esc(feat.title)}</a></h3>
+            <p class="hp-dek hp-dek--feature">${esc(feat.summary)}</p>
+            ${meta(feat)}
+            <span class="hp-readmore" aria-hidden="true">Read the feature →</span>
           </div>
-          ${more.length ? `<ol class="sty-band-more">${more.map((s) => `<li><small>${esc(s.subcategory || "IMMA Style")}</small><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join("")}</ol>` : ""}
-        </div></section>`;
-      },
-      resources: () => {
-        const cats = (data.resources || []).filter((c) => c.ready).slice(0, 6);
-        if (!cats.length) return "";
-        return `<section class="hsec" data-section="resources" aria-labelledby="h-rc">
-          <div class="sec-head"><h2 id="h-rc">Kenya Citizen Resource Centre</h2><a href="/resources.html">Open the Resource Centre →</a></div>
-          <div class="rc-strip">${cats.map((c) => `<a href="/resources.html?c=${esc(c.slug)}">${c.svg}<b>${esc(c.name)}</b><small>${esc(c.description)}</small></a>`).join("")}</div>
-        </section>`;
-      },
-      directory: () => data.directory === false ? "" : `<section class="hsec" data-section="directory" data-bd-widget data-home="1" data-limit="6" data-title="Discover Local Businesses" aria-label="Discover Local Businesses" hidden></section>`,
-      newsletter: () => `<section class="nl-band" data-section="newsletter" id="newsletter" aria-labelledby="h-nl">
-          <div><p class="kicker">The IMMA News newsletter</p><h2 id="h-nl">Kenya's news, delivered with care.</h2><p>The stories that matter, verified and clearly explained. Free. Unsubscribe at any time.</p></div>
-          <form data-home-newsletter novalidate>
+        </article>
+        ${rest.length ? `<div class="hp-grid hp-grid--${rest.length}">${rest.map((s) => card(s, { sizes: "(max-width: 700px) 100vw, 25vw" })).join("")}</div>` : ""}
+      </div></section>`;
+    }
+
+    // ---- F IMMA Education (G Today in History and H Before They Became Famous follow as its bands) ----
+    const eduChips = chips("education", categories, [["Resource Centre", "/resources.html"]])
+      .replace(/(<li><a href="\/history\/">History &amp; Heritage<\/a><\/li>)/, '$1<li><a href="/history/today-in-history/">Today in History</a></li><li><a href="/history/before-they-became-famous/">Before They Became Famous</a></li>');
+    const eduHtml = `<section class="hp-edu" data-section="education" aria-labelledby="h-education"><div class="wrap">
+        ${head("education", 'IMMA <span>Education</span>', "/education/", "Explore Education", { cls: "hp-head--edu", dek: "Knowledge worth keeping: history, remarkable lives and practical public information." })}
+        ${eduChips}
+        ${education.length ? `<div class="hp-grid hp-grid--${Math.min(education.length, 4)}">${education.slice(0, 4).map((s) => card(s)).join("")}</div>` : ""}
+      </div></section>`;
+
+    // ---- G Today in History (today-history.js keeps it up to date in the browser) ----
+    const tihHtml = hidden.has("tih") || !TIH ? "" : TIH.teaser(data.history || null);
+
+    // ---- H Before They Became Famous ----
+    let btbfHtml = "";
+    const eds = data.series || [];
+    if (eds.length && !hidden.has("btbf")) {
+      const ed = eds[0], older = eds.slice(1, 4);
+      btbfHtml = `<section class="hp-btbf" data-section="btbf" aria-labelledby="h-btbf"><div class="wrap">
+        <div class="hp-btbf-grid">
+          <a class="hp-btbf-pic" href="${esc(ed.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(ed.image)}" alt="" width="600" height="800" loading="lazy" decoding="async"></a>
+          <div class="hp-btbf-text">
+            <p class="hp-btbf-series"><span>A weekly series</span> History &amp; Heritage</p>
+            <h2 id="h-btbf" class="hp-btbf-title">Before They Became Famous</h2>
+            <p class="hp-btbf-ed">Edition ${esc(ed.edition || "")}</p>
+            <h3 class="hp-h hp-h--btbf"><a href="${esc(ed.url)}">${esc(ed.title)}</a></h3>
+            <p class="hp-dek">${esc(ed.summary)}</p>
+            <p class="hp-btbf-links"><a class="hp-btn hp-btn--sun" href="${esc(ed.url)}">Read Edition ${esc(ed.edition || "")}</a> <a class="hp-btbf-all" href="/history/before-they-became-famous/">All editions <span aria-hidden="true">→</span></a></p>
+            ${older.length ? `<ol class="hp-btbf-more" aria-label="Earlier editions">${older.map((e) => `<li><span>Edition ${esc(e.edition || "")}</span><a href="${esc(e.url)}">${esc(e.title)}</a></li>`).join("")}</ol>` : ""}
+          </div>
+        </div>
+      </div></section>`;
+    }
+
+    // ---- I Videos (filled in the browser by videos.js; hidden until loaded) ----
+    const videoHtml = hidden.has("videos") ? "" : `<section class="hp-videos vd-home" data-section="videos" data-videos="home" hidden aria-labelledby="h-videos"><div class="wrap">
+        ${head("videos", "Videos", "/videos/", "All videos")}
+        <div class="vd-grid vd-grid--home"></div>
+        <p class="vd-home-note">From official channels on YouTube, including the BBC, DW, the UN, WHO, World Athletics, FIFA and the Olympics. Press play to watch here.</p>
+      </div></section>`;
+
+    // ---- J Resource Centre + Around the Web (compact) ----
+    const cats = hidden.has("resources") ? [] : (data.resources || []).filter((c) => c.ready).slice(0, 6);
+    const usefulHtml = `<section class="hp-useful" aria-label="Resource Centre and Around the Web"><div class="wrap hp-useful-grid${cats.length ? "" : " hp-useful-grid--one"}">
+        ${cats.length ? `<section class="hp-rc" data-section="resources" aria-labelledby="h-rc">
+          <h2 id="h-rc" class="hp-mini-h">Resource Centre</h2>
+          <p class="hp-mini-dek">Practical guides to Kenyan public services.</p>
+          <ul class="hp-rc-list">${cats.map((c) => `<li><a href="/resources.html?c=${esc(c.slug)}">${c.svg}<span><b>${esc(c.name)}</b><small>${esc(c.description)}</small></span></a></li>`).join("")}</ul>
+          <a class="hp-head-link" href="/resources.html">Open the Resource Centre <span aria-hidden="true">→</span></a>
+        </section>` : ""}
+        <section class="side-mod atw-side hp-atw" data-atw="side" hidden aria-labelledby="h-atw"><h2 id="h-atw" class="hp-mini-h">Around the Web</h2><p class="hp-mini-dek">Headlines from other newsrooms.</p><ul class="atw-list"></ul><p class="atw-more"><a href="/around-the-web/">More headlines from other newsrooms →</a></p><p class="atw-note">Links to other news organisations' websites. Updated automatically.</p></section>
+      </div></section>`;
+
+    const dirHtml = data.directory === false || hidden.has("directory") ? "" : `<div class="wrap"><section class="hsec hp-dir" data-section="directory" data-bd-widget data-home="1" data-limit="6" data-title="Discover Local Businesses" aria-label="Discover Local Businesses" hidden></section></div>`;
+
+    // ---- K The IMMA Edit (uses the existing newsletter sign-up: consent required, unsubscribe any time) ----
+    const nlHtml = hidden.has("newsletter") ? "" : `<section class="hp-nl" data-section="newsletter" id="newsletter" aria-labelledby="h-nl"><div class="wrap hp-nl-grid">
+        <div><p class="hp-nl-eyebrow">The IMMA News newsletter</p><h2 id="h-nl">The IMMA Edit</h2><p class="hp-nl-lede">Understand the world. Live beautifully. Discover something new.</p><p class="hp-nl-fine">Free. Unsubscribe at any time.</p></div>
+        <form data-home-newsletter novalidate>
+          <div class="hp-nl-row">
             <label class="sr-only" for="nl-email">Email address</label>
             <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="Your email address">
-            <button class="btn" type="submit">Subscribe</button>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-            <label class="fine"><input type="checkbox" name="consent" required> I agree to receive the IMMA News newsletter and accept the <a href="/privacy.html#newsletter">Privacy Policy</a>.</label>
-            <p class="status sf-status" role="status"></p>
-          </form>
-        </section>`
-    };
-    Object.keys(FEATURES).forEach((f) => {
-      blocks[f] = () => {
-        const list = all.filter((s) => s.feature === f);
-        if (!list.length) return "";
-        return sectionBlock(f, FEATURES[f].name, null, list).replace('class="hsec"', `class="hsec hsec--feature hsec--${f}"`).replace("<h2", `<p class="feature-tag">${esc(FEATURES[f].dek)}</p><h2`);
-      };
-    });
+            <button class="hp-btn hp-btn--sun" type="submit">Subscribe</button>
+          </div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <label class="fine"><input type="checkbox" name="consent" required> <span>I agree to receive the IMMA News newsletter and accept the <a href="/privacy.html#newsletter">Privacy Policy</a>.</span></label>
+          <p class="status sf-status" role="status"></p>
+        </form>
+      </div></section>`;
 
-    const order = (settings.order && settings.order.length ? settings.order.filter((k) => blocks[k]).concat(DEFAULT_ORDER.filter((k) => !(settings.order || []).includes(k))) : DEFAULT_ORDER);
-    const full = new Set(["tih", "videos", "btbf", "living", "style"]);   // full-width bands
-    const parts = order.filter((k) => !hidden.has(k)).map((k) => [k, blocks[k]()]).filter(([, h]) => h);
-
-    const leadHtml = `<section class="lead" data-section="lead" aria-label="Lead story">
-        <a class="lead-img" href="${esc(lead.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(lead, 1200, 750))}"${srcset(lead, [[800, 500], [1200, 750], [1600, 1000]])} sizes="(max-width: 820px) 100vw, 55vw" alt="" width="1200" height="750" fetchpriority="high" decoding="async"></a>
-        <div class="lead-text">
-          <p class="kicker">${esc(sectionLabel(lead))} ${tags(lead)}</p>
-          <h2><a href="${esc(lead.url)}">${esc(lead.title)}</a></h2>
-          <p class="dek">${esc(lead.summary)}</p>
-          <p class="byline">IMMA News · <time datetime="${esc(lead.date)}">${esc(shortDate(lead.date))}</time></p>
-          ${lead.caption ? `<p class="cap">${esc(lead.caption)}</p>` : ""}
-        </div>
-      </section>
-      ${support.length ? `<section class="support" data-section="support" aria-label="Top stories">${support.map((s) => story(s, { size: [600, 400], sizes: "(max-width: 820px) 110px, 22vw", dek: true })).join("")}</section>` : ""}`;
-
-    // Bands run full width, so the page is split into blocks: [main + sidebar] then bands then the rest
-    const firstBand = parts.findIndex(([k]) => full.has(k));
-    const beforeBand = firstBand < 0 ? parts : parts.slice(0, firstBand);
-    const after = firstBand < 0 ? [] : parts.slice(firstBand);
     return {
       lead: lead.key,
       count: all.length,
-      main: `<div class="wrap"><div class="home-grid">
-      <div class="home-main">
-      ${TIH && TIH.strip && !hidden.has("tih") ? TIH.strip(data.history || null) : ""}
-      ${leadHtml}
-      <div class="ad-slot ad-slot--premium" data-ad-slot="home_premium" hidden><span class="ad-label">&nbsp;</span><div class="ad-frame"></div></div>
-      ${beforeBand.map(([, h]) => h).join("\n")}
-      </div>
-      <aside class="home-side" aria-label="More">
-        <section class="side-mod" data-trending hidden aria-labelledby="h-trend"><h2 id="h-trend">Most read</h2><ol class="trending"></ol><p class="trending-note">Based on readers' visits over the last 7 days.</p></section>
-        <section class="side-mod atw-side" data-atw="side" hidden aria-labelledby="h-atw"><h2 id="h-atw">Around the Web</h2><ul class="atw-list"></ul><p class="atw-more"><a href="/around-the-web/">More headlines from other newsrooms →</a></p><p class="atw-note">Links to other news organisations' websites. Updated automatically.</p></section>
-        <section class="countdown" id="election" aria-label="Kenya Elections 2027 countdown">
-          <span class="kicker">Kenya Elections 2027</span>
-          <b data-election-days></b><span data-election-label>days to go</span>
-          <p>Tuesday 10 August 2027 · <a href="https://www.iebc.or.ke/" target="_blank" rel="noopener">IEBC information</a></p>
-        </section>
-        <div class="ad-slot ad-slot--side" data-ad-slot="sidebar"><span class="ad-label">&nbsp;</span><div class="ad-frame"></div></div>
-        <div class="ad-slot ad-slot--side-lg" data-ad-slot="sidebar_large" hidden></div>
-      </aside>
-      </div></div>
-      ${after.map(([k, h]) => full.has(k) ? h : `<div class="wrap">${h}</div>`).join("\n")}`
+      main: [topHtml,
+        `<div class="wrap"><div class="ad-slot ad-slot--premium" data-ad-slot="home_premium" hidden><span class="ad-label">&nbsp;</span><div class="ad-frame"></div></div></div>`,
+        latestHtml, newsHtml, featureHtml, lifeHtml, eduHtml, tihHtml, btbfHtml, videoHtml, usefulHtml, dirHtml, nlHtml].filter(Boolean).join("\n")
     };
   }
 
-  const api = { render, DEFAULT_ORDER, FEATURES, TYPES, typeOf, tags, sectionLabel };
-  if (typeof module === "object" && module.exports) module.exports = api;
+  const HERO = { widths: [800, 1200, 1600], w: 1200, h: 675, sizes: "(max-width: 900px) 100vw, 60vw" };
+  const api = { render, DEFAULT_ORDER, FEATURES, TYPES, HERO, typeOf, tags, sectionLabel };
+  if (isNode) module.exports = api;
   else root.IMMA_HOME = api;
 })(typeof window !== "undefined" ? window : globalThis);

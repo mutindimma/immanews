@@ -30,6 +30,9 @@
     })) : [];
     return { pillars, tail: [["Business Directory", "/business-directory/"]] };
   }
+  // Masthead logo. Redesign preview: the recoloured copy (cobalt IMMA, scarlet NEWS).
+  // The original artwork is unchanged at /images/imma-news-masthead.webp: put that path back to restore it.
+  const LOGO = "/images/imma-news-masthead-cobalt.webp";
   const CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   function navHtml(nav) {
     const pillar = (p) => {
@@ -50,35 +53,44 @@
   function render(opts = {}) {
     const days = daysToElection(opts.now);
     const nav = navItems(opts.categories);
+    // Utility bar: date, weather, election countdown, markets (homepage, filled by markets.js),
+    // links, search and dark mode. On phones the secondary items fold behind "More".
     return `<div class="ut-bar">
     <div class="wrap ut-inner">
       <span class="ut-date" data-today>${esc(longDate(opts.now))}</span>
-      <span class="ut-weather" data-weather-mini hidden></span>
-      <a class="ut-election" href="https://www.iebc.or.ke/" target="_blank" rel="noopener" title="Kenya General Election: Tuesday 10 August 2027 (IEBC)"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Elections 2027 <b data-election-days>${days > 0 ? days : ""}</b> <span data-election-label>${days > 1 ? "days to go" : ""}</span></a>
-      <span class="ut-links">
-        <a href="/advertise.html">Advertise</a>
-        <a href="#sf-newsletter" data-newsletter-link>Newsletter</a>
-        <a href="/signin.html" data-auth-link>Sign in</a>
-        <button type="button" class="ut-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode">${I.moon}</button>
-      </span>
+      <button type="button" class="ut-more" data-ut-more aria-expanded="false" aria-controls="ut-extra"><span>More</span>${CHEVRON}</button>
+      <div class="ut-extra" id="ut-extra">
+        <span class="ut-weather" data-weather-mini hidden></span>
+        <a class="ut-election" href="https://www.iebc.or.ke/" target="_blank" rel="noopener" title="Kenya General Election: Tuesday 10 August 2027 (IEBC)"><span class="ut-flag" aria-hidden="true"><i></i><i></i><i></i></span>Elections 2027 <b data-election-days>${days > 0 ? days : ""}</b> <span data-election-label>${days > 1 ? "days to go" : ""}</span></a>
+        <span class="ut-links">
+          <a href="/advertise.html">Advertise</a>
+          <a href="#sf-newsletter" data-newsletter-link>Newsletter</a>
+          <a href="/signin.html" data-auth-link>Sign in</a>
+        </span>
+        <form class="mh-search ut-search" action="/index.html" method="get" role="search">
+          <label class="sr-only" for="mh-q">Search IMMA News</label>
+          <input id="mh-q" type="search" name="q" placeholder="Search IMMA News" autocomplete="off">
+          <button type="submit" aria-label="Search">${I.search}</button>
+        </form>
+        <div class="ut-markets" data-ut-markets hidden><span class="ut-mk-title">Markets</span><ul id="markets-list"></ul><span class="ut-mk-src" id="markets-updated"></span></div>
+      </div>
+      <button type="button" class="ut-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode">${I.moon}</button>
     </div>
   </div>
   <header class="masthead" id="top">
     <div class="wrap mh-inner">
       <div class="mh-left">
         <button type="button" class="mh-menu" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Sections menu">${I.menu}<span>Sections</span></button>
-        <form class="mh-search" action="/index.html" method="get" role="search">
-          <label class="sr-only" for="mh-q">Search IMMA News</label>
-          <input id="mh-q" type="search" name="q" placeholder="Search" autocomplete="off">
-          <button type="submit" aria-label="Search">${I.search}</button>
-        </form>
+        <p class="mh-motto">Rooted in Africa.<br>Connected to the World.</p>
       </div>
-      <a class="mh-logo" href="/" aria-label="IMMA News home">
-        <img class="logo-light" src="/images/imma-news-masthead.webp" alt="IMMA News" width="219" height="160">
-        <img class="logo-dark" src="/images/imma-news-masthead-reverse.webp" alt="" width="219" height="160">
-      </a>
+      <div class="mh-center">
+        <a class="mh-logo" href="/" aria-label="IMMA News home">
+          <img class="logo-light" src="${LOGO}" alt="IMMA News" width="219" height="160">
+          <img class="logo-dark" src="/images/imma-news-masthead-reverse.webp" alt="" width="219" height="160">
+        </a>
+        <p class="mh-tagline">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
+      </div>
       <div class="mh-right">
-        <p class="mh-tagline">Inform. Inspire. Educate.</p>
         <a class="mh-subscribe" href="#sf-newsletter" data-newsletter-link>Subscribe</a>
       </div>
     </div>
@@ -121,8 +133,15 @@
       paintToggle();
     }));
 
+    // Phones: the secondary utilities (weather, election, links, search, markets) open under "More"
+    const more = document.querySelector("[data-ut-more]"), extra = document.getElementById("ut-extra");
+    if (more && extra) more.addEventListener("click", () => {
+      const open = extra.classList.toggle("open");
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
     // Mobile section menu
-    const menu = document.querySelector("[data-menu]"), nav = document.getElementById("site-nav");
+    const menu =document.querySelector("[data-menu]"), nav = document.getElementById("site-nav");
     if (menu && nav) {
       menu.addEventListener("click", () => {
         const open = nav.classList.toggle("open");
