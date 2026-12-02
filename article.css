@@ -293,3 +293,6 @@ html.text-xl .tih-prose, html.text-xl .tih-event-body { font-size: 1.4375rem; }
 .art-layout .sty-cover { margin-left: 0; margin-right: 0; }
 /* Photo credits: full-strength text colour in every format (the magazines dimmed them) */
 .bf-article .bf-credit, .bf-article .bf-credit a { opacity: 1; color: var(--bf-ink-soft); }
+
+/* Tablets and phones: one calm column, no sidebar (kept last so it wins over the sidebar's own display rule) */
+@media (max-width: 1099px) { .art-side { display: none; } }
