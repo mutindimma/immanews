@@ -18,9 +18,9 @@ body.home .ad-frame { border-radius: 2px; border-color: var(--hair); background:
 .hp-head h2 { font: 700 clamp(1.6rem, 1.2rem + 1.3vw, 2.25rem)/1.1 var(--font-head); color: var(--cobalt); letter-spacing: -.01em; }
 .hp-head h2 span { font-style: italic; font-weight: 600; }
 .hp-head-dek { flex: 1 1 280px; margin: 0; font: 400 1rem/1.5 var(--font-body); color: var(--ink-2); }
-.hp-head-link { margin-left: auto; font: 700 .88rem var(--font-ui); color: var(--cobalt); white-space: nowrap; }
+.hp-head-link { margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; font: 700 .88rem var(--font-ui); color: var(--cobalt); white-space: nowrap; }
 .hp-head-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.hp-marker { margin: 0 0 18px; display: flex; align-items: center; gap: 12px; font: 800 .78rem var(--font-ui); letter-spacing: .18em; text-transform: uppercase; color: var(--scarlet); }
+.hp-marker { margin: 0 0 18px; line-height: 1.2; display: flex; align-items: center; gap: 12px; font: 800 .78rem var(--font-ui); letter-spacing: .18em; text-transform: uppercase; color: var(--scarlet); }
 .hp-marker::before { content: ""; width: 28px; height: 3px; background: var(--scarlet); }
 .hp-marker::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 
@@ -346,3 +346,10 @@ body.home .sf-cta { margin-top: 0; }
   :root:not([data-theme="light"]) .hp-videos .vd-home-note { color: #A9B1BE; }
   :root:not([data-theme="light"]) body.home .tag--guide { color: #7FD3A8; }
 }
+
+/* Speed: the browser skips layout and painting of sections below the screen until they are
+   scrolled near (content-visibility). The size hints keep the scrollbar steady. */
+.hp-latest, .hp-news, .hp-feature, .hp-life, .hp-edu, body.home .tih-band, .hp-btbf, .hp-videos, .hp-useful, .hp-nl {
+  content-visibility: auto; contain-intrinsic-size: auto 900px;
+}
+@media print { .hp-latest, .hp-news, .hp-feature, .hp-life, .hp-edu, body.home .tih-band, .hp-btbf, .hp-videos, .hp-useful, .hp-nl { content-visibility: visible; } }

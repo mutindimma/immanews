@@ -53,7 +53,7 @@
   const CACHE = "imma_home_v1";
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(CACHE) || "null"); } catch (e) {}
-  const differs = (s) => !!(s && (s.lead || (s.featured && s.featured.length) || (s.order && s.order.length) || (s.hidden && s.hidden.length) || (s.labels && Object.keys(s.labels).length)));
+  const differs = (s) => !!(s && (s.lead || (s.featured && s.featured.length) || (s.order && s.order.length) || (s.blocks && s.blocks.length) || (s.priority && s.priority !== "news") || (s.hidden && s.hidden.length) || (s.labels && Object.keys(s.labels).length)));
 
   function applyAds(s) {
     const density = (s && s.adDensity) || "standard";
@@ -73,13 +73,14 @@
   function applyLayout(s) {
     if (!differs(s) || !window.IMMA_HOME || q) return;
     const out = window.IMMA_HOME.render(DATA, s);
+    if (out.main === window.IMMA_HOME.render(DATA, {}).main) return;   // same as the page already built: nothing to redraw
     const home = $("#home");
     const keep = home.querySelector("#home-data");
     home.innerHTML = out.main;
     if (keep) home.appendChild(keep);
     wire();
   }
-  function apply(s) { applyAds(s); applyBreaking(s); applyLayout(s); }
+  function apply(s) { applyLayout(s); applyAds(s); applyBreaking(s); }   // layout first, so a redraw cannot bring back adverts the density setting removed
   if (cached) apply(cached.value);
   if (cfg && cfg.url) {
     rest("site_settings?key=eq.homepage&select=value,updated_at").then((rows) => {
@@ -87,9 +88,9 @@
       const before = cached && cached.value;
       try { localStorage.setItem(CACHE, JSON.stringify({ value: v, at: Date.now() })); } catch (e) {}
       if (JSON.stringify(v) === JSON.stringify(before)) return;
-      applyAds(v); applyBreaking(v);
       if (differs(v)) applyLayout(v);
-      else if (differs(before)) location.reload();   // settings were cleared: show the built page
+      else if (differs(before)) { location.reload(); return; }   // settings were cleared: show the built page
+      applyAds(v); applyBreaking(v);
     }).catch(() => {});
   }
 

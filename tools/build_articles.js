@@ -969,4 +969,6 @@ ${stories.slice(0, 20).map((s) => `- [${s.title}](${SITE}${U.storyPath(s)}): ${s
 
 // ---------- shared footer, RSS feed ----------
 if (!process.env.IMMA_NO_FOOTER) cp.execFileSync(process.execPath, [path.join(__dirname, "build_footer.js")], { stdio: "inherit" });
+// the homepage's single stylesheet (after the footer step, which may update footer styles)
+cp.execFileSync(process.execPath, [path.join(__dirname, "build_home_css.js")], { stdio: "inherit" });
 if (problems.length) { console.warn("\nCheck these:"); problems.forEach((p) => console.warn("  - " + p)); }

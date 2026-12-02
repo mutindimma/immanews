@@ -19,6 +19,9 @@
   const ELECTION = Date.UTC(2027, 7, 10);   // Tuesday 10 August 2027 (IEBC)
   const daysToElection = () => { const n = new Date(Date.now() + 3 * 3600000); return Math.round((ELECTION - Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())) / 86400000); };
 
+  // Lead picture sizes (16:9), shared with the preload hint written by tools/build_articles.js
+  const HERO = { widths: [480, 640, 800, 1200, 1600], w: 1200, h: 675, sizes: "(max-width: 700px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 48px), 60vw" };
+
   const FEATURES = {
     "morning-brief": { name: "The IMMA Morning Brief", dek: "What Kenya needs to know this morning." },
     "kenya-explained": { name: "Kenya Explained", dek: "The issues behind the headlines, made clear." },
@@ -28,6 +31,34 @@
   // Keys administrators can hide (home-admin.js). The page order itself is fixed by the design;
   // a saved order still decides the order of the News desks (Kenya, World, Business, Sports).
   const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "videos", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
+  // The major sections below Top Stories, in the approved default order. Administrators can
+  // reorder and hide them (settings.blocks, settings.hidden); Top Stories always comes first.
+  const BLOCKS = ["latest", "news", "features", "lifestyle", "education", "tih", "btbf", "videos", "useful", "directory", "newsletter"];
+  const BLOCK_NAMES = {
+    latest: "Latest News", news: "News (Kenya, World, Politics, Sports and more)", features: "Feature series (Morning Brief, Kenya Explained and others)",
+    lifestyle: "IMMA Lifestyle", education: "IMMA Education", tih: "Today in History", btbf: "Before They Became Famous", videos: "Videos",
+    useful: "Resource Centre and Around the Web", directory: "Business directory", newsletter: "The IMMA Edit (newsletter)"
+  };
+  const PRIORITIES = { news: "News", lifestyle: "Lifestyle", education: "Education", all: "All sections (newest first)" };
+  // Saved order first (unknown keys ignored, new sections added in their default place). With no
+  // saved order, a prioritised Lifestyle or Education section moves up to just after Latest News.
+  function blockOrder(settings, priority) {
+    const saved = ((settings && settings.blocks) || []).filter((k) => BLOCKS.includes(k));
+    if (saved.length) return saved.concat(BLOCKS.filter((k) => !saved.includes(k)));
+    const order = BLOCKS.slice();
+    if (priority === "lifestyle" || priority === "education") { order.splice(order.indexOf(priority), 1); order.splice(order.indexOf("latest") + 1, 0, priority); }
+    return order;
+  }
+  // The News columns, in the approved default order (taxonomy.js). A saved order (settings.order)
+  // decides the order; columns it does not mention sit next to their nearest relative.
+  const DESK_KEYS = ["world", "africa", "kenya", "politics", "business", "technology", "sports"];
+  function deskOrder(settings) {
+    const saved = ((settings && settings.order) || []).filter((k) => DESK_KEYS.includes(k));
+    if (!saved.length) return DESK_KEYS.slice();
+    const near = { politics: "kenya", africa: "world", technology: "business", kenya: "politics", world: "africa", business: "technology" };
+    const rank = (k) => { const i = saved.indexOf(k); if (i >= 0) return i; const j = saved.indexOf(near[k]); return j >= 0 ? j + 0.5 : 100 + DESK_KEYS.indexOf(k); };
+    return DESK_KEYS.slice().sort((a, b) => rank(a) - rank(b));
+  }
   const TYPES = { analysis: "Analysis", opinion: "Opinion", sponsored: "Sponsored", guide: "Guide", explainer: "Explainer" };
 
   // What kind of piece this is, so readers can tell news from analysis, opinion and paid content
@@ -63,7 +94,7 @@
   // A story card: the whole card is one link (the headline), so keyboard and screen-reader
   // users meet each story once.
   function card(s, o = {}) {
-    const pic = o.image === false ? "" : picture(s, o.ratio || "hp-pic--43", ...(o.size || [600, 450]), o.widths || [400, 600, 900], o.sizes || "(max-width: 700px) 100vw, 25vw");
+    const pic = o.image === false ? "" : picture(s, o.ratio || "hp-pic--43", ...(o.size || [600, 450]), o.widths || [240, 400, 600, 900], o.sizes || "(max-width: 700px) 120px, 25vw");
     return `<article class="hp-card${pic ? "" : " hp-card--text"}${o.cls ? " " + o.cls : ""}">
           ${pic}
           <div class="hp-card-text">${o.kicker === false ? "" : kicker(s, o.sub)}
@@ -98,15 +129,19 @@
       && !(hidden.has("living") && s.category === "IMMA Living") && !(hidden.has("style") && s.category === "IMMA Style"));
     const education = all.filter((s) => pillarKey(s) === "education");
 
-    // ---- B Top Stories: one lead and three supporting stories, from News ----
-    const pool = news.length ? news : all;
+    // ---- B Top Stories: one lead and three supporting stories ----
+    // From News unless the editor chose to prioritise Lifestyle, Education or every section
+    // (an empty pillar falls back to News, so Top Stories is never empty).
+    const priority = PRIORITIES[settings.priority] ? settings.priority : "news";
+    const byPillar = { news, lifestyle, education, all };
+    const pool = byPillar[priority].length ? byPillar[priority] : (news.length ? news : all);
     const lead = byKey(settings.lead) || pool.find((s) => s.featured) || pool[0];
     if (!lead) return { main: '<div class="wrap"><p class="empty">Stories will appear here soon.</p></div>', count: 0 };
     const featured = (settings.featured || []).map(byKey).filter((s) => s && s !== lead);
     const support = featured.concat(pool.filter((s) => s !== lead && !featured.includes(s))).slice(0, 3);
     const top = [lead, ...support];
     const leadHtml = `<article class="hp-lead">
-          ${picture(lead, "hp-pic--169", 1200, 675, [800, 1200, 1600], "(max-width: 900px) 100vw, 60vw", { eager: true })}
+          ${picture(lead, "hp-pic--169", HERO.w, HERO.h, HERO.widths, HERO.sizes, { eager: true })}
           <div class="hp-lead-text">${kicker(lead)}
           <h3 class="hp-h hp-h--lead"><a href="${esc(lead.url)}">${esc(lead.title)}</a></h3>
           <p class="hp-dek hp-dek--lead">${esc(lead.summary)}</p>
@@ -114,11 +149,11 @@
           ${lead.caption ? `<p class="hp-cap">${esc(lead.caption)}</p>` : ""}</div>
         </article>`;
     const topHtml = `<section class="hp-top" data-section="lead" aria-labelledby="h-top"><div class="wrap">
-        <p class="hp-marker" id="h-top"><span>Top Stories</span></p>
+        <h2 class="hp-marker" id="h-top"><span>Top Stories</span></h2>
         <div class="hp-top-grid">
           ${leadHtml}
           ${support.length ? `<div class="hp-top-side" data-section="support">${support.map((s, i) => card(s, i === 0
-            ? { cls: "hp-card--top", ratio: "hp-pic--169", size: [640, 360], widths: [480, 640, 960], sizes: "(max-width: 900px) 100vw, 36vw", dek: true }
+            ? { cls: "hp-card--top", ratio: "hp-pic--169", size: [640, 360], widths: [240, 480, 640, 960], sizes: "(max-width: 900px) 160px, 36vw", dek: true }
             : { cls: "hp-card--row", size: [240, 180], widths: [240, 480], sizes: "120px" })).join("")}</div>` : ""}
         </div>
       </div></section>`;
@@ -144,24 +179,22 @@
     // ---- D News desks: one column per section that has stories (empty ones stay hidden) ----
     const DESKS = TAX ? TAX.PILLARS[0].subs.map((s) => ({ key: s.key, name: s.name, path: s.path, cats: s.cats }))
       : [{ key: "kenya", name: "Kenya", path: "/news/kenya/", cats: ["Kenya", "Nairobi"] }, { key: "world", name: "World", path: "/news/world/", cats: ["International"] }, { key: "sports", name: "Sports", path: "/news/sports/", cats: ["Sports"] }];
-    const near = { politics: "kenya", africa: "world", technology: "business" };
-    const saved = settings.order || [];
-    const rank = (k) => { const i = saved.indexOf(k); if (i >= 0) return i; const j = saved.indexOf(near[k]); return j >= 0 ? j + 0.5 : 100 + DESKS.findIndex((d) => d.key === k); };
+    const dOrder = deskOrder(settings);
     const desks = DESKS.filter((d) => !hidden.has(d.key))
       .map((d) => Object.assign(d, { list: all.filter((s) => d.cats.includes(s.category) && !top.includes(s)) }))
       .filter((d) => d.list.length)
-      .sort((a, b) => (saved.length ? rank(a.key) - rank(b.key) : 0));
+      .sort((a, b) => dOrder.indexOf(a.key) - dOrder.indexOf(b.key));
     const days = daysToElection();
     const countdown = `<aside class="countdown hp-countdown" id="election" aria-label="Kenya Elections 2027 countdown">
           <span class="kicker">Kenya Elections 2027</span>
           <p class="hp-countdown-n"><b data-election-days>${days > 0 ? days : ""}</b> <span data-election-label>${days > 1 ? "days to go" : days === 1 ? "day to go" : ""}</span></p>
           <p>Tuesday 10 August 2027 · <a href="https://www.iebc.or.ke/" target="_blank" rel="noopener">IEBC information</a></p>
         </aside>`;
-    const newsHtml = desks.length ? `<section class="hp-news" data-section="news" aria-labelledby="h-news"><div class="wrap">
+    const newsHtml = desks.length && !hidden.has("news") ?`<section class="hp-news" data-section="news" aria-labelledby="h-news"><div class="wrap">
         ${head("news", "News", "/news/", "Explore News", { dek: "Kenya, Africa and the world, reported clearly." })}
         <div class="hp-desks hp-desks--${Math.min(desks.length, 4)}">${desks.map((d) => `<section class="hp-desk" data-section="${d.key}" aria-labelledby="h-${d.key}">
             <h3 class="hp-desk-h" id="h-${d.key}"><a href="${esc(d.path)}">${esc(d.name)}</a></h3>
-            ${card(d.list[0], { kicker: sectionLabel(d.list[0]) !== d.name, size: [480, 360], widths: [320, 480, 720], sizes: "(max-width: 700px) 100vw, 25vw" })}
+            ${card(d.list[0], { kicker: sectionLabel(d.list[0]) !== d.name, size: [480, 360], widths: [240, 320, 480, 720], sizes: "(max-width: 700px) 120px, 25vw" })}
             ${d.list.length > 1 ? `<ul class="hp-desk-more">${d.list.slice(1, 3).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a> <time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time></li>`).join("")}</ul>` : ""}
           </section>`).join("")}</div>
         ${countdown}
@@ -179,9 +212,10 @@
 
     // ---- E IMMA Lifestyle: one magazine feature, then a balanced grid ----
     let lifeHtml = "";
-    if (lifestyle.length) {
-      const feat = lifestyle.find((s) => BRANDS[s.category]) || lifestyle[0];
-      const rest = lifestyle.filter((s) => s !== feat).slice(0, 4);
+    const lifeList = lifestyle.filter((s) => !top.includes(s));   // stories already in Top Stories are not repeated
+    if (lifeList.length && !hidden.has("lifestyle")) {
+      const feat = lifeList.find((s) => BRANDS[s.category]) || lifeList[0];
+      const rest = lifeList.filter((s) => s !== feat).slice(0, 4);
       const sub = [feat.subcategory, feat.edition ? "Edition " + feat.edition : ""].filter(Boolean).join(" · ");
       lifeHtml = `<section class="hp-life" data-section="lifestyle" aria-labelledby="h-lifestyle"><div class="wrap">
         ${head("lifestyle", 'IMMA <span>Lifestyle</span>', "/lifestyle/", "Explore Lifestyle", { cls: "hp-head--life", dek: "Living well in Kenya: homes, style, health and travel." })}
@@ -195,17 +229,18 @@
             <span class="hp-readmore" aria-hidden="true">Read the feature →</span>
           </div>
         </article>
-        ${rest.length ? `<div class="hp-grid hp-grid--${rest.length}">${rest.map((s) => card(s, { sizes: "(max-width: 700px) 100vw, 25vw" })).join("")}</div>` : ""}
+        ${rest.length ? `<div class="hp-grid hp-grid--${rest.length}">${rest.map((s) => card(s)).join("")}</div>` : ""}
       </div></section>`;
     }
 
     // ---- F IMMA Education (G Today in History and H Before They Became Famous follow as its bands) ----
     const eduChips = chips("education", categories, [["Resource Centre", "/resources.html"]])
       .replace(/(<li><a href="\/history\/">History &amp; Heritage<\/a><\/li>)/, '$1<li><a href="/history/today-in-history/">Today in History</a></li><li><a href="/history/before-they-became-famous/">Before They Became Famous</a></li>');
-    const eduHtml = `<section class="hp-edu" data-section="education" aria-labelledby="h-education"><div class="wrap">
+    const eduList = education.filter((s) => !top.includes(s));
+    const eduHtml = hidden.has("education") ? "" : `<section class="hp-edu" data-section="education" aria-labelledby="h-education"><div class="wrap">
         ${head("education", 'IMMA <span>Education</span>', "/education/", "Explore Education", { cls: "hp-head--edu", dek: "Knowledge worth keeping: history, remarkable lives and practical public information." })}
         ${eduChips}
-        ${education.length ? `<div class="hp-grid hp-grid--${Math.min(education.length, 4)}">${education.slice(0, 4).map((s) => card(s)).join("")}</div>` : ""}
+        ${eduList.length ? `<div class="hp-grid hp-grid--${Math.min(eduList.length, 4)}">${eduList.slice(0, 4).map((s) => card(s)).join("")}</div>` : ""}
       </div></section>`;
 
     // ---- G Today in History (today-history.js keeps it up to date in the browser) ----
@@ -241,7 +276,7 @@
 
     // ---- J Resource Centre + Around the Web (compact) ----
     const cats = hidden.has("resources") ? [] : (data.resources || []).filter((c) => c.ready).slice(0, 6);
-    const usefulHtml = `<section class="hp-useful" aria-label="Resource Centre and Around the Web"><div class="wrap hp-useful-grid${cats.length ? "" : " hp-useful-grid--one"}">
+    const usefulHtml = hidden.has("useful") ? "" : `<section class="hp-useful" aria-label="Resource Centre and Around the Web"><div class="wrap hp-useful-grid${cats.length ? "" : " hp-useful-grid--one"}">
         ${cats.length ? `<section class="hp-rc" data-section="resources" aria-labelledby="h-rc">
           <h2 id="h-rc" class="hp-mini-h">Resource Centre</h2>
           <p class="hp-mini-dek">Practical guides to Kenyan public services.</p>
@@ -273,12 +308,13 @@
       count: all.length,
       main: [topHtml,
         `<div class="wrap"><div class="ad-slot ad-slot--premium" data-ad-slot="home_premium" hidden><span class="ad-label">&nbsp;</span><div class="ad-frame"></div></div></div>`,
-        latestHtml, newsHtml, featureHtml, lifeHtml, eduHtml, tihHtml, btbfHtml, videoHtml, usefulHtml, dirHtml, nlHtml].filter(Boolean).join("\n")
+        ].concat(blockOrder(settings, priority).map((k) => ({ latest: latestHtml, news: newsHtml, features: featureHtml, lifestyle: lifeHtml, education: eduHtml,
+          tih: tihHtml, btbf: btbfHtml, videos: videoHtml, useful: usefulHtml, directory: dirHtml, newsletter: nlHtml })[k]))
+        .filter(Boolean).join("\n")
     };
   }
 
-  const HERO = { widths: [800, 1200, 1600], w: 1200, h: 675, sizes: "(max-width: 900px) 100vw, 60vw" };
-  const api = { render, DEFAULT_ORDER, FEATURES, TYPES, HERO, typeOf, tags, sectionLabel };
+  const api = { render, DEFAULT_ORDER, BLOCKS, BLOCK_NAMES, PRIORITIES, blockOrder, DESK_KEYS, deskOrder, FEATURES, TYPES, HERO, typeOf, tags, sectionLabel };
   if (isNode) module.exports = api;
   else root.IMMA_HOME = api;
 })(typeof window !== "undefined" ? window : globalThis);

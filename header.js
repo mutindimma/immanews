@@ -187,7 +187,8 @@
 
     // Newsletter links go to the footer sign-up (on every page)
     document.querySelectorAll("[data-newsletter-link]").forEach((a) => a.addEventListener("click", (e) => {
-      const f = document.getElementById("sf-email") || document.querySelector(".sf-news input[type=email]");
+      // the visible sign-up: The IMMA Edit on the homepage (where the footer form is hidden), otherwise the footer's
+      const f = [...document.querySelectorAll("#nl-email, #sf-email, .sf-news input[type=email]")].find((x) => x.getClientRects().length);
       if (!f) { a.href = "/#sf-newsletter"; return; }
       e.preventDefault(); f.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => f.focus({ preventScroll: true }), 400);
     }));
