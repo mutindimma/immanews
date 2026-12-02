@@ -110,8 +110,8 @@
       proud: "Proudly Kenyan. Connected to the World.",
       copyright: "© {year} IMMA Media. All rights reserved."
     },
-    // 2026 brand: cobalt blue with sunshine-yellow accents ("gold" is the accent colour)
-    colors: { bg: "#0038B8", gold: "#FFDD00", text: "#FFFFFF", muted: "#DCE4F8", line: "#2F5BC6" }
+    // 2026 brand: royal blue with golden-yellow accents ("gold" is the accent colour)
+    colors: { bg: "#1746C7", gold: "#FFC928", text: "#FFFFFF", muted: "#E0E8FB", line: "#4A6FD6" }
   };
 
   const SOCIAL = {

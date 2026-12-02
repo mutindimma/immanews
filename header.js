@@ -30,9 +30,9 @@
     })) : [];
     return { pillars, tail: [["Business Directory", "/business-directory/"]] };
   }
-  // Masthead logo. Redesign preview: the recoloured copy (cobalt IMMA, scarlet NEWS).
+  // Masthead logo on the royal-blue masthead: a recoloured copy (white IMMA, golden-yellow NEWS).
   // The original artwork is unchanged at /images/imma-news-masthead.webp: put that path back to restore it.
-  const LOGO = "/images/imma-news-masthead-cobalt.webp";
+  const LOGO = "/images/imma-news-masthead-bold.webp";
   const CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   function navHtml(nav) {
     const pillar = (p) => {
@@ -86,7 +86,6 @@
       <div class="mh-center">
         <a class="mh-logo" href="/" aria-label="IMMA News home">
           <img class="logo-light" src="${LOGO}" alt="IMMA News" width="219" height="160">
-          <img class="logo-dark" src="/images/imma-news-masthead-reverse.webp" alt="" width="219" height="160">
         </a>
         <p class="mh-tagline">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
       </div>

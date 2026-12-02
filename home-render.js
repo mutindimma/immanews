@@ -295,7 +295,7 @@
           <div class="hp-nl-row">
             <label class="sr-only" for="nl-email">Email address</label>
             <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="Your email address">
-            <button class="hp-btn hp-btn--sun" type="submit">Subscribe</button>
+            <button class="hp-btn hp-btn--royal" type="submit">Subscribe</button>
           </div>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <label class="fine"><input type="checkbox" name="consent" required> <span>I agree to receive the IMMA News newsletter and accept the <a href="/privacy.html#newsletter">Privacy Policy</a>.</span></label>

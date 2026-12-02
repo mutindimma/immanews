@@ -214,19 +214,19 @@
 /* Secondary brand statement under the tagline */
 .sf-motto { margin: -4px 0 10px; font: italic 400 .95rem/1.4 var(--font-head, Georgia, serif); color: var(--sf-text); opacity: .85; }
 
-/* ---------- 2026 brand: cobalt footer with sunshine-yellow accents ---------- */
-.sf, .sf-cta, .sf-dialog { --sf-bg: #0038B8; --sf-gold: #FFDD00; --sf-text: #FFFFFF; --sf-muted: #DCE4F8; --sf-line: #2F5BC6; }
-.sf-btn-gold { color: #171717; }
-.sf-btn-gold:hover { background: #F2D000; }
-.sf-news-row input { background: rgba(255, 255, 255, .1); }
-.sf-news-row input::placeholder { color: #C9D5F5; }
-.sf-cta .sf-eyebrow { color: #B3141A; }
+/* ---------- 2026 brand: royal-blue footer, white text, golden-yellow accents ---------- */
+.sf, .sf-cta, .sf-dialog { --sf-bg: #1746C7; --sf-gold: #FFC928; --sf-text: #FFFFFF; --sf-muted: #E0E8FB; --sf-line: #4A6FD6; }
+.sf-btn-gold { color: #14213D; }
+.sf-btn-gold:hover { background: #FFD95E; }
+.sf-news-row input { background: rgba(255, 255, 255, .12); }
+.sf-news-row input::placeholder { color: #D6E0FA; }
+.sf-cta .sf-eyebrow { color: #C81E2E; }
 .sf-cta h2 { color: var(--ink, #171717); }
-.sf-cta .sf-btn-gold { background: var(--cobalt, #0038B8); color: #fff; }
-.sf-cta .sf-btn-gold:hover { background: #002A8A; }
-.sf-cta .sf-btn-ghost { color: var(--cobalt, #0038B8); border-color: var(--cobalt, #0038B8); }
-.sf-cta .sf-btn-ghost:hover { background: var(--cobalt, #0038B8); color: #fff; }
+.sf-cta .sf-btn-gold { background: var(--royal, #1746C7); color: #fff; }
+.sf-cta .sf-btn-gold:hover { background: #0F35A0; }
+.sf-cta .sf-btn-ghost { color: var(--royal, #1746C7); border-color: var(--royal, #1746C7); }
+.sf-cta .sf-btn-ghost:hover { background: var(--royal, #1746C7); color: #fff; }
 .sf-motto { color: #fff; opacity: 1; }
-:root[data-theme="dark"] .sf-cta .sf-eyebrow { color: #FF9EA1; }
+:root[data-theme="dark"] .sf-cta .sf-eyebrow { color: #FF8A93; }
 :root[data-theme="dark"] .sf-cta .sf-btn-ghost { color: #C9D7FA; border-color: #C9D7FA; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sf-cta .sf-eyebrow { color: #FF9EA1; } :root:not([data-theme="light"]) .sf-cta .sf-btn-ghost { color: #C9D7FA; border-color: #C9D7FA; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sf-cta .sf-eyebrow { color: #FF8A93; } :root:not([data-theme="light"]) .sf-cta .sf-btn-ghost { color: #C9D7FA; border-color: #C9D7FA; } }
