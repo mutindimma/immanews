@@ -64,5 +64,20 @@
       "African design",
       "Personal style"
     ]
+  },
+  "business-desk": {
+    "type": "Organization",
+    "published": true,
+    "name": "IMMA News Business Desk",
+    "jobTitle": "Business & Economy, Nairobi",
+    "bio": "The IMMA News Business Desk covers Kenya's economy, prices and household finances from our Nairobi newsroom. Figures are checked against official sources such as the Kenya National Bureau of Statistics and the Energy and Petroleum Regulatory Authority before publication, sources are listed at the end of every story, and errors are corrected openly.",
+    "knowsAbout": [
+      "Kenyan economy",
+      "Inflation and prices",
+      "Household budgeting",
+      "Personal finance",
+      "Fuel prices"
+    ],
+    "sameAs": []
   }
 }

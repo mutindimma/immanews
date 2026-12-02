@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-02T13:17:44.701Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-02T15:23:39.210Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/business/real-cost-of-christmas-kenya-2026-family-budgets/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-02</news:publication_date>
+      <news:title>The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/history/today-in-history/today-in-history-december-1-2026/</loc>
     <news:news>

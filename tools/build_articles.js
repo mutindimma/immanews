@@ -155,8 +155,12 @@ function markdown(src) {
         const rows = [];
         while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
         const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-        const head = cells(rows[0]), body = rows.slice(/^\|?\s*:?-{3,}/.test(rows[1] || "") ? 2 : 1).map(cells);
-        out.push(`<div class="art-table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        const hasSep = /^\|?\s*:?-{3,}/.test(rows[1] || "");
+        // "---:" in the separator row right-aligns a column (figures, prices)
+        const right = hasSep ? cells(rows[1]).map((c) => /^-{3,}:$/.test(c)) : [];
+        const al = (j) => (right[j] ? ' class="num"' : "");
+        const head = cells(rows[0]), body = rows.slice(hasSep ? 2 : 1).map(cells);
+        out.push(`<div class="art-table"><table><thead><tr>${head.map((c, j) => `<th scope="col"${al(j)}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => `<td${al(j)}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
         continue;
       }
       const para = [];
@@ -221,7 +225,7 @@ function author(s) {
   const id = s.author && AUTHORS[s.author] && AUTHORS[s.author].published !== false ? s.author : "desk";
   if (s.author && id !== s.author) problems.push(`author "${s.author}" not found or not published (used the Editorial Desk): ${s.title}`);
   const a = AUTHORS[id];
-  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : `${SITE}/masthead.html#editorial-desk`;
+  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : id === "business-desk" ? `${SITE}/news/business/` : `${SITE}/masthead.html#editorial-desk`;
   return { id, ...a, url };
 }
 function authorLd(a) {

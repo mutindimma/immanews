@@ -26,6 +26,159 @@
 // ============================================================
 const NEWS = [
   {
+  title: "The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?",
+  category: "Business",
+  author: "business-desk",
+  slug: "real-cost-of-christmas-kenya-2026-family-budgets",
+  seoTitle: "Christmas in Kenya 2026: Realistic Family Budgets",
+  description: "Plan Christmas in Kenya with practical KSh 10,000, 30,000 and 60,000 festive budgets, food costs and travel tips.",
+  keywords: ["Christmas 2026", "Kenya Economy", "Cost of Living", "Household Budgeting", "Personal Finance", "KNBS", "Christmas in Kenya"],
+  date: "2026-12-02",
+  format: "markdown",
+  image: "/images/stories/christmas-dining-table-1600.webp",
+  imageAlt: "Christmas dining table with festive decorations",
+  caption: "A festive Christmas dining table. Illustrative photograph.",
+  imageCredit: { credit: "Eugenia Pan'kiv", source: "https://unsplash.com/photos/festive-dining-table-with-christmas-tree-_RLj8o-xA4M", licence: "Unsplash License", licenceUrl: "https://unsplash.com/license" },
+  summary: "With rising food and transport costs, Kenyan households are preparing for a more expensive festive season. Here is how families can celebrate meaningfully while protecting their January finances.",
+  photos: {
+    vendor: {
+      image: "/images/stories/nairobi-produce-vendor-1600.webp",
+      alt: "Woman selling fresh produce in Nairobi",
+      caption: "A fresh-produce vendor in Nairobi, photographed on 11 November 2017.",
+      credit: "Rayankobz", source: "https://commons.wikimedia.org/wiki/File:Mama_Mboga_Local_Seller.jpg",
+      licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  body: `Christmas in Kenya is a time for family reunions, shared meals, religious celebrations and journeys back to ancestral homes. But this December, maintaining those traditions may require more careful financial planning.
+
+According to the Kenya National Bureau of Statistics (KNBS), annual inflation reached 7.6 per cent in November 2026. Food and non-alcoholic beverage prices increased by 10.8 per cent compared with the previous year, while transport prices rose by 16.9 per cent.
+
+For households already managing rent, school fees, utility bills and other commitments, the festive season presents an important question: how much can a family afford to spend without compromising its financial stability in January?
+
+## The rising cost of the Christmas food basket
+
+From chapatis and pilau to nyama choma and family lunches, food remains central to Christmas celebrations in Kenya.
+
+Official KNBS figures demonstrate how the cost of several everyday ingredients has changed over the past year.
+
+### Average retail food prices in Kenya
+
+| Commodity | Quantity | November 2025 | November 2026 |
+|---|---|---:|---:|
+| Maize flour, fortified | 2 kg | KSh 162.11 | KSh 173.25 |
+| White wheat flour | 2 kg | KSh 171.30 | KSh 187.22 |
+| Beef, bone-in | 1 kg | KSh 712.11 | KSh 791.94 |
+| Sugar | 1 kg | KSh 182.37 | KSh 162.74 |
+| Irish potatoes | 1 kg | KSh 92.34 | KSh 123.66 |
+| Tomatoes | 1 kg | KSh 86.04 | KSh 110.58 |
+| Onions | 1 kg | KSh 111.37 | KSh 123.37 |
+| Fresh packeted milk | 500 ml | KSh 56.13 | KSh 69.00 |
+| Beans | 1 kg | KSh 180.69 | KSh 190.45 |
+
+*Source: Kenya National Bureau of Statistics, November 2026 Consumer Price Index and Inflation Report, Table 3. Figures represent national averages rather than individual supermarket prices.*
+
+[[photo:vendor]]
+
+The figures reveal that price increases have not affected every ingredient equally. Sugar is less expensive than it was a year earlier, while beef, potatoes and tomatoes have become more costly.
+
+Families can manage their food expenditure by planning menus in advance, comparing prices across retailers and purchasing quantities that reflect the actual number of guests.
+
+There is little benefit in buying more food than a household can reasonably consume simply because the occasion calls for celebration.
+
+## Travelling upcountry this Christmas
+
+For families planning to spend Christmas away from Nairobi, transport deserves a separate allocation.
+
+The Energy and Petroleum Regulatory Authority (EPRA) has set Nairobi's maximum retail fuel prices for the period ending 14 December 2026 at:
+
+- Super petrol: KSh 226.96 per litre.
+- Diesel: KSh 227.76 per litre.
+
+At the current petrol price, purchasing 50 litres would cost KSh 11,348.
+
+Households travelling by private vehicle should estimate fuel consumption for the entire return journey and allow for additional trips during their stay.
+
+Those travelling by bus should compare operators and confirm fares in both directions before committing to their accommodation or other holiday expenses.
+
+Travellers heading to the Coast by train can check availability and current ticket prices through the official Kenya Railways Madaraka Express booking platform.
+
+With another fuel pricing cycle beginning on 15 December, motorists should update their travel budgets before departure.
+
+## Three Christmas budgets for Kenyan families
+
+There is no universal figure for the cost of Christmas. Household size, travel distance, hosting arrangements and personal circumstances all influence expenditure.
+
+The following three illustrative budgets offer practical starting points for families with different spending limits.
+
+| Expense | KSh 10,000 | KSh 30,000 | KSh 60,000 |
+|---|---:|---:|---:|
+| Groceries and vegetables | 2,500 | 5,000 | 10,500 |
+| Meat and poultry | 2,500 | 6,500 | 15,000 |
+| Drinks and treats | 1,200 | 3,000 | 6,500 |
+| Transport | 800 | 6,500 | 16,000 |
+| Gifts, clothing and decorations | 2,000 | 5,500 | 7,000 |
+| Outings and contingency | 1,000 | 3,500 | 5,000 |
+| **Total** | **10,000** | **30,000** | **60,000** |
+
+*These are illustrative festive spending allocations, not surveyed market averages. They exclude ordinary household expenses, rent and January school fees.*
+
+### The KSh 10,000 Christmas
+
+Suitable as a starting point for a family of four celebrating at home, this budget prioritises a festive meal, modest gifts and local family visits.
+
+Keeping decorations simple, preparing food at home and avoiding long-distance travel can help stretch the allocation.
+
+### The KSh 30,000 Christmas
+
+A family of five might use this budget for a larger festive menu, gifts for children, a family outing or a short journey outside Nairobi.
+
+The transport allocation should be adjusted according to the actual destination and number of passengers.
+
+### The KSh 60,000 Christmas
+
+This budget provides a framework for a household hosting approximately 12 to 15 relatives.
+
+It allows for larger quantities of food, drinks, additional household expenses and travel for a core family of four. It does not cover transport for every guest.
+
+Agreeing on shared contributions before the gathering can reduce the financial burden on the host.
+
+## Remember January before spending in December
+
+Christmas spending should not be considered separately from the expenses awaiting households in the new year.
+
+School fees, uniforms, learning materials, rent, insurance and utilities can place considerable pressure on January income.
+
+Parents should confirm their children's reopening dates directly with their schools and set aside the necessary funds before allocating money to gifts, entertainment or travel.
+
+Money reserved for essential January expenditure should remain in an accessible account and should not form part of the Christmas budget.
+
+## Five ways to celebrate without unnecessary debt
+
+**1. Establish a spending limit.** Decide how much is available for Christmas after essential household obligations have been covered.
+
+**2. Plan meals before shopping.** Create a menu, calculate the quantities needed and check existing pantry supplies.
+
+**3. Compare prices.** Look beyond promotional signs and compare the actual cost per kilogramme or litre.
+
+**4. Share the cost of hosting.** Relatives can contribute ingredients, drinks, desserts or other items rather than leaving every expense to one household.
+
+**5. Avoid expensive short-term borrowing.** Where possible, adjust festive plans to available income rather than taking out costly loans to finance a celebration.
+
+## A meaningful Christmas does not require excessive spending
+
+The value of Christmas cannot be measured by the size of a shopping trolley, the number of gifts beneath a tree or the cost of a family gathering.
+
+For many households, the most rewarding celebrations are built around shared traditions, time together and thoughtful preparation.
+
+A carefully planned festive budget can make room for those experiences while protecting the financial commitments that will remain long after the decorations have been put away.`,
+  sources: [
+    { name: "Consumer Price Indices and Inflation Rates, November 2026", publisher: "Kenya National Bureau of Statistics", date: "2026-11-30", url: "https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-november-2026/" },
+    { name: "Maximum Retail Petroleum Prices, 15 November–14 December 2026", publisher: "Energy and Petroleum Regulatory Authority", date: "2026-11-14", url: "https://www.epra.go.ke/maximum-retail-petroleum-prices-kenya-period-15th-november-2026-14th-december-2026" },
+    { name: "Madaraka Express booking platform", publisher: "Kenya Railways", url: "https://metickets.krc.co.ke/" }
+  ],
+  editorialNote: "Food prices are national averages published by KNBS, not individual shop prices. The three budgets are illustrative allocations prepared by IMMA News, not survey results. Photographs are illustrative; the vendor photograph was resized and converted to WebP by IMMA News, and that version is shared under the same CC BY-SA 4.0 licence."
+},
+  {
   title: "The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels",
   category: "IMMA Style",
   subcategory: "The Fashion Edit",

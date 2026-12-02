@@ -125,10 +125,12 @@ html.text-xl .bf-body { font-size: 1.4375rem; }
 .bf-article:not(.art--style) .art-table th { background: var(--royal); color: #fff; font-weight: 700; text-align: left; padding: 10px 12px; border: 0; }
 .art-table td { padding: 10px 12px; border-top: 1px solid var(--hair); vertical-align: top; }
 .art-table tbody tr:nth-child(even) td { background: var(--paper-2); }
+.art-table th.num, .bf-article:not(.art--style) .art-table th.num, .art-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width:599px) { .art-table table { font-size: .84rem; } .art-table th, .bf-article:not(.art--style) .art-table th, .art-table td { padding: 8px 7px; } .art-table th.num, .bf-article:not(.art--style) .art-table th.num, .art-table td.num { white-space: normal; } }
 /* Contents box for long guides */
 .art-toc { border: 1px solid var(--hair); border-left: 4px solid var(--royal); background: var(--paper-2); padding: 16px 20px; margin: 0 0 28px; max-width: 68ch; }
 .art-toc h2 { color: var(--navy-ink); }
-.art-toc a { color: var(--art-link); }
+.art-toc a { color: var(--art-link); display: inline-block; padding: 4px 0; }
 
 /* ---------- Editorial components (shown only when an article uses them) ---------- */
 .art-quote { margin: 1.6em 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--red); font-family: var(--font-head); }
