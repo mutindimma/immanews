@@ -226,7 +226,7 @@ function author(s) {
   const id = s.author && AUTHORS[s.author] && AUTHORS[s.author].published !== false ? s.author : "desk";
   if (s.author && id !== s.author) problems.push(`author "${s.author}" not found or not published (used the Editorial Desk): ${s.title}`);
   const a = AUTHORS[id];
-  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : id === "business-desk" ? `${SITE}/news/business/` : `${SITE}/masthead.html#editorial-desk`;
+  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : id === "business-desk" ? `${SITE}/news/business/` : id === "features-desk" ? `${SITE}/news/` : id === "world-desk" ? `${SITE}/news/world/` : `${SITE}/masthead.html#editorial-desk`;
   return { id, ...a, url };
 }
 function authorLd(a) {

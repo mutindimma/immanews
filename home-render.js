@@ -26,11 +26,12 @@
     "morning-brief": { name: "The IMMA Morning Brief", dek: "What Kenya needs to know this morning." },
     "kenya-explained": { name: "Kenya Explained", dek: "The issues behind the headlines, made clear." },
     "made-in-kenya": { name: "Made in Kenya", dek: "Kenyan makers, founders and the things they build." },
-    "weekend-edition": { name: "The Weekend Edition", dek: "Longer reads for slower days." }
+    "weekend-edition": { name: "The Weekend Edition", dek: "Longer reads for slower days." },
+    "legends": { name: "Remembering the Legends", dek: "Lives that shaped music, business and film." }
   };
   // Keys administrators can hide (home-admin.js). The page order itself is fixed by the design;
   // a saved order still decides the order of the News desks (Kenya, World, Business, Sports).
-  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "tih", "videos", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
+  const DEFAULT_ORDER = ["latest", "kenya", "world", "business", "sports", "morning-brief", "kenya-explained", "legends", "tih", "videos", "btbf", "living", "style", "made-in-kenya", "weekend-edition", "resources", "directory", "newsletter"];
   // The major sections below Top Stories, in the approved default order. Administrators can
   // reorder and hide them (settings.blocks, settings.hidden); Top Stories always comes first.
   const BLOCKS = ["latest", "news", "features", "lifestyle", "education", "tih", "btbf", "videos", "useful", "directory", "newsletter"];

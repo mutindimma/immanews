@@ -6,11 +6,12 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
+- [World](https://immanews.com/news/world/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Kenya](https://immanews.com/news/kenya/)
-- [World](https://immanews.com/news/world/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Travel](https://immanews.com/news/travel/)
@@ -20,6 +21,9 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Jose Chameleone: The Voice That United East Africa](https://immanews.com/news/africa/jose-chameleone-dies-voice-that-united-east-africa/): Ugandan music icon Jose Chameleone has died aged 47. We remember the career that took him from Kampala to Nairobi and across East Africa.
+- [Warren Buffett: The Man Who Taught the World the Value of Patience](https://immanews.com/news/business/warren-buffett-dies-value-of-patience/): Warren Buffett, who built Berkshire Hathaway on patience and long-term thinking, has died aged 96. His life, legacy and lessons for entrepreneurs.
+- [Sir Michael Caine: From Working-Class London to Hollywood Immortality](https://immanews.com/news/world/michael-caine-dies-working-class-london-to-hollywood/): Sir Michael Caine, two-time Oscar winner and star of Zulu, Alfie, The Italian Job and the Batman films, has died aged 93. We look back on his career.
 - [The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?](https://immanews.com/news/business/real-cost-of-christmas-kenya-2026-family-budgets/): Plan Christmas in Kenya with practical KSh 10,000, 30,000 and 60,000 festive budgets, food costs and travel tips.
 - [The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels](https://immanews.com/news/style/quiet-luxury-wardrobe-kenya/): Discover how to build an elegant wardrobe without designer prices, with timeless fashion, flattering silhouettes and practical styling advice for Kenyan women.
 - [The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices](https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/): As living costs rise in Kenya, discover how families can celebrate a meaningful Christmas without entering January in financial distress.
