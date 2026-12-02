@@ -298,3 +298,33 @@ html.text-xl .tih-prose, html.text-xl .tih-event-body { font-size: 1.4375rem; }
 
 /* Tablets and phones: one calm column, no sidebar (kept last so it wins over the sidebar's own display rule) */
 @media (max-width: 1099px) { .art-side { display: none; } }
+/* Interactive budget calculator ([[calculator]] in a story; budget-calc.js) */
+.art-calc { margin: 1.6em 0 2em; padding: 20px 22px; border: 1px solid var(--hair); border-top: 4px solid var(--royal); background: var(--paper-2); font-family: var(--font-ui); max-width: var(--art-measure, 68ch); }
+.art-calc .bc-title { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.35rem; color: var(--ink); }
+.art-calc .bc-intro { margin: 0 0 14px; font: 400 .95rem/1.5 var(--font-ui); color: var(--bf-ink-soft); }
+.art-calc fieldset { border: 0; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.art-calc legend { font-weight: 700; font-size: .9rem; margin-bottom: 8px; color: var(--ink); }
+.bc-tier { position: relative; }
+.bc-tier input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bc-tier span { display: inline-block; min-height: 44px; padding: 11px 16px; border: 2px solid var(--royal); border-radius: 4px; font-weight: 700; color: var(--ink); background: var(--paper); }
+.bc-tier input:checked + span { background: var(--royal); color: #fff; }
+.bc-tier input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.bc-limit { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin-bottom: 14px; }
+.bc-limit label { flex-basis: 100%; font-weight: 700; font-size: .9rem; color: var(--ink); }
+.art-calc input[type="text"] { min-height: 44px; padding: 8px 10px; border: 1px solid #6B7280; border-radius: 4px; background: var(--paper); color: var(--ink); font: 600 1rem var(--font-ui); font-variant-numeric: tabular-nums; }
+.bc-limit input { width: 11em; }
+.bc-table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.bc-table th, .bc-table td { padding: 6px 0; border-top: 1px solid var(--hair); text-align: left; font-weight: 400; color: var(--ink); vertical-align: middle; }
+.bc-table thead th { border-top: 0; font-weight: 700; font-size: .85rem; }
+.bc-table .num { text-align: right; }
+.bc-table td input { width: 8.5em; text-align: right; }
+.bc-result { display: grid; gap: 4px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--hair); }
+.bc-result p { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 1rem; color: var(--ink); }
+.bc-result b { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.bc-result .is-over, .bc-result .is-over b { color: var(--art-red, #C81E2E); }
+.bc-btn { min-height: 44px; padding: 10px 16px; border: 2px solid var(--royal); border-radius: 4px; background: var(--royal); color: #fff; font: 700 .92rem var(--font-ui); cursor: pointer; }
+.bc-btn--ghost { background: transparent; color: var(--art-link); }
+.bc-actions { margin: 12px 0 8px; }
+.bc-note { margin: 0; font: 400 .88rem/1.5 var(--font-ui); color: var(--bf-ink-soft); }
+@media (max-width: 599px) { .art-calc { padding: 16px 14px; } .bc-table td input { width: 7.5em; } .bc-btn--ghost { width: 100%; } }
+@media print { .art-calc { display: none; } }

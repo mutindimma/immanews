@@ -528,7 +528,9 @@ function storyPage(s) {
              .replace(/<p>\[\[photo:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => photoFigure((s.photos || {})[k]))
              .replace(/<p>\[\[gallery:([a-z0-9,\s-]+)\]\]<\/p>/g, (m, keys) => { const ph = keys.split(",").map((k) => (s.photos || {})[k.trim()]).filter((x) => x && x.image); return ph.length ? `<div class="art-gallery">${ph.map(photoFigure).join("")}</div>` : ""; })
              .replace(/<p>\[\[capsule\]\]<\/p>/g, () => capsuleGrid(s.capsule))
-             .replace(/<p>\[\[shapes\]\]<\/p>/g, () => shapeCards(s.shapes));
+             .replace(/<p>\[\[shapes\]\]<\/p>/g, () => shapeCards(s.shapes))
+             // Interactive budget calculator (budget-calc.js); the same figures stay in the article's HTML table
+             .replace(/<p>\[\[calculator\]\]<\/p>/g, () => s.budgetCalc ? `<section class="art-calc" data-budget-calc hidden><script type="application/json">${json(s.budgetCalc)}</script></section>` : "");
   if (isLiving) body = body.replace("<p>", '<p class="lv-lede">');
   // Long guides get a table of contents (every main heading gets an address)
   const heads = [];
@@ -634,7 +636,8 @@ ${rel.length ? `
     </section>` : ""}
   </main>
 ` + FOOT.replace(/\s*<div class="wrap"><div class="ad-slot ad-slot--footer" data-ad-slot="footer_banner">[\s\S]*?<\/div><\/div>\n/, "\n") + SCRIPTS(`
-  <script src="/article-tools.js" defer></script>
+  <script src="/article-tools.js" defer></script>${body.includes("data-budget-calc") ? `
+  <script src="/budget-calc.js" defer></script>` : ""}
   <script>
     // Copy link, and the "Save story" button for signed-in readers
     document.querySelectorAll("[data-copy-link]").forEach(function (b) {

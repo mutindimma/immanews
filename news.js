@@ -122,6 +122,8 @@ The following three illustrative budgets offer practical starting points for fam
 
 *These are illustrative festive spending allocations, not surveyed market averages. They exclude ordinary household expenses, rent and January school fees.*
 
+[[calculator]]
+
 ### The KSh 10,000 Christmas
 
 Suitable as a starting point for a family of four celebrating at home, this budget prioritises a festive meal, modest gifts and local family visits.
@@ -176,6 +178,20 @@ A carefully planned festive budget can make room for those experiences while pro
     { name: "Maximum Retail Petroleum Prices, 15 November–14 December 2026", publisher: "Energy and Petroleum Regulatory Authority", date: "2026-11-14", url: "https://www.epra.go.ke/maximum-retail-petroleum-prices-kenya-period-15th-november-2026-14th-december-2026" },
     { name: "Madaraka Express booking platform", publisher: "Kenya Railways", url: "https://metickets.krc.co.ke/" }
   ],
+  budgetCalc: {
+    title: "Plan your Christmas budget",
+    tiers: [10000, 30000, 60000],
+    rows: [
+      ["Groceries and vegetables", [2500, 5000, 10500]],
+      ["Meat and poultry", [2500, 6500, 15000]],
+      ["Drinks and treats", [1200, 3000, 6500]],
+      ["Transport", [800, 6500, 16000]],
+      ["Gifts, clothing and decorations", [2000, 5500, 7000]],
+      ["Outings and contingency", [1000, 3500, 5000]]
+    ],
+    start: 1,
+    note: "These are illustrative festive budgets. They exclude routine household expenses and January school fees."
+  },
   editorialNote: "Food prices are national averages published by KNBS, not individual shop prices. The three budgets are illustrative allocations prepared by IMMA News, not survey results. Photographs are illustrative; the vendor photograph was resized and converted to WebP by IMMA News, and that version is shared under the same CC BY-SA 4.0 licence."
 },
   {
