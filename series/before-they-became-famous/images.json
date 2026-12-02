@@ -72,5 +72,38 @@
         "w": 800
       }
     ]
+  },
+  "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-kenya-human-rights-award-2006.webp": {
+    "width": 742,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-kenya-human-rights-award-2006-480.webp",
+        "w": 480
+      }
+    ]
+  },
+  "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-washington-2005.webp": {
+    "width": 466,
+    "height": 751,
+    "variants": []
+  },
+  "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-white-house-2009.webp": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-white-house-2009-480.webp",
+        "w": 480
+      },
+      {
+        "src": "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-white-house-2009-800.webp",
+        "w": 800
+      },
+      {
+        "src": "/images/history/before-they-became-famous/wangari-maathai/wangari-maathai-white-house-2009-1200.webp",
+        "w": 1200
+      }
+    ]
   }
 }
