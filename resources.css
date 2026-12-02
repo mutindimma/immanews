@@ -2,7 +2,7 @@
    Kenya at Your Fingertips — Citizen Resource Centre
    ========================================================= */
 .rc-hero { padding: 56px 0 48px; }
-.rc-hero h1 { font-family: "Playfair Display", Georgia, serif; }
+.rc-hero h1 { font-family: var(--font-head); }
 .rc-search { display: flex; align-items: center; gap: 10px; margin-top: 26px; max-width: 760px; background: #fff; border-radius: var(--radius); padding: 6px 6px 6px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.25); color: #55607a; }
 .rc-search input { flex: 1; min-width: 0; border: 0; outline: 0; font: 500 1.05rem var(--font-ui); color: #0a1630; background: transparent; padding: 10px 0; }
 .rc-search .btn-gold { padding: 11px 22px; }
@@ -120,7 +120,7 @@
 .crumbs a { color: var(--brand); }
 .rc-guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 .rc-guide { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-.rc-guide h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.2; margin: 6px 0 12px; }
+.rc-guide h1 { font-family: var(--font-head); font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.2; margin: 6px 0 12px; }
 .g-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
 .g-lead { font-size: 1.12rem; line-height: 1.65; color: var(--text); }
 .g-sec { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 18px; }

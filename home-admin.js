@@ -19,7 +19,7 @@
   const PILLAR = (c) => (["IMMA Living", "IMMA Style", "Health", "Travel", "Food & Recipes", "Family & Relationships", "Personal Finance"].includes(c) ? "Lifestyle"
     : ["History & Heritage", "Science & Discovery", "General Knowledge", "Schools & Universities", "Careers & Skills", "Scholarships", "Explainers"].includes(c) ? "Education" : "News");
   const LABELS = { "": "Automatic (news, or guide for Health/Travel)", news: "News", analysis: "Analysis", opinion: "Opinion", explainer: "Explainer", guide: "Guide", sponsored: "Sponsored" };
-  const FONTS = { "": "Playfair Display (default)", "Libre Baskerville": "Libre Baskerville" };
+  const FONTS = { "": "Nunito Sans (default)", "Playfair Display": "Playfair Display (previous headline font)", "Libre Baskerville": "Libre Baskerville" };
   const stories = NEWS.filter((s) => !s.url).slice().sort((a, b) => b.date.localeCompare(a.date)).map((s) => ({ key: A.storyKey(s), title: s.title, date: s.date, category: s.category }));
   let H = {}, T = {};
 

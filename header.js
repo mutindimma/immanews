@@ -283,6 +283,9 @@
           document.head.appendChild(l);
         }
         st.setProperty("--font-head", '"Libre Baskerville", Georgia, "Times New Roman", serif');
+      } else if (t.headFont === "Playfair Display") {
+        // the previous headline font, still self-hosted in fonts/fonts.css
+        st.setProperty("--font-head", '"Playfair Display", Georgia, "Times New Roman", serif');
       } else st.removeProperty("--font-head");
     };
     let theme = null;

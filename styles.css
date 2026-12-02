@@ -1,7 +1,7 @@
 /* =====================================================================
    IMMA News — design system
    Tokens first; every page and component reads these variables.
-   Headlines: Playfair Display · Reading: Source Serif 4 · Interface: Inter
+   Headlines: Nunito Sans · Reading: Source Serif 4 · Interface: Inter
    ===================================================================== */
 :root {
   /* Palette */
@@ -33,7 +33,7 @@
   --down: #B3261E;
 
   /* Type */
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-head: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-ui: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.375rem;

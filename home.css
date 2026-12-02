@@ -29,7 +29,7 @@ body.home .ad-frame { border-radius: 2px; border-color: var(--hair); background:
 .hp-kicker-sub { color: var(--ink-2); font-weight: 600; letter-spacing: .08em; }
 .hp-brand { letter-spacing: .2em; color: var(--ink); }
 .hp-brand b { color: var(--scarlet-dark); font-weight: 800; }
-.hp-h { margin: 0 0 6px; font: 700 1.14rem/1.28 var(--font-head); color: var(--ink); letter-spacing: -.003em; }
+.hp-h { margin: 0 0 6px; font: 800 1.14rem/1.28 var(--font-head); color: var(--ink); letter-spacing: -.003em; }
 .hp-h a { color: inherit; }
 .hp-card .hp-h a::after, .hp-lead .hp-h a::after, .hp-life-feature .hp-h a::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* whole card is the link */
 .hp-card:hover .hp-h a, .hp-lead:hover .hp-h a, .hp-life-feature:hover .hp-h a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
