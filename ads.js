@@ -115,7 +115,8 @@
     slot.style.maxWidth = w + "px";
 
     if (!ad) {
-      if (!p.house) { slot.hidden = true; return; }
+      // nothing booked: show the "advertise with us" house advert, unless this space asks to collapse (article pages)
+      if (!p.house || slot.hasAttribute("data-ad-no-house")) { slot.hidden = true; slot.innerHTML = ""; return; }
       slot.innerHTML = `<span class="ad-label">Advertise with us</span><div class="ad-frame">${houseAd(p, mobile)}</div>`;
       return;
     }
@@ -216,10 +217,13 @@
     if (!body || body.querySelector("[data-ad-slot]") || body.closest("[data-no-ads]")) return;
     if (body.querySelector(".label--sponsored")) return;   // no adverts inside sponsored content
     const paras = body.querySelectorAll(":scope > p:not(.source):not(.lead):not(.credit)");
-    if (paras.length < 4) return;
+    // short articles are not interrupted: at least 6 paragraphs and (on story pages) 350 words
+    const words = Number(body.dataset.words || 0);
+    if (paras.length < 6 || (words && words < 350)) return;
     const slot = document.createElement("div");
     slot.className = "ad-slot ad-slot--inline";
     slot.dataset.adSlot = "in_article";
+    slot.setAttribute("data-ad-no-house", "");   // collapses when nothing is booked
     paras[2].after(slot);
     shown.delete("in_article");
     fill(slot);

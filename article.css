@@ -1,0 +1,295 @@
+/* =====================================================================
+   IMMA News — article pages (2026)
+   One design for every article: news, IMMA Living, IMMA Style, Before They Became Famous,
+   Today in History and Resource Centre guides. Loaded last on those pages (tools/build_footer.js),
+   on top of series.css / history.css / resources.css, which keep each format's special parts.
+   Brand: royal blue #1746C7 · vibrant red #E52535 (small text #C81E2E) · golden yellow #FFC928 ·
+   dark navy #14213D · charcoal #171717 · white. Tokens come from styles.css.
+   ===================================================================== */
+
+/* The older article colour variables now follow the brand palette */
+:root {
+  --bf-paper: var(--paper);
+  --bf-paper-2: var(--paper-2);
+  --bf-ink: var(--ink);
+  --bf-ink-soft: #4A5468;          /* 7.2:1 on white */
+  --bf-gold: var(--art-red);      /* labels and small accents */
+  --bf-gold-soft: var(--hair);     /* rules and borders */
+  --bf-line: var(--hair);
+  --art-link: var(--royal);
+  --art-measure: 720px;
+  --art-red: var(--red-text);      /* small red text: 5.7:1 on white */
+}
+:root[data-theme="dark"] { --bf-ink-soft: #B9C1CE; --art-link: #9DB6F5; --bf-gold: #FF8A93; --art-red: #FF8A93; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bf-ink-soft: #B9C1CE; --art-link: #9DB6F5; --bf-gold: #FF8A93; --art-red: #FF8A93; } }
+
+body.bf, body:has(.bf-article), body:has(.rc-guide-wrap) { background: var(--paper); }
+body.bf:has(.art--living) { background: var(--paper); }
+.bf-page { color: var(--ink); padding-bottom: 48px; }
+.bf-page a:focus-visible, .bf-page button:focus-visible { outline: 2px solid var(--royal); outline-offset: 2px; }
+
+/* ---------- Breadcrumbs ---------- */
+.bf-crumbs { gap: 4px 8px; padding: 20px 0 0; font: 500 .8125rem var(--font-ui); color: var(--bf-ink-soft); }
+.bf-crumbs a { color: var(--bf-ink-soft); text-decoration: none; }
+.bf-crumbs a:hover { color: var(--royal); text-decoration: underline; }
+.bf-crumbs [aria-current] { color: var(--ink); max-width: 60ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Layout: reading column + optional sidebar ---------- */
+.art-layout { display: grid; grid-template-columns: minmax(0, var(--art-measure)) 300px; gap: 64px; justify-content: center; align-items: start; margin-top: 8px; }
+.art-layout > .bf-article { max-width: none; margin: 0; padding: 20px 0 0; min-width: 0; }
+.bf-article { max-width: var(--art-measure); padding: 24px 0 0; }
+@media (max-width: 1099px) {
+  .art-layout { grid-template-columns: minmax(0, var(--art-measure)); }
+  .art-side { display: none; }   /* phones and tablets: one calm column */
+}
+.bf-article { padding-left: 16px; padding-right: 16px; }
+.art-layout > .bf-article { padding-left: 0; padding-right: 0; }   /* inside the page container already */
+
+/* ---------- Article header ---------- */
+.bf-head { text-align: left; padding-bottom: 0; }
+.bf-kicker { font: 800 .75rem var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--art-red); }
+.bf-kicker a { color: inherit; text-decoration: none; }
+.bf-kicker a:hover { text-decoration: underline; }
+.bf-kicker i { color: var(--bf-ink-soft); margin: 0 6px; }
+.bf-kicker .tag { margin-left: 6px; }
+.bf-head h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem); line-height: 1.1; letter-spacing: -.015em; color: var(--ink); margin: 12px 0 14px; text-wrap: balance; }
+.bf-dek { font: 400 1.25rem/1.55 var(--font-body); font-style: normal; color: #2E3646; margin: 0 0 20px; max-width: none; text-wrap: pretty; }
+:root[data-theme="dark"] .bf-dek { color: #D3D9E3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bf-dek { color: #D3D9E3; } }
+.art-byline { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.art-byline-photo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+.art-byline .bf-meta { padding: 0; border: 0; display: flex; flex-direction: column; gap: 2px; }
+.bf-meta { font: 500 .875rem/1.45 var(--font-ui); color: var(--bf-ink-soft); }
+.bf-meta i { color: var(--bf-ink-soft); margin: 0 6px; }
+.bf-meta a { color: var(--ink); text-decoration: none; }
+.bf-meta a:hover { color: var(--royal); text-decoration: underline; }
+.art-by { color: var(--ink); }
+/* share icons + reading tools on one quiet line */
+.art-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.art-share-mini { display: flex; gap: 4px; }
+.art-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hair); background: var(--paper); color: var(--navy-ink); cursor: pointer; padding: 0; }
+.art-icon:hover { background: var(--royal); border-color: var(--royal); color: #fff; }
+.art-icon.is-done { background: #12703F; border-color: #12703F; color: #fff; }
+:root[data-theme="dark"] .art-icon { color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .art-icon { color: var(--ink); } }
+.art-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; font: 600 .8125rem var(--font-ui); }
+.art-bar .art-tools { justify-content: flex-end; }
+.art-tools button, .art-tools a { min-height: 36px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 2px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+.art-tools button:hover, .art-tools a:hover { border-color: var(--royal); color: var(--royal); }
+.art-tools button[aria-pressed="true"] { background: var(--royal); border-color: var(--royal); color: #fff; }
+.art-tools .sep { display: none; }
+/* Today in History keeps its own masthead but uses the same tools row */
+.tih-masthead + .art-tools, .tih-masthead .art-tools { margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+
+/* ---------- Featured image, captions and credits ---------- */
+.bf-figure { margin: 28px 0; }
+.bf-figure img { filter: none; border: 0; background: var(--paper-2); }
+.art-hero { margin: 24px 0 32px; }
+.art-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.art--style .art-hero img, .art--living .art-hero img { aspect-ratio: 3 / 2; }
+.bf-figure figcaption { margin-top: 10px; padding: 0 0 0 12px; border-left: 3px solid var(--yellow); font: 400 .875rem/1.5 var(--font-ui); color: var(--bf-ink-soft); }
+.bf-cap { font-style: normal; color: #2E3646; }
+:root[data-theme="dark"] .bf-cap { color: #D3D9E3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bf-cap { color: #D3D9E3; } }
+.bf-credit { font: 400 .78rem var(--font-ui); color: var(--bf-ink-soft); margin-top: 3px; }
+.bf-credit a { color: inherit; }
+
+/* ---------- The article body: 19px serif, ~70 characters a line ---------- */
+.bf-body { font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.7; color: var(--ink); max-width: 68ch; }
+.bf-body > * + * { margin-top: 0; }
+.bf-body p { margin: 0 0 1.15em; text-wrap: pretty; }
+.bf-body h2 { font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; line-height: 1.25; text-align: left; color: var(--ink); margin: 1.8em 0 .55em; padding-top: 14px; border-top: 3px solid var(--royal); max-width: 22ch; max-width: none; }
+.bf-body h3 { font: 700 1.2rem/1.35 var(--font-head); color: var(--ink); margin: 1.5em 0 .4em; }
+.bf-body h4 { font: 800 .8rem var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--navy-ink); margin: 1.4em 0 .4em; }
+.bf-body a { color: var(--art-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.bf-body a:hover { text-decoration-thickness: 2px; }
+.bf-body strong { font-weight: 700; color: var(--ink); }
+.bf-body ul, .bf-body ol { margin: 0 0 1.2em; padding-left: 1.3em; }
+.bf-body li { margin: 0 0 .45em; padding-left: .2em; }
+.bf-body ul li::marker { color: var(--royal); }
+.bf-body ol li::marker { color: var(--royal); font-family: var(--font-ui); font-weight: 700; }
+.bf-body img { max-width: 100%; height: auto; }
+.bf-body code { font-size: .88em; background: var(--paper-2); padding: 1px 5px; border-radius: 2px; }
+html.text-sm .bf-body { font-size: 1.0625rem; }
+html.text-lg .bf-body { font-size: 1.3125rem; }
+html.text-xl .bf-body { font-size: 1.4375rem; }
+@media (max-width: 760px) {
+  .bf-body { font-size: 1.125rem; line-height: 1.65; }
+  .bf-dek { font-size: 1.125rem; }
+  html.text-lg .bf-body { font-size: 1.25rem; }
+  html.text-xl .bf-body { font-size: 1.375rem; }
+}
+/* Tables scroll inside their own box on small screens */
+.art-table { overflow-x: auto; margin: 1.2em 0 1.6em; border: 1px solid var(--hair); }
+.art-table table { width: 100%; border-collapse: collapse; font: 400 .95rem/1.45 var(--font-ui); }
+.bf-article:not(.art--style) .art-table th { background: var(--royal); color: #fff; font-weight: 700; text-align: left; padding: 10px 12px; border: 0; }
+.art-table td { padding: 10px 12px; border-top: 1px solid var(--hair); vertical-align: top; }
+.art-table tbody tr:nth-child(even) td { background: var(--paper-2); }
+/* Contents box for long guides */
+.art-toc { border: 1px solid var(--hair); border-left: 4px solid var(--royal); background: var(--paper-2); padding: 16px 20px; margin: 0 0 28px; max-width: 68ch; }
+.art-toc h2 { color: var(--navy-ink); }
+.art-toc a { color: var(--art-link); }
+
+/* ---------- Editorial components (shown only when an article uses them) ---------- */
+.art-quote { margin: 1.6em 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--red); font-family: var(--font-head); }
+.art-quote p { font-size: 1.45rem; line-height: 1.4; font-style: italic; font-weight: 600; color: var(--ink); margin: 0 0 .4em; }
+.art-quote footer { font: 600 .9rem var(--font-ui); color: var(--bf-ink-soft); font-style: normal; }
+.art-box { margin: 1.6em 0; padding: 18px 22px; border: 1px solid var(--hair); border-top: 4px solid var(--royal); background: var(--paper-2); font-size: 1.05rem; }
+.art-box > :last-child { margin-bottom: 0; }
+.art-box-h { margin: 0 0 10px !important; font: 800 .78rem var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--royal); }
+.art-box--takeaways { border-top-color: var(--yellow); }
+.art-box--takeaways ul { padding-left: 1.1em; }
+.art-box--note { border-top-color: var(--red); }
+.art-box--note .art-box-h { color: var(--art-red); }
+.art-box--recipe h3 { font: 800 .8rem var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--navy-ink); margin: 1em 0 .4em; }
+.art-box--recipe ol li::marker { color: var(--art-red); }
+.art-box--timeline ul { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--royal); }
+.art-box--timeline li { position: relative; padding: 0 0 14px 20px; }
+.art-box--timeline li::before { content: ""; position: absolute; left: -7px; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--royal); }
+.art-box--timeline li strong:first-child { display: block; font: 800 .85rem var(--font-ui); letter-spacing: .06em; color: var(--royal); }
+.art-box--faq .art-faq-q { font: 700 1.05rem/1.35 var(--font-ui); margin: 1em 0 .3em; color: var(--navy-ink); }
+.art-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 1.6em 0; }
+.art-gallery .bf-figure { margin: 0; }
+.art-video { margin: 1.6em 0; }
+.art-video-play, .art-video-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; background: #000; cursor: pointer; }
+.art-video-play img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.art-video-icon { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 12px; background: var(--red); }
+.art-video-icon::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+
+/* ---------- Sharing (end of article) ---------- */
+.bf-share { gap: 8px; margin: 32px 0 8px; padding: 16px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font: 600 .875rem var(--font-ui); }
+.bf-share > span { color: var(--navy-ink); letter-spacing: .12em; font-size: .72rem; font-weight: 800; width: 100%; }
+:root[data-theme="dark"] .bf-share > span { color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bf-share > span { color: var(--ink); } }
+.bf-share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--hair); border-radius: 2px; background: var(--paper); color: var(--ink); font: 600 .875rem var(--font-ui); text-decoration: none; cursor: pointer; }
+.bf-share-btn:hover { border-color: var(--royal); color: var(--royal); }
+.bf-share-btn svg { flex: none; }
+
+/* ---------- Sources, author ---------- */
+.bf-sources { margin-top: 28px; padding: 20px 22px; background: var(--paper-2); border: 1px solid var(--hair); border-left: 4px solid var(--royal); }
+.bf-sources h2 { font: 700 1.25rem var(--font-head); color: var(--ink); }
+.bf-sources ol { font: 400 .95rem/1.5 var(--font-ui); }
+.bf-sources li a { color: var(--art-link); text-decoration-color: currentColor; }
+.bf-sources li a:hover { color: var(--art-link); text-decoration-thickness: 2px; }
+.bf-note { font: italic 400 .92rem/1.55 var(--font-body); color: var(--bf-ink-soft); }
+.bf-note a { color: var(--art-link); text-decoration: underline; text-underline-offset: 2px; }
+.author-box { border-radius: 2px; background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--yellow); }
+.ab-kicker { color: var(--art-red); }
+.ab-policy a, .ab-links a { color: var(--art-link); }
+
+/* ---------- Sidebar (desktop only) ---------- */
+.art-side { display: grid; gap: 28px; padding-top: 24px; font-family: var(--font-ui); }
+.art-side .ad-slot { margin: 0; }
+.art-side-box h2 { margin: 0 0 10px; padding-top: 10px; border-top: 3px solid var(--royal); font: 800 .75rem var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--royal); }
+.art-latest ol { list-style: none; margin: 0; padding: 0; counter-reset: l; }
+.art-latest li { counter-increment: l; display: grid; grid-template-columns: 26px 1fr; gap: 0 6px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.art-latest li::before { content: counter(l); grid-row: span 2; font: 700 1.25rem/1.1 var(--font-head); color: var(--art-red); }
+.art-latest a { font: 700 .95rem/1.3 var(--font-head); color: var(--ink); text-decoration: none; }
+.art-latest a:hover { color: var(--royal); text-decoration: underline; }
+.art-latest span { font-size: .75rem; color: var(--bf-ink-soft); margin-top: 3px; }
+.art-side-nl { padding: 0 0 4px; }
+.art-side-nl p { margin: 0 0 12px; font: 400 .95rem/1.5 var(--font-body); color: var(--ink); }
+.art-side-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; background: var(--yellow); color: var(--navy-ink); font: 700 .875rem var(--font-ui); text-decoration: none; border-radius: 2px; }
+.art-side-btn:hover { background: #FFD95E; text-decoration: underline; }
+:root[data-theme="dark"] .art-side-box h2 { color: #9DB6F5; border-top-color: #9DB6F5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .art-side-box h2 { color: #9DB6F5; border-top-color: #9DB6F5; } }
+
+/* ---------- Adverts around the article: labelled, and gone when unbooked ---------- */
+.art-ad-top .ad-slot { margin: 18px auto 0; }
+.art-ad-after .ad-slot { margin: 36px auto 0; }
+.bf-body .ad-slot { margin: 1.6em auto; }
+
+/* ---------- Related articles ---------- */
+.bf-more { max-width: 1084px; margin-top: 48px; padding-top: 16px; border-top: 3px solid var(--royal); }
+.bf-more h2 { text-align: left; font: 700 1.6rem var(--font-head); color: var(--art-link); margin: 0 0 20px; }
+.bf-more-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.bf-more-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bf-mini.art-card { display: flex; flex-direction: column; align-items: stretch; gap: 10px; color: var(--ink); text-decoration: none; }
+.bf-mini.art-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: none; border: 0; background: var(--paper-2); }
+.bf-mini.art-card small { color: var(--art-red); letter-spacing: .1em; }
+.bf-mini.art-card b { display: block; margin-top: 4px; font: 700 1.05rem/1.3 var(--font-head); }
+.bf-mini.art-card:hover b { color: var(--royal); text-decoration: underline; }
+.art-all { text-align: left; }
+.art-all a { color: var(--art-link); font: 700 .9rem var(--font-ui); }
+@media (max-width: 900px) { .bf-more-list, .bf-more-list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .bf-more-list, .bf-more-list--3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bf-mini.art-card { flex-direction: row; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+  .bf-mini.art-card img { width: 112px; flex: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .art-bar { flex-direction: column; align-items: stretch; }
+  .art-bar .art-tools { justify-content: flex-start; }
+  .bf-share > a, .bf-share > button { flex: 1 1 calc(50% - 8px); justify-content: center; }
+  .bf-crumbs [aria-current] { display: none; }   /* the headline is right below */
+}
+
+/* ---------- Before They Became Famous: same reading type, series identity kept ---------- */
+.bfx-article .bf-body, .bfx .bf-body { max-width: 68ch; }
+.bfx .bf-head { text-align: left; }
+.bfx-series { color: var(--royal) !important; }
+
+/* ---------- Today in History: reading type for the edition text ---------- */
+.tih-article { max-width: var(--art-measure); margin: 0 auto; }
+.tih-prose, .tih-event-body { font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.7; max-width: 68ch; }
+.tih-prose a, .tih-event-body a { color: var(--art-link); }
+html.text-sm .tih-prose, html.text-sm .tih-event-body { font-size: 1.0625rem; }
+html.text-lg .tih-prose, html.text-lg .tih-event-body { font-size: 1.3125rem; }
+html.text-xl .tih-prose, html.text-xl .tih-event-body { font-size: 1.4375rem; }
+@media (max-width: 760px) { .tih-prose, .tih-event-body { font-size: 1.125rem; } }
+
+/* ---------- Resource Centre guides: same reading width, brand buttons ---------- */
+.rc-guide { font-size: 1.0625rem; line-height: 1.6; }
+.rc-guide p, .rc-guide li { max-width: 68ch; }
+.rc-guide a:not([class]) { color: var(--art-link); }
+
+@media print {
+  .art-side, .art-bar, .art-ad-top, .art-ad-after, .art-share-mini, .art-video-play { display: none !important; }
+  .art-layout { display: block; }
+  .bf-body { max-width: none; font-size: 11.5pt; }
+}
+
+/* Today in History edition pages: the newspaper-archive layout stays; colours follow the brand
+   (golden-yellow accents, royal-blue type, white page) */
+.tih-page {
+  --tih-paper: var(--paper); --tih-paper-2: var(--yellow-soft); --tih-ink: var(--ink); --tih-muted: #4A5468;
+  --tih-gold: var(--royal); --tih-gold-soft: var(--yellow); --tih-rule: var(--hair);
+}
+:root[data-theme="dark"] .tih-page { --tih-paper: var(--paper); --tih-paper-2: #2A2410; --tih-ink: var(--ink); --tih-muted: #B9C1CE; --tih-gold: #9DB6F5; --tih-gold-soft: var(--yellow); --tih-rule: var(--hair); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tih-page { --tih-paper: var(--paper); --tih-paper-2: #2A2410; --tih-ink: var(--ink); --tih-muted: #B9C1CE; --tih-gold: #9DB6F5; --tih-gold-soft: var(--yellow); --tih-rule: var(--hair); } }
+.tih-cover { border-top: 4px solid var(--yellow); }
+
+/* "Sign in to save" / "Saved" button: beside the text on wide screens, on its own line on phones */
+@media (max-width: 760px) { .bf-body .save-btn { float: none; display: inline-flex; margin: 0 0 16px; } }
+
+/* Contrast fixes inside the magazine formats */
+.art--living .bf-credit, .art--living .bf-credit a { color: var(--bf-ink-soft); opacity: 1; }
+.sty-capsule .sty-num { color: #6E5428; }   /* 6.1:1 on the Style paper */
+.art-toc h2 { color: var(--navy-ink); }
+:root[data-theme="dark"] .art-toc h2 { color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .art-toc h2 { color: var(--ink); } }
+:root[data-theme="dark"] .sty-capsule .sty-num { color: #D9BC80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sty-capsule .sty-num { color: #D9BC80; } }
+/* Links inside small print are underlined so they stand out from the text */
+.bfx-check a, .bfx-hint a, .lv-consent a, .sf-consent a { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-theme="dark"] .bf-kicker .tag--guide { color: #7FD3A8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bf-kicker .tag--guide { color: #7FD3A8; } }
+
+/* Dark mode: component headings and labels in light tints */
+:root[data-theme="dark"] .art-box-h, :root[data-theme="dark"] .art-box--timeline li strong:first-child { color: #9DB6F5; }
+:root[data-theme="dark"] .art-box--note .art-box-h { color: #FF8A93; }
+:root[data-theme="dark"] .art-box--recipe h3, :root[data-theme="dark"] .art-box--faq .art-faq-q, :root[data-theme="dark"] .bf-body h4 { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .art-box-h, :root:not([data-theme="light"]) .art-box--timeline li strong:first-child { color: #9DB6F5; }
+  :root:not([data-theme="light"]) .art-box--note .art-box-h { color: #FF8A93; }
+  :root:not([data-theme="light"]) .art-box--recipe h3, :root:not([data-theme="light"]) .art-box--faq .art-faq-q, :root:not([data-theme="light"]) .bf-body h4 { color: var(--ink); }
+}
+/* Links in the article text are royal blue everywhere (beats older, more specific rules) */
+.bf-article .bf-body a:not([class]), .bf-article .art-box a { color: var(--art-link); }
+/* Inside the two-column layout the magazine hero stays within the reading column (no wide bleed into the sidebar) */
+.art-layout .art--living .art-hero, .art-layout .art--style .art-hero { margin-left: 0; margin-right: 0; }
+.art-layout .sty-cover { margin-left: 0; margin-right: 0; }
+/* Photo credits: full-strength text colour in every format (the magazines dimmed them) */
+.bf-article .bf-credit, .bf-article .bf-credit a { opacity: 1; color: var(--bf-ink-soft); }

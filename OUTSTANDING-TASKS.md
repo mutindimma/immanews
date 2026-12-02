@@ -4,12 +4,11 @@ Items agreed for a later development phase. Remove an item once it is done.
 
 ## Next development phase
 
-1. **Article pages: text-size buttons (accessibility).**
-   - The A− and A+ buttons in the article reading tools have accessible names that do not include their visible text. The axe rule is `label-content-name-mismatch`, under WCAG 2.5.3 Label in Name.
-   - Fix: make each button's accessible name start with its visible text, for example "A− Smaller text", or drop the `aria-label` and add visually hidden text.
-   - Recorded 2 December 2026 during the homepage redesign review.
-2. **Article pages: older colours inside the article.** Gold labels and navy accents should be brought in line with the 2026 brand (Bold International Media): royal blue, vibrant red and golden yellow. The header and footer are already updated.
-3. **Advert creative size.** The Patricia Bakes phone creative in the advert store is a 1.4 MB PNG shown at about 320 px. Ask the advertiser for a compressed WebP or JPEG version, or re-upload one with their approval, so phones download less.
+1. **Advert creative size.** The Patricia Bakes phone creative in the advert store is a 1.4 MB PNG shown at about 320 px. Ask the advertiser for a compressed WebP or JPEG version, or re-upload one with their approval, so phones download less.
+
+## Done
+
+- Article text-size buttons (A− / A+) now include their visible text in their accessible names. Article pages use the 2026 brand colours. Both were fixed in the article page redesign (Phase 6), December 2026.
 
 ## Notes for future work
 

@@ -64,8 +64,8 @@
 
   // ---------- Shared bits ----------
   function emergencyHtml(list, mini) {
-    return list.map((e) => `<a class="${mini ? "em-mini-btn" : "em-btn"}" href="${telHref(e.number)}" aria-label="Call ${esc(e.name)} on ${esc(e.number)}">
-      <b>${esc(e.number)}</b><span>${esc(e.name)}</span>${mini ? "" : `<small>${esc(e.available || "")}</small>`}</a>`).join("");
+    return list.map((e) => `<a class="${mini ? "em-mini-btn" : "em-btn"}" href="${telHref(e.number)}">
+      <span class="sr-only">Call </span><b>${esc(e.number)}</b><span>${esc(e.name)}</span>${mini ? "" : `<small>${esc(e.available || "")}</small>`}</a>`).join("");
   }
   function setAd(el, slot, adCategory) {
     if (!el) return;
@@ -73,6 +73,7 @@
     el.dataset.adSlot = slot;
     if (adCategory) el.dataset.adCategory = adCategory; else delete el.dataset.adCategory;
     el.dataset.adFilled = "";
+    if (document.querySelector(".rc-guide-wrap")) el.setAttribute("data-ad-no-house", "");   // guide pages: unbooked spaces collapse
     if (!el.querySelector(".ad-frame")) el.innerHTML = '<span class="ad-label">&nbsp;</span><div class="ad-frame"></div>';
     if (window.IMMA_ADS) window.IMMA_ADS.fillAll();
   }

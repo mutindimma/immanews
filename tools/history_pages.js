@@ -118,8 +118,8 @@ module.exports = function buildHistory(ctx) {
         ${ed.dek ? `<p class="tih-dek">${esc(ed.dek)}</p>` : ""}
         <p class="bf-meta">By <a href="${esc(a.url.replace(SITE, ""))}" rel="author"><b>${esc(a.name)}</b></a> <i>·</i> <span class="tih-tagline">${T.TAGLINE}</span></p>
         <div class="art-tools" role="toolbar" aria-label="Reading tools">
-          <button type="button" data-text="-1" aria-label="Smaller text">A−</button>
-          <button type="button" data-text="1" aria-label="Larger text">A+</button>
+          <button type="button" data-text="-1">A− <span class="sr-only">smaller text</span></button>
+          <button type="button" data-text="1">A+ <span class="sr-only">larger text</span></button>
           <button type="button" data-listen hidden aria-pressed="false">Listen</button>
           <button type="button" data-print>Print</button>
           <a href="#share">Share</a>

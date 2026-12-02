@@ -130,8 +130,23 @@ for (const file of pages(ROOT)) {
   }
   if (!/<main[^>]*\bid=/.test(html)) html = html.replace(/<main(\s|>)/, '<main id="main"$1');
   if (!/<script src="\/?header\.js"/.test(html)) html = html.replace(/(\s*<script src="\/?footer\.js"><\/script>)/, '\n  <script src="/header.js" defer></script>$1');
-  // ---------- Fonts: one request, three families (headline, reading, interface) ----------
-  html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/g, `<link href="${FONT_URL}" rel="stylesheet">`);
+  // ---------- Fonts: served from immanews.com (fonts/fonts.css: Inter, Playfair Display, Source Serif 4) ----------
+  // One local stylesheet instead of Google Fonts: no extra connections, and the reading face always loads.
+  html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/g, `<link rel="stylesheet" href="/fonts/fonts.css">`)
+             .replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"( crossorigin)?>/g, "");
+  // ---------- Article pages (news, IMMA Living/Style, Before They Became Famous, Today in History,
+  // Resource Centre guides): the shared article design, loaded last so it sets the reading layout ----------
+  if (/class="bf-article|class="wrap rc-guide-wrap"/.test(html) && !html.includes('href="/article.css"'))
+    html = html.replace("</head>", '  <link rel="stylesheet" href="/article.css">\n</head>');
+  // On article pages an unbooked advert space collapses instead of showing the "advertise with us" filler
+  if (/class="bf-article|class="wrap rc-guide-wrap"/.test(html))
+    html = html.replace(/(<div class="ad-slot[^"]*" data-ad-slot="[a-z_]+")(?![^>]*data-ad-no-house)/g, "$1 data-ad-no-house");
+  // Every share bar offers email as well as the social networks
+  if (/<div class="bf-share"/.test(html) && !/href="mailto:\?subject=/.test(html)) {
+    const t = (/<meta property="og:title" content="([^"]*)"/.exec(html) || [])[1] || "", u = (/<link rel="canonical" href="([^"]*)"/.exec(html) || [])[1] || "";
+    const subj = encodeURIComponent(t.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'") + " | IMMA News");
+    html = html.replace(/(\s*)(<button type="button" class="bf-share-btn" data-copy-link)/, `$1<a class="bf-share-btn" href="mailto:?subject=${subj}&amp;body=${subj}%0A%0A${encodeURIComponent(u)}">Email</a>$1$2`);
+  }
   // ---------- Dark mode chosen by the reader, applied before the page paints ----------
   if (!html.includes("imma_theme")) html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n  <script>${H.THEME_BOOT}</script>`);
   else html = html.replace(/<script>\(function\(\)\{(?:document\.documentElement\.classList\.add\('js'\);)?try\{var t=localStorage\.getItem\('imma_theme'\)[^<]*<\/script>/, () => `<script>${H.THEME_BOOT}</script>`);

@@ -41,8 +41,20 @@
       try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
     }
     document.querySelectorAll(".lv-swatch.copied").forEach((x) => x.classList.remove("copied"));
-    if (ok) { b.classList.add("copied"); if (status) status.textContent = b.querySelector("b").textContent + " (" + hex + ") copied."; }
+    if (ok) { b.classList.add("copied"); if (status) status.textContent = b.querySelector("b").textContent.replace(/^Copy /, "") + " (" + hex + ") copied."; }
     else if (status) status.textContent = "Copy this colour code: " + hex;
+  }));
+
+  // Embedded videos load YouTube only when the reader presses play (privacy-enhanced mode)
+  document.querySelectorAll("[data-yt]").forEach((b) => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.yt) + "?autoplay=1&rel=0";
+    f.title = b.getAttribute("aria-label").replace(/^Play video: /, "");
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    f.className = "art-video-frame";
+    b.replaceWith(f);
+    f.focus();
   }));
 
   // Print

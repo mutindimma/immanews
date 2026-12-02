@@ -153,6 +153,6 @@
   // Desktop sidebar advert on edition pages: added only on wide screens, before ads.js fills slots
   const rail = document.querySelector("[data-bf-rail]");
   if (rail && window.matchMedia("(min-width: 1240px)").matches) {
-    rail.innerHTML = '<div class="ad-slot" data-ad-slot="sidebar" hidden></div>';
+    rail.innerHTML = '<div class="ad-slot" data-ad-slot="sidebar" data-ad-no-house hidden></div>';   // collapses when unbooked
   }
 })();

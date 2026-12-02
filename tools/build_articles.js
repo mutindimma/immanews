@@ -94,6 +94,32 @@ function inline(t) {
     .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
+// Editorial components, written into a markdown article. Each appears only when the article uses it:
+//   ::: takeaways            ::: explainer What is X?     ::: timeline         ::: recipe Title
+//   - point                  text…                        - **1963** event…    ### Ingredients / ### Method
+//   :::                      :::                          :::                  :::
+//   ::: faq   (### Question, then the answer)              ::: note Title (a short boxed note)
+//   > A quotation            > — Name, role   (pull quote with attribution)
+//   [[video:YOUTUBE_ID|Title]]   a YouTube video that loads only when played (privacy-enhanced)
+//   [[gallery:a,b,c]]            photos from the article's "photos" list, as a gallery
+const BOXES = { takeaways: "Key takeaways", explainer: "Explainer", timeline: "Timeline", recipe: "Recipe", faq: "Frequently asked questions", note: "Note" };
+function components(src) {
+  return String(src).replace(/\r/g, "").replace(/^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, kind, title, inner) => {
+    const heading = (title || "").trim() || BOXES[kind];
+    let html = markdown(inner).replace(/<(\/?)h2>/g, "<$1h3>");   // headings inside a box are sub-headings
+    if (kind === "faq") html = html.replace(/<h[23]>([\s\S]*?)<\/h[23]>/g, '<h3 class="art-faq-q">$1</h3>');
+    return `\n\n<aside class="art-box art-box--${kind}"${kind === "timeline" ? "" : ""} aria-label="${esc(heading)}"><p class="art-box-h">${esc(heading)}</p>${html}</aside>\n\n`;
+  });
+}
+function quoteBlock(lines) {
+  const text = [], by = [];
+  lines.forEach((l) => { const t = l.replace(/^>\s?/, ""); (/^(—|--|-)\s/.test(t) ? by : text).push(t.replace(/^(—|--|-)\s/, "")); });
+  return `<blockquote class="art-quote"><p>${inline(text.join(" "))}</p>${by.length ? `<footer>— ${inline(by.join(" "))}</footer>` : ""}</blockquote>`;
+}
+function videoEmbed(id, title) {
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return "";
+  return `<figure class="art-video"><button type="button" class="art-video-play" data-yt="${esc(id)}" aria-label="Play video: ${esc(title || "video")}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="art-video-icon" aria-hidden="true"></span></button>${title ? `<figcaption><span class="bf-cap">${esc(title)}</span> <span class="bf-credit">Video: YouTube</span></figcaption>` : ""}</figure>`;
+}
 // The small Markdown subset the guides use: ### headings, lists, tables, bold/italic, links, <figure> blocks.
 function markdown(src) {
   const out = [];
@@ -101,6 +127,9 @@ function markdown(src) {
   for (let b of blocks) {
     b = b.trim();
     if (!b) continue;
+    if (/^>/.test(b)) { out.push(quoteBlock(b.split("\n"))); continue; }
+    let v;
+    if ((v = /^\[\[video:([^|\]]+)(?:\|([^\]]*))?\]\]$/.exec(b))) { out.push(videoEmbed(v[1].trim(), (v[2] || "").trim())); continue; }
     if (/^</.test(b)) {   // HTML written into the story (photos): keep, but make images lazy and async
       out.push(b.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"').replace(/<img(?![^>]*decoding=)/g, '<img decoding="async"'));
       continue;
@@ -140,6 +169,7 @@ function markdown(src) {
 // News stories: paragraphs; a short "Heading: text" opener is bold (same as the homepage reader).
 function paragraphs(body, extras = []) {
   const parts = String(body).replace(/\r/g, "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => {
+    if (/^>/.test(p)) return quoteBlock(p.split("\n"));   // a quotation
     const m = p.match(/^([A-Z][^:.\n]{2,70}):\s+([\s\S]+)$/);
     return m ? `<p><strong>${esc(m[1])}:</strong> ${esc(m[2])}</p>` : `<p>${esc(p)}</p>`;
   });
@@ -273,7 +303,7 @@ function head({ title, description, url, image, imageAlt, imageW, imageH, type =
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(image)}">
   ${imageAlt ? `<meta name="twitter:image:alt" content="${esc(imageAlt)}">` : ""}
-  <meta name="theme-color" content="#04163a">
+  <meta name="theme-color" content="#1746C7">
   ${extra.meta || ""}
   <script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": ld })}</script>
 </head>`;
@@ -324,10 +354,59 @@ function card(s, { eager = false } = {}) {
             <span><small>${esc(sectionName(s.category))} · <time datetime="${esc(s.date)}">${esc(longDate(s.date))}</time></small><b>${esc(s.title)}</b></span>
           </a>`;
 }
+// Related articles: scored on section, sub-section, pillar, keywords and shared headline words.
+// Only genuinely related stories count; with fewer than three the section is not shown.
+const STOP = new Set("about after again against also among another before being between could during every first from have into just kenya kenyan kenyans more most much other over said says should since some such than that their them then there these they this those through under until were what when where which while with without would your".split(" "));
+const tokens = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ").filter((w) => w.length > 4 && !STOP.has(w)));
 function related(s) {
-  const same = stories.filter((o) => o !== s && o.category === s.category).sort((a, b) => (b.subcategory === s.subcategory) - (a.subcategory === s.subcategory));
-  const other = stories.filter((o) => o !== s && o.category !== s.category);
-  return [...same.slice(0, 3), ...other].slice(0, 4);
+  const kw = new Set((s.keywords || []).map((k) => k.toLowerCase()));
+  const words = tokens(s.title + " " + s.summary);
+  const pillar = T.pillarOf(s.category).key, me = U.storyPath(s);
+  const scored = stories.filter((o) => o !== s && U.storyPath(o) !== me).map((o) => {
+    let score = 0;
+    if (o.category === s.category) score += 5;
+    if (s.subcategory && o.subcategory === s.subcategory) score += 2;
+    if (T.pillarOf(o.category).key === pillar) score += 2;
+    score += 3 * (o.keywords || []).filter((k) => kw.has(k.toLowerCase())).length;
+    score += Math.min(3, [...tokens(o.title + " " + o.summary)].filter((w) => words.has(w)).length);
+    return { o, score };
+  }).filter((x) => x.score >= 2).sort((a, b) => b.score - a.score || String(b.o.date).localeCompare(String(a.o.date)));
+  const list = scored.slice(0, 4).map((x) => x.o);
+  return list.length >= 3 ? list : [];
+}
+// Sharing: WhatsApp, Facebook, X, email and copy link (icons in the article header, labelled buttons at the end)
+const SHARE_ICON = {
+  whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z" fill="currentColor"/>',
+  facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z" fill="currentColor"/>',
+  x: '<path d="M3.5 3h5l4.2 5.9L17.8 3h2.6l-6.5 7.5L21 21h-5l-4.6-6.4L5.9 21H3.3l6.9-7.9z" fill="currentColor"/>',
+  email: '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function shareLinks(url, title) {
+  const u = encodeURIComponent(url), t = encodeURIComponent(title + " | IMMA News");
+  return [
+    ["WhatsApp", "whatsapp", `https://wa.me/?text=${t}%20${u}`],
+    ["Facebook", "facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ["X", "x", `https://x.com/intent/post?url=${u}&amp;text=${t}`],
+    ["Email", "email", `mailto:?subject=${t}&amp;body=${t}%0A%0A${u}`]
+  ];
+}
+const shareIcons = (url, title) => `<div class="art-share-mini" role="group" aria-label="Share this article">${shareLinks(url, title).map(([n, k, h]) =>
+  `<a class="art-icon" href="${h}"${k === "email" ? "" : ' target="_blank" rel="noopener"'} aria-label="Share on ${n}${k === "email" ? "" : " (opens in a new tab)"}" title="${n}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${SHARE_ICON[k]}</svg></a>`).join("")}<button type="button" class="art-icon" data-copy-link="${esc(url)}" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${SHARE_ICON.link}</svg></button></div>`;
+const shareBar = (url, title) => `<div class="bf-share" id="share" role="group" aria-label="Share this article">
+        <span>Share this article</span>
+        ${shareLinks(url, title).map(([n, k, h]) => `<a class="bf-share-btn" href="${h}"${k === "email" ? "" : ' target="_blank" rel="noopener"'}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${SHARE_ICON[k]}</svg>${n}</a>`).join("")}
+        <button type="button" class="bf-share-btn" data-copy-link="${esc(url)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${SHARE_ICON.link}</svg>Copy link</button>
+        <p id="copy-status" class="sr-only" role="status"></p>
+      </div>`;
+// Sidebar: the latest stories (not this one, not those already recommended below)
+function latestList(s, skip) {
+  const list = stories.filter((o) => o !== s && !skip.includes(o)).slice(0, 5);
+  if (!list.length) return "";
+  return `<section class="art-side-box art-latest" aria-labelledby="side-latest-h">
+          <h2 id="side-latest-h">Latest News</h2>
+          <ol>${list.map((o) => `<li><a href="${esc(U.storyPath(o))}">${esc(o.title)}</a><span>${esc(sectionName(o.category))} · <time datetime="${esc(o.date)}">${esc(longDate(o.date))}</time></span></li>`).join("")}</ol>
+        </section>`;
 }
 
 // Related local businesses from the IMMA Business Directory (shown only when listings exist)
@@ -366,7 +445,7 @@ function paletteCards(list) {
   return `<div class="lv-palettes" role="list">${list.map((p) => `
         <div class="lv-palette" role="listitem">
           <h3>${esc(p.name)}</h3>${p.note ? `<p class="lv-palette-note">${esc(p.note)}</p>` : ""}
-          <div class="lv-swatches">${p.colours.map(([n, hex]) => `<button type="button" class="lv-swatch" data-hex="${esc(hex)}" aria-label="Copy ${esc(n)} colour code ${esc(hex)}"><span class="lv-chip" style="background:${esc(hex)}"></span><b>${esc(n)}</b><code>${esc(hex)}</code></button>`).join("")}</div>
+          <div class="lv-swatches">${p.colours.map(([n, hex]) => `<button type="button" class="lv-swatch" data-hex="${esc(hex)}"><span class="lv-chip" style="background:${esc(hex)}"></span><b><span class="sr-only">Copy </span>${esc(n)}</b> <code><span class="sr-only">colour code </span>${esc(hex)}</code></button>`).join("")}</div>
         </div>`).join("")}
       </div>
       <p class="lv-copy-status" role="status" aria-live="polite"></p>`;
@@ -426,19 +505,24 @@ function storyPage(s) {
       { "@type": "ListItem", position: 3, name: sectionName(s.category), item: secUrl },
       { "@type": "ListItem", position: 4, name: s.title, item: url }] }
   ];
-  const heroSrc = im.resizable ? img(s.image, 1600, 900) : local(s.image) || "/images/og-image.png";
-  const heroSet = im.resizable ? `${img(s.image, 800, 450)} 800w, ${img(s.image, 1200, 675)} 1200w, ${img(s.image, 1600, 900)} 1600w` : "";
-  const preload = im.resizable ? `<link rel="preload" as="image" href="${esc(heroSrc)}" imagesrcset="${esc(heroSet)}" imagesizes="(max-width: 860px) 100vw, 820px" fetchpriority="high">` : "";
+  // Featured image: the right size for the 720px reading column (local photo sets come in four widths)
+  const localSet = U.isLocalSet(s.image);
+  const heroSrc = im.resizable ? img(s.image, 1600, 900) : localSet ? img(s.image, 1200) : local(s.image) || "/images/og-image.png";
+  const heroSet = im.resizable ? `${img(s.image, 800, 450)} 800w, ${img(s.image, 1200, 675)} 1200w, ${img(s.image, 1600, 900)} 1600w`
+    : localSet ? [480, 800, 1200, 1600].map((w) => `${img(s.image, w)} ${w}w`).join(", ") : "";
+  const heroSizes = "(max-width: 760px) 100vw, 720px";
+  const preload = heroSet && s.coverStyle !== "type" ? `<link rel="preload" as="image" href="${esc(heroSrc)}" imagesrcset="${esc(heroSet)}" imagesizes="${heroSizes}" fetchpriority="high">` : "";
   const meta = (isStyle ? `<link rel="stylesheet" href="/imma-style.css">\n  ` : "") + `<meta property="article:published_time" content="${published}">
   <meta property="article:modified_time" content="${modified}">
   <meta property="article:section" content="${esc(s.category)}">
   <meta property="article:author" content="${esc(a.url)}">
   <meta name="author" content="${esc(a.name)}">${s.keywords && s.keywords.length ? `
   <meta name="keywords" content="${esc(s.keywords.join(", "))}">` : ""}`;
-  let body = s.format === "markdown" ? markdown(s.body) : paragraphs(s.body, s.extraImages);
+  let body = s.format === "markdown" ? markdown(components(s.body)) : paragraphs(s.body, s.extraImages);
   // IMMA Living blocks written into the text as [[palettes]] and [[photo:name]]
   body = body.replace(/<p>\[\[palettes\]\]<\/p>/g, () => paletteCards(s.palettes))
              .replace(/<p>\[\[photo:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => photoFigure((s.photos || {})[k]))
+             .replace(/<p>\[\[gallery:([a-z0-9,\s-]+)\]\]<\/p>/g, (m, keys) => { const ph = keys.split(",").map((k) => (s.photos || {})[k.trim()]).filter((x) => x && x.image); return ph.length ? `<div class="art-gallery">${ph.map(photoFigure).join("")}</div>` : ""; })
              .replace(/<p>\[\[capsule\]\]<\/p>/g, () => capsuleGrid(s.capsule))
              .replace(/<p>\[\[shapes\]\]<\/p>/g, () => shapeCards(s.shapes));
   if (isLiving) body = body.replace("<p>", '<p class="lv-lede">');
@@ -450,7 +534,7 @@ function storyPage(s) {
   const HOME_R = require(path.join(ROOT, "home-render.js"));
   const kind = HOME_R.tags(s);
   const aiImage = s.imageAi || /AI-generated|AI generated/i.test(s.caption || "");
-  const share = encodeURIComponent(url), shareText = encodeURIComponent(s.title + " | IMMA News");
+  const rel = related(s);   // 3–4 genuinely related stories, or none (section hidden)
   const storyData = { title: s.title, date: s.date, category: s.category };
 
   return head({ title, description: desc, url, image: im.src, imageAlt: alt, imageW: im.w, imageH: im.h, ld, preload, extra: { meta, ogTitle: s.title } }) + topbar() + `
@@ -464,39 +548,41 @@ function storyPage(s) {
     </nav>
 
     <div class="read-progress" aria-hidden="true"></div>
+    <!-- Advert before the article (top banner; collapses when nothing is booked) -->
+    <div class="wrap art-ad-top"><div class="ad-slot ad-slot--inline" data-ad-slot="top_leaderboard" data-ad-no-house hidden></div></div>
+    <div class="wrap art-layout">
     <article class="bf-article art${isStyle ? " art--style" : isLiving ? " art--living" : ""}${s.accent === "festive" ? " art--festive" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
       <header class="bf-head">
         <p class="bf-kicker"><a href="${U.sectionPath(s.category)}">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${s.edition ? ` <i>·</i> Edition ${esc(s.edition)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
         <h1>${esc(s.title)}</h1>
         <p class="bf-dek">${esc(s.summary)}</p>
-        <p class="bf-meta">By <a href="${esc(a.url.replace(SITE, ""))}" rel="author"><b>${esc(a.name)}</b></a> <i>·</i> <time datetime="${published}">${longDate(s.published || s.date)}</time>${s.updated && s.updated !== s.date ? ` <i>·</i> Updated <time datetime="${modified}">${longDate(s.updated)}</time>` : ""} <i>·</i> ${minutes} min read</p>
-        <div class="art-tools" role="toolbar" aria-label="Reading tools">
-          <button type="button" data-text="-1" aria-label="Smaller text">A−</button>
-          <button type="button" data-text="1" aria-label="Larger text">A+</button>
-          <button type="button" data-listen hidden aria-pressed="false">Listen</button>
-          <button type="button" data-print>Print</button>
-          <a href="#share">Share</a>
-          <span class="sep"></span>
-          <a href="/corrections.html?story=${encodeURIComponent(p)}">Report an error</a>
+        <div class="art-byline">
+          ${a.photo ? `<img class="art-byline-photo" src="${esc(local(a.photo))}" alt="" width="44" height="44" decoding="async">` : ""}
+          <p class="bf-meta"><span class="art-by">By <a href="${esc(a.url.replace(SITE, ""))}" rel="author"><b>${esc(a.name)}</b></a></span>
+            <span class="art-when"><time datetime="${published}">${longDate(s.published || s.date)}</time>${s.updated && s.updated !== s.date ? ` <i>·</i> Updated <time datetime="${modified}">${longDate(s.updated)}</time>` : ""} <i>·</i> ${minutes} min read</span></p>
+        </div>
+        <div class="art-bar">
+          ${shareIcons(url, s.title)}
+          <div class="art-tools" role="toolbar" aria-label="Reading tools">
+            <button type="button" data-text="-1">A− <span class="sr-only">smaller text</span></button>
+            <button type="button" data-text="1">A+ <span class="sr-only">larger text</span></button>
+            <button type="button" data-listen hidden aria-pressed="false">Listen</button>
+            <button type="button" data-print>Print</button>
+            <a href="/corrections.html?story=${encodeURIComponent(p)}">Report an error</a>
+          </div>
         </div>
       </header>
 
       ${s.coverStyle === "type" ? styleCover(s) : `<figure class="bf-figure art-hero">
-        <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 860px) 100vw, 820px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""} fetchpriority="high" decoding="async">
+        <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 760px) 100vw, 720px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""} fetchpriority="high" decoding="async">
         ${s.caption || aiImage || s.imageCredit ? `<figcaption><span class="bf-cap">${aiImage && !/AI-generated|AI generated/i.test(s.caption || "") ? "AI-generated illustration. " : ""}${esc(s.caption || "")}</span>${creditLine(s.imageCredit)}</figcaption>` : ""}
       </figure>`}
 ${toc}
-      <div class="bf-body" data-story-body>
+      <div class="bf-body" data-story-body data-words="${words(s)}">
       ${body}
       </div>
 
-      <div class="bf-share" id="share" aria-label="Share this story">
-        <span>Share</span>
-        <a class="bf-share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${shareText}%20${share}">WhatsApp</a>
-        <a class="bf-share-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook</a>
-        <a class="bf-share-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?url=${share}&amp;text=${shareText}">X</a>
-        <button type="button" class="bf-share-btn" data-copy-link="${esc(url)}">Copy link</button>
-      </div>
+      ${shareBar(url, s.title)}
 ${sources.length || (isLiving && s.editorialNote) ? `
       <section class="bf-sources" aria-labelledby="src-title">
         <h2 id="src-title">${isStyle ? "Editorial references" : isLiving ? "Sources &amp; References" : "Sources"}</h2>
@@ -521,22 +607,35 @@ ${sources.length || (isLiving && s.editorialNote) ? `
       <p class="lv-back"><a href="/news/${isStyle ? "style" : "living"}/">← Back to ${isStyle ? "IMMA Style" : "IMMA Living"}</a></p>` : ""}
 ${authorBox(a)}
     </article>
-${dirWidget(s)}
-
-    <aside class="bf-more wrap" aria-labelledby="more-title">
-      <h2 id="more-title">${isLiving && related(s).some((o) => o.category === s.category) ? "More from " + esc(s.category) : "More from IMMA News"}</h2>
-      <div class="bf-more-list">${related(s).map((o) => card(o)).join("")}
-      </div>
-      <p class="art-all"><a href="${U.sectionPath(s.category)}">All ${esc(sectionName(s.category))} stories →</a></p>
+    <!-- Sidebar (desktop): advert, latest news, newsletter. Each part hides itself when empty. -->
+    <aside class="art-side" aria-label="More from IMMA News">
+      <div class="ad-slot ad-slot--side" data-ad-slot="sidebar" data-ad-no-house hidden></div>
+      ${latestList(s, rel)}
+      <section class="art-side-box art-side-nl" aria-labelledby="side-nl-h">
+        <h2 id="side-nl-h">The IMMA Edit</h2>
+        <p>Understand the world. Live beautifully. Discover something new. Free, in your inbox.</p>
+        <a class="art-side-btn" href="#sf-newsletter" data-newsletter-link>Sign up</a>
+      </section>
     </aside>
+    </div>
+    <!-- Advert after the article (collapses when nothing is booked) -->
+    <div class="wrap art-ad-after"><div class="ad-slot ad-slot--footer" data-ad-slot="footer_banner" data-ad-no-house hidden></div></div>
+${dirWidget(s)}
+${rel.length ? `
+    <section class="bf-more wrap" aria-labelledby="more-title">
+      <h2 id="more-title">${rel.every((o) => o.category === s.category) ? "More from " + esc(sectionName(s.category)) : "Related articles"}</h2>
+      <div class="bf-more-list bf-more-list--${rel.length}">${rel.map((o) => card(o)).join("")}
+      </div>
+      <p class="art-all"><a href="${U.sectionPath(s.category)}">All ${esc(sectionName(s.category))} stories <span aria-hidden="true">→</span></a></p>
+    </section>` : ""}
   </main>
-` + FOOT + SCRIPTS(`
+` + FOOT.replace(/\s*<div class="wrap"><div class="ad-slot ad-slot--footer" data-ad-slot="footer_banner">[\s\S]*?<\/div><\/div>\n/, "\n") + SCRIPTS(`
   <script src="/article-tools.js" defer></script>
   <script>
     // Copy link, and the "Save story" button for signed-in readers
     document.querySelectorAll("[data-copy-link]").forEach(function (b) {
       b.addEventListener("click", function () {
-        (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copyLink) : Promise.reject()).then(function () { b.textContent = "Link copied"; }, function () { prompt("Copy this link:", b.dataset.copyLink); });
+        (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copyLink) : Promise.reject()).then(function () { if (b.classList.contains("art-icon")) { b.setAttribute("aria-label", "Link copied"); b.title = "Link copied"; b.classList.add("is-done"); } else { b.lastChild.textContent = "Link copied"; } var st = document.getElementById("copy-status"); if (st) st.textContent = "Link copied to the clipboard."; }, function () { prompt("Copy this link:", b.dataset.copyLink); });
       });
     });
     var nl = document.querySelector("[data-living-newsletter]");
