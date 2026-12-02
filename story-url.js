@@ -22,9 +22,19 @@
   // Section names in addresses (short, stable, the words Kenyans search with)
   const SECTIONS = { "International": "world", "History & Heritage": "history", "IMMA Living": "living", "IMMA Style": "style" };
   const section = (category) => SECTIONS[category] || slugify(category) || "news";
+  // Newer Lifestyle and Education categories live under their pillar (taxonomy.js). Every
+  // category that already had stories keeps /news/<section>/, so no existing URL changes.
+  const BASES = {
+    "Food & Recipes": "/lifestyle/food-and-recipes/", "Family & Relationships": "/lifestyle/family-and-relationships/",
+    "Personal Finance": "/lifestyle/personal-finance/",
+    "Science & Discovery": "/education/science-and-discovery/", "General Knowledge": "/education/general-knowledge/",
+    "Schools & Universities": "/education/schools-and-universities/", "Careers & Skills": "/education/careers-and-skills/",
+    "Scholarships": "/education/scholarships/", "Explainers": "/education/explainers/"
+  };
+  const sectionPath = (category) => BASES[category] || "/news/" + section(category) + "/";
   function storyPath(s) {
     if (s.url) return s.url;   // series editions and other stories with their own page
-    return "/news/" + section(s.category) + "/" + (s.slug || slugify(s.title, 64)) + "/";
+    return sectionPath(s.category) + (s.slug || slugify(s.title, 64)) + "/";
   }
   // Photos from Unsplash and Pexels can be resized and cropped by their own servers, so pages
   // download a picture the size it is shown at (much faster on phones) instead of a 1600px original.
@@ -47,7 +57,7 @@
     else { q.set("auto", "compress"); q.set("cs", "tinysrgb"); }
     return url.href;
   }
-  const api = { slugify, section, storyPath, resizable, imageUrl, isLocalSet };
+  const api = { slugify, section, sectionPath, storyPath, resizable, imageUrl, isLocalSet };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.IMMA_URL = api;
 })(typeof window !== "undefined" ? window : this);

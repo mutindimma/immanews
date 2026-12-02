@@ -17,6 +17,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), cp = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const U = require(path.join(ROOT, "story-url.js"));
+const T = require(path.join(ROOT, "taxonomy.js"));   // News / Lifestyle / Education pillars (maps categories, never renames them)
 const SITE = "https://immanews.com";
 const NOW = new Date();
 
@@ -66,7 +67,7 @@ const iso = (d) => d;
 const when = (d) => new Date(d.length === 10 ? d + "T00:00:00+03:00" : d).getTime();
 const plain = (md) => String(md).replace(/<[^>]+>/g, " ").replace(/[#*_`|>\[\]()-]+/g, " ").replace(/\s+/g, " ").trim();
 const words = (s) => plain(s.body || "").split(" ").filter(Boolean).length;
-const sectionName = (cat) => cat === "International" ? "World" : cat;
+const sectionName = (cat) => T.label(cat);
 
 // Image sizes from the photo libraries' own resizing; local files are used as they are.
 const img = U.imageUrl;
@@ -234,10 +235,10 @@ function authorBox(a) {
 // ---------- shared page parts ----------
 const sections = [...new Set(stories.map((s) => s.category))];
 const catbar = () => `<a class="chip" href="/">Home</a>` +
-  sections.map((c) => `<a class="chip" href="/news/${U.section(c)}/">${esc(sectionName(c))}</a>`).join("") +
+  sections.map((c) => `<a class="chip" href="${U.sectionPath(c)}">${esc(sectionName(c))}</a>`).join("") +
   (SERIES.length && SERIES_INFO ? `<a class="chip" href="${esc(SERIES_INFO.url)}">History &amp; Heritage</a>` : "");
 
-function head({ title, description, url, image, imageAlt, imageW, imageH, type = "article", extra = "", ld, preload }) {
+function head({ title, description, url, image, imageAlt, imageW, imageH, type = "article", extra = "", ld, preload, noindex = false }) {
   return `<!doctype html>
 <html lang="en-KE">
 <head>
@@ -245,7 +246,7 @@ function head({ title, description, url, image, imageAlt, imageW, imageH, type =
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
   <link rel="canonical" href="${esc(url)}">
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="alternate" type="application/rss+xml" title="IMMA News" href="/feed.xml">
@@ -402,7 +403,7 @@ function storyPage(s) {
   const isStyle = s.category === "IMMA Style";
   const isLiving = s.category === "IMMA Living" || isStyle;   // IMMA Style shares the magazine article features
   const isGuide = isLiving || ["Health", "Travel"].includes(s.category);
-  const secUrl = `${SITE}/news/${U.section(s.category)}/`;
+  const secUrl = `${SITE}${U.sectionPath(s.category)}`;
   const sources = s.sources && s.sources.length ? s.sources : s.source ? [{ name: s.source, url: s.sourceUrl }] : [];
   const minutes = Math.max(1, Math.round(words(s) / 220));
   const ld = [
@@ -421,8 +422,9 @@ function storyPage(s) {
       copyrightHolder: { "@id": ORG_ID }, copyrightYear: Number(s.date.slice(0, 4)) },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
-      { "@type": "ListItem", position: 2, name: sectionName(s.category), item: secUrl },
-      { "@type": "ListItem", position: 3, name: s.title, item: url }] }
+      { "@type": "ListItem", position: 2, name: T.pillarOf(s.category).name, item: SITE + T.pillarOf(s.category).path },
+      { "@type": "ListItem", position: 3, name: sectionName(s.category), item: secUrl },
+      { "@type": "ListItem", position: 4, name: s.title, item: url }] }
   ];
   const heroSrc = im.resizable ? img(s.image, 1600, 900) : local(s.image) || "/images/og-image.png";
   const heroSet = im.resizable ? `${img(s.image, 800, 450)} 800w, ${img(s.image, 1200, 675)} 1200w, ${img(s.image, 1600, 900)} 1600w` : "";
@@ -456,14 +458,15 @@ function storyPage(s) {
   <main class="bf-page" id="main">
     <nav class="bf-crumbs wrap" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">›</span>
-      <a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a><span aria-hidden="true">›</span>
+      <a href="${T.pillarOf(s.category).path}">${esc(T.pillarOf(s.category).name)}</a><span aria-hidden="true">›</span>
+      <a href="${U.sectionPath(s.category)}">${esc(sectionName(s.category))}</a><span aria-hidden="true">›</span>
       <span aria-current="page">${esc(s.title)}</span>
     </nav>
 
     <div class="read-progress" aria-hidden="true"></div>
     <article class="bf-article art${isStyle ? " art--style" : isLiving ? " art--living" : ""}${s.accent === "festive" ? " art--festive" : ""}" data-story-key="${esc((s.date + "-" + s.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120))}">
       <header class="bf-head">
-        <p class="bf-kicker"><a href="/news/${U.section(s.category)}/">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${s.edition ? ` <i>·</i> Edition ${esc(s.edition)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
+        <p class="bf-kicker"><a href="${U.sectionPath(s.category)}">${esc(sectionName(s.category))}</a>${s.subcategory ? ` <i>·</i> ${esc(s.subcategory)}` : ""}${s.edition ? ` <i>·</i> Edition ${esc(s.edition)}` : ""}${kind && !isLiving ? " " + kind : ""}</p>
         <h1>${esc(s.title)}</h1>
         <p class="bf-dek">${esc(s.summary)}</p>
         <p class="bf-meta">By <a href="${esc(a.url.replace(SITE, ""))}" rel="author"><b>${esc(a.name)}</b></a> <i>·</i> <time datetime="${published}">${longDate(s.published || s.date)}</time>${s.updated && s.updated !== s.date ? ` <i>·</i> Updated <time datetime="${modified}">${longDate(s.updated)}</time>` : ""} <i>·</i> ${minutes} min read</p>
@@ -524,7 +527,7 @@ ${dirWidget(s)}
       <h2 id="more-title">${isLiving && related(s).some((o) => o.category === s.category) ? "More from " + esc(s.category) : "More from IMMA News"}</h2>
       <div class="bf-more-list">${related(s).map((o) => card(o)).join("")}
       </div>
-      <p class="art-all"><a href="/news/${U.section(s.category)}/">All ${esc(sectionName(s.category))} stories →</a></p>
+      <p class="art-all"><a href="${U.sectionPath(s.category)}">All ${esc(sectionName(s.category))} stories →</a></p>
     </aside>
   </main>
 ` + FOOT + SCRIPTS(`
@@ -599,7 +602,7 @@ function styleLanding(list) {
       <div class="bf-more-list">${list.slice(1).map((s) => card(s)).join("")}</div>
     </section>` : ""}`;
 }
-function listPage({ p, h1, intro, list, seo, crumbs }) {
+function listPage({ p, h1, intro, list, seo, crumbs, noindex = false }) {
   const url = SITE + p;
   const [title, desc] = seo;
   const ld = [ORG,
@@ -608,7 +611,7 @@ function listPage({ p, h1, intro, list, seo, crumbs }) {
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) }];
   const first = list[0];
   const preload = first && U.resizable(first.image) ? `<link rel="preload" as="image" href="${esc(img(first.image, 480, 300))}" imagesrcset="${esc(img(first.image, 480, 300))} 480w, ${esc(img(first.image, 800, 500))} 800w" imagesizes="(max-width: 700px) 40vw, 260px">` : "";
-  return head({ title, description: desc, url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld, preload, extra: p === "/news/style/" ? { meta: '<link rel="stylesheet" href="/imma-style.css">' } : "" }) + topbar() + `
+  return head({ title, description: desc, url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld, preload, noindex, extra: p === "/news/style/" ? { meta: '<link rel="stylesheet" href="/imma-style.css">' } : "" }) + topbar() + `
 
   <main class="bf-page" id="main">
     <nav class="bf-crumbs wrap" aria-label="Breadcrumb">
@@ -627,13 +630,19 @@ function listPage({ p, h1, intro, list, seo, crumbs }) {
       <div class="bf-more-list">${list.map((s, i) => card(s, { eager: i === 0 })).join("")}
       </div>
     </section>`}
-    <nav class="wrap art-sections" aria-label="Other sections">
-      <h2>Browse by section</h2>
-      <p>${sections.map((c) => `<a class="chip" href="/news/${U.section(c)}/">${esc(sectionName(c))}</a>`).join(" ")}</p>
-    </nav>
+${browseSections()}
   </main>
 ` + FOOT + SCRIPTS();
 }
+
+// "Browse" links: each pillar with the sections that have published articles
+function browseSections() {
+  return `<nav class="wrap art-sections" aria-label="Browse sections">
+      <h2>Browse IMMA News</h2>
+      ${T.PILLARS.map((P) => `<p class="pl-browse"><a class="pl-browse-pillar" href="${P.path}">${esc(P.name)}</a> ${T.activeSubs(P, sections).map((x) => `<a class="chip" href="${x.path}">${esc(x.name)}</a>`).join(" ")}</p>`).join("\n      ")}
+    </nav>`;
+}
+const pillarCrumbs = (cat, name, p) => [["Home", "/"], [T.pillarOf(cat).name, T.pillarOf(cat).path], [name, p]];
 
 // ---------- write pages ----------
 const NEWS_DIR = path.join(ROOT, "news");
@@ -656,42 +665,170 @@ for (const c of sections) {
   if (sec === "style") {
     write(`/news/style/`, listPage({ p: `/news/style/`, h1: "IMMA Style", list: stories.filter((s) => s.category === c),
       intro: "The art of being beautifully yourself. Fashion, beauty, hair and African design, with timeless wardrobes for every age and budget. New every Wednesday.",
-      seo: SECTION_SEO.style, crumbs: [["Home", "/"], ["IMMA Style", "/news/style/"]] }));
+      seo: SECTION_SEO.style, crumbs: pillarCrumbs(c, "IMMA Style", "/news/style/") }));
     continue;
   }
   if (sec === "living") {
     write(`/news/living/`, listPage({ p: `/news/living/`, h1: "IMMA Living", list: stories.filter((s) => s.category === c),
       intro: "Ideas for beautiful, practical and intentional living: homes and interiors, organisation, food, entertaining, gardening, wellness and family life. New every Saturday.",
-      seo: SECTION_SEO.living, crumbs: [["Home", "/"], ["IMMA Living", "/news/living/"]] }));
+      seo: SECTION_SEO.living, crumbs: pillarCrumbs(c, "IMMA Living", "/news/living/") }));
     continue;
   }
   const list = stories.filter((s) => s.category === c);
-  write(`/news/${sec}/`, listPage({
-    p: `/news/${sec}/`, h1: `${name} News`, list,
+  const secPath = U.sectionPath(c), isNews = T.pillarOf(c).key === "news";
+  write(secPath, listPage({
+    p: secPath, h1: isNews ? `${name} News` : name, list,
     intro: SECTION_SEO[sec] ? SECTION_SEO[sec][1] : `The latest ${name} stories from IMMA News.`,
     seo: SECTION_SEO[sec] || [`${name} News | IMMA News`, `The latest ${name} stories from IMMA News in Nairobi, Kenya.`],
-    crumbs: [["Home", "/"], [name, `/news/${sec}/`]]
+    crumbs: pillarCrumbs(c, name, secPath)
   }));
 }
-write("/news/", listPage({
-  p: "/news/", h1: "Latest News", list: stories,
-  intro: "Every IMMA News story, newest first: Kenyan current affairs, Nairobi, politics, sport, health and practical guides.",
-  seo: ["Latest Kenya News, Health & Guides | IMMA News", "Every IMMA News story, newest first: Kenyan current affairs, Nairobi, politics, sport, public health and practical guides for Kenyans."],
-  crumbs: [["Home", "/"], ["Latest News", "/news/"]]
-}));
-// Remove pages of stories that were deleted or renamed
-(function prune(dir) {
+// /news/ is the News pillar landing page (written after the Today in History data is loaded)
+wanted.add(path.normalize(path.join(ROOT, "news", "index.html")));
+// Remove pages of stories that were deleted or renamed (news, and the newer lifestyle/education sections)
+function prune(dir) {
   if (!fs.existsSync(dir)) return;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) { prune(f); if (!fs.readdirSync(f).length) fs.rmdirSync(f); }
     else if (e.name === "index.html" && !wanted.has(path.normalize(f))) { fs.unlinkSync(f); console.log("removed", path.relative(ROOT, f)); }
   }
-})(NEWS_DIR);
+}
+[NEWS_DIR, path.join(ROOT, "lifestyle"), path.join(ROOT, "education")].forEach(prune);
 console.log(`story pages: ${stories.length}; section pages: ${sections.length + 1}`);
 
 // ---------- Today in History (History & Heritage daily editions) ----------
 const TIH = require(path.join(__dirname, "history_pages.js"))({ ROOT, SITE, head, topbar, FOOT, SCRIPTS, esc, json, ORG, ORG_ID, author, authorLd, authorBox, card, SERIES, problems });
+
+// ---------- pillar landing pages: News, Lifestyle, Education ----------
+const PILLAR_SEO = {
+  news: ["News: Kenya, World, Politics & Sport | IMMA News", "Kenyan and international news from IMMA News: Kenya, Nairobi, politics, world affairs and sport, reported clearly for Kenyan readers."],
+  lifestyle: ["Lifestyle: Homes, Style, Health & Travel | IMMA News", "IMMA News Lifestyle: homes and living, fashion and beauty, health and wellness and travel guides for Kenyans, from IMMA Living and IMMA Style."],
+  education: ["Education: History, Heritage & Knowledge | IMMA News", "IMMA News Education: Today in History, Before They Became Famous, Kenyan heritage and the Resource Centre's practical public information."]
+};
+const pillarStories = (P) => stories.filter((x) => T.pillarOf(x.category).key === P.key);
+function crumbNav(crumbs) {
+  return `<nav class="bf-crumbs wrap" aria-label="Breadcrumb">
+      ${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a><span aria-hidden="true">›</span>`).join("\n      ")}
+    </nav>`;
+}
+function crumbLd(url, crumbs) {
+  return { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) };
+}
+function historyCards() {
+  const t = TIH.latest;
+  const tihBox = t ? `<a class="pl-feature" href="/history/today-in-history/${esc(t.slug)}/">
+          <small>Today in History · ${esc(longDate(t.edition_date))}</small><b>${esc(t.title)}</b>${t.dek ? `<span>${esc(t.dek)}</span>` : ""}<em>Read the edition →</em></a>` : "";
+  const btbf = SERIES.slice(0, 3).map((e) => card(e)).join("");
+  return { tihBox, btbf };
+}
+function pillarPage(P) {
+  const url = SITE + P.path;
+  const crumbs = [["Home", "/"], [P.name, P.path]];
+  const subs = T.activeSubs(P, sections);
+  const all = pillarStories(P);
+  const blocks = subs.map((sub) => {
+    if (sub.key === "history") {
+      const h = historyCards();
+      return `<section class="pl-sec wrap" aria-labelledby="pl-${sub.key}">
+      <div class="pl-head"><h2 id="pl-${sub.key}"><a href="${sub.path}">${esc(sub.name)}</a></h2><a class="pl-all" href="${sub.path}">All History &amp; Heritage →</a></div>
+      <div class="pl-history">${h.tihBox}<div class="bf-more-list">${h.btbf}</div></div>
+      <p class="pl-series"><a href="/history/today-in-history/">Today in History →</a> <a href="/history/before-they-became-famous/">Before They Became Famous →</a></p>
+    </section>`;
+    }
+    const list = stories.filter((x) => sub.cats.includes(x.category));
+    if (!list.length) return "";
+    const links = sub.cats.filter((c) => sections.includes(c) && U.sectionPath(c) !== sub.path).map((c) => `<a class="pl-all" href="${U.sectionPath(c)}">${esc(sectionName(c))} →</a>`).join(" ");
+    return `<section class="pl-sec wrap" aria-labelledby="pl-${sub.key}">
+      <div class="pl-head"><h2 id="pl-${sub.key}"><a href="${sub.path}">${esc(sub.name)}</a></h2><span>${links}<a class="pl-all" href="${sub.path}">All ${esc(sub.name)} →</a></span></div>
+      <div class="bf-more-list">${list.slice(0, 4).map((x) => card(x)).join("")}</div>
+    </section>`;
+  }).join("\n    ");
+  const extras = P.extras.length ? `<section class="pl-extras wrap" aria-label="Also in ${esc(P.name)}"><h2>Also in ${esc(P.name)}</h2><p>${P.extras.map(([n, u]) => `<a class="chip" href="${u}">${esc(n)}</a>`).join(" ")}</p></section>` : "";
+  const river = P.key === "news" && all.length ? `<section class="bf-more wrap art-list" aria-labelledby="pl-all-news">
+      <h2 id="pl-all-news" class="pl-river-h">All news stories</h2>
+      <div class="bf-more-list">${all.map((x) => card(x)).join("")}</div>
+    </section>` : "";
+  const ld = [ORG,
+    { "@type": "CollectionPage", "@id": url, url, name: P.name, description: PILLAR_SEO[P.key][1], inLanguage: "en-KE", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" },
+      hasPart: subs.map((x) => ({ "@type": "CollectionPage", name: x.name, url: SITE + x.path })),
+      mainEntity: { "@type": "ItemList", itemListElement: (P.key === "education" ? SERIES : all).slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + U.storyPath(x), name: x.title })) } },
+    crumbLd(url, crumbs)];
+  return head({ title: PILLAR_SEO[P.key][0], description: PILLAR_SEO[P.key][1], url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld }) + topbar() + `
+
+  <main class="bf-page pl-page pl-${P.key}" id="main">
+    ${crumbNav(crumbs)}
+    <header class="pl-mast">
+      <div class="wrap">
+        <p class="pl-kicker">Inform. Inspire. Educate.</p>
+        <h1>${esc(P.name)}</h1>
+        <p class="pl-dek">${esc(P.dek)}</p>
+        <nav class="pl-subnav" aria-label="${esc(P.name)} sections">${subs.map((x) => `<a href="${x.path}">${esc(x.name)}</a>`).join("")}${P.extras.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join("")}</nav>
+      </div>
+    </header>
+    ${blocks}
+    ${extras}
+    ${river}
+    ${browseSections()}
+  </main>
+` + FOOT + SCRIPTS();
+}
+function historyHub() {
+  const P = T.PILLARS.find((x) => x.key === "education");
+  const url = SITE + "/history/";
+  const crumbs = [["Home", "/"], [P.name, P.path], ["History & Heritage", "/history/"]];
+  const h = historyCards();
+  const desc = "IMMA News History & Heritage: Today in History, a daily edition on Kenya, Africa and the world, and Before They Became Famous, our Sunday series on remarkable early lives.";
+  const ld = [ORG, { "@type": "CollectionPage", "@id": url, url, name: "History & Heritage", description: desc, inLanguage: "en-KE", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" },
+    hasPart: [{ "@type": "CollectionPage", name: "Today in History", url: SITE + "/history/today-in-history/" }, { "@type": "CreativeWorkSeries", name: "Before They Became Famous", url: SITE + "/history/before-they-became-famous/" }] }, crumbLd(url, crumbs)];
+  return head({ title: "History & Heritage: Today in History & Before They Became Famous | IMMA News", description: desc, url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld }) + topbar() + `
+
+  <main class="bf-page pl-page pl-education" id="main">
+    ${crumbNav(crumbs)}
+    <header class="pl-mast">
+      <div class="wrap">
+        <p class="pl-kicker">Education</p>
+        <h1>History &amp; Heritage</h1>
+        <p class="pl-dek">Kenyan, African and world history: a daily Today in History edition, and Before They Became Famous, the Sunday series on the early lives of remarkable people.</p>
+      </div>
+    </header>
+    <section class="pl-sec wrap" aria-labelledby="hh-tih">
+      <div class="pl-head"><h2 id="hh-tih"><a href="/history/today-in-history/">Today in History</a></h2><a class="pl-all" href="/history/today-in-history/">Explore the archive →</a></div>
+      <div class="pl-history">${h.tihBox}</div>
+    </section>
+    <section class="pl-sec wrap" aria-labelledby="hh-btbf">
+      <div class="pl-head"><h2 id="hh-btbf"><a href="/history/before-they-became-famous/">Before They Became Famous</a></h2><a class="pl-all" href="/history/before-they-became-famous/">All editions →</a></div>
+      <div class="bf-more-list">${SERIES.map((e) => card(e)).join("")}</div>
+    </section>
+    ${browseSections()}
+  </main>
+` + FOOT + SCRIPTS();
+}
+// A section with no published articles: the page exists (so the structure is complete) but it is
+// not linked from menus or landing pages, carries noindex and stays out of the sitemap.
+function emptySection(P, sub) {
+  const url = SITE + sub.path;
+  const crumbs = [["Home", "/"], [P.name, P.path], [sub.name, sub.path]];
+  return head({ title: `${sub.name} | IMMA News`, description: `${sub.name} from IMMA News. New articles will appear here once they are published.`, url, image: SITE + "/images/og-image.png", imageW: 1200, imageH: 630, type: "website", ld: [ORG, crumbLd(url, crumbs)], noindex: true }) + topbar() + `
+
+  <main class="bf-page pl-page" id="main">
+    ${crumbNav(crumbs)}
+    <header class="bf-masthead art-section-head wrap">
+      <h1>${esc(sub.name)}</h1>
+      <p class="bf-intro">There are no ${esc(sub.name)} articles yet. Explore the rest of <a href="${P.path}">${esc(P.name)}</a> in the meantime.</p>
+    </header>
+    ${browseSections()}
+  </main>
+` + FOOT + SCRIPTS();
+}
+const PILLAR_PATHS = [];
+for (const P of T.PILLARS) {
+  write(P.path, pillarPage(P));
+  PILLAR_PATHS.push([P.path, (pillarStories(P)[0] || {}).date || ""]);
+  for (const sub of P.subs) if (!T.activeSubs(P, sections).includes(sub) && !sub.always && !sub.cats.some((c) => sections.includes(c))) write(sub.path, emptySection(P, sub));
+}
+write("/history/", historyHub());
+PILLAR_PATHS.push(["/history/", (SERIES[0] || {}).date || ""]);
 
 // ---------- Google News sitemap (last 48 hours only) ----------
 const cutoff = NOW.getTime() - 48 * 3600 * 1000;
@@ -716,12 +853,13 @@ console.log(`news-sitemap.xml: ${fresh.length} story(ies) from the last 48 hours
 
 // ---------- sitemap.xml: replace /news/ entries, keep everything else ----------
 const SM = path.join(ROOT, "sitemap.xml");
-let sm = fs.readFileSync(SM, "utf8").replace(/\s*<url><loc>https:\/\/immanews\.com\/(news|history\/today-in-history)\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
+let sm = fs.readFileSync(SM, "utf8").replace(/\s*<url><loc>https:\/\/immanews\.com\/(news|history\/today-in-history|lifestyle|education)\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "")
+  .replace(/\s*<url><loc>https:\/\/immanews\.com\/history\/<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
 for (const extra of ["/editorial-policy.html", "/fact-checking.html", "/masthead.html"]) {
   if (fs.existsSync(path.join(ROOT, extra)) && !sm.includes(`<loc>${SITE}${extra}</loc>`)) sm = sm.replace("</urlset>", `  <url><loc>${SITE}${extra}</loc></url>\n</urlset>`);
 }
 const latest = (list) => list.reduce((m, s) => ((s.updated || s.date) > m ? (s.updated || s.date) : m), "");
-const entries = [[`/news/`, latest(stories)], ...sections.map((c) => [`/news/${U.section(c)}/`, latest(stories.filter((s) => s.category === c))]),
+const entries = [...PILLAR_PATHS, ...sections.map((c) => [`${U.sectionPath(c)}`, latest(stories.filter((s) => s.category === c))]),
   ...stories.map((s) => [U.storyPath(s), s.updated || s.date]), ...(TIH.editions.length ? TIH.sitemap : [])];
 sm = sm.replace(/\s*<\/urlset>\s*$/, "\n" + entries.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n");
 fs.writeFileSync(SM, sm);
@@ -795,7 +933,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](${SITE}/news/): every story, newest first
-${sections.map((c) => `- [${sectionName(c)}](${SITE}/news/${U.section(c)}/)`).join("\n")}
+${sections.map((c) => `- [${sectionName(c)}](${SITE}${U.sectionPath(c)})`).join("\n")}
 - [Kenya at Your Fingertips](${SITE}/resources.html): guides to Kenyan public services, health and safety, transport and education
 - [Today in History](${SITE}/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
@@ -822,7 +960,7 @@ ${stories.slice(0, 20).map((s) => `- [${s.title}](${SITE}${U.storyPath(s)}): ${s
   const a = html.indexOf("<section><h2>News</h2>");
   if (a >= 0) {
     const b = html.indexOf("</section>", a) + "</section>".length;
-    const list = `<section><h2>News</h2><ul><li><a href="/news/">Latest news</a></li>${sections.map((c) => `<li><a href="/news/${U.section(c)}/">${esc(sectionName(c))}</a></li>`).join("")}<li><a href="/feed.xml">RSS feed</a></li></ul></section>`;
+    const list = `<section><h2>News</h2><ul><li><a href="/news/">Latest news</a></li>${sections.map((c) => `<li><a href="${U.sectionPath(c)}">${esc(sectionName(c))}</a></li>`).join("")}<li><a href="/feed.xml">RSS feed</a></li></ul></section>`;
     if (html.slice(a, b) !== list) fs.writeFileSync(f, html.slice(0, a) + list + html.slice(b));
   }
 }

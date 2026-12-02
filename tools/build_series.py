@@ -299,9 +299,10 @@ def article_page(series, ed, eds):
         ld_article["dateModified"] = ed.get("updated") or ed["date"]
     ld_crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": series["category"], "item": SITE + "/index.html?c=History%20%26%20Heritage"},
-        {"@type": "ListItem", "position": 3, "name": series["name"], "item": f"{SITE}/history/{series['slug']}/"},
-        {"@type": "ListItem", "position": 4, "name": f"Edition {ed['edition']}", "item": url}]}
+        {"@type": "ListItem", "position": 2, "name": "Education", "item": SITE + "/education/"},
+        {"@type": "ListItem", "position": 3, "name": series["category"], "item": SITE + "/history/"},
+        {"@type": "ListItem", "position": 4, "name": series["name"], "item": f"{SITE}/history/{series['slug']}/"},
+        {"@type": "ListItem", "position": 5, "name": f"Edition {ed['edition']}", "item": url}]}
     extra = (f'  <meta property="article:section" content="{e(series["category"])}">\n'
              + (f'  <meta property="article:published_time" content="{e(ed["date"])}">\n' if ed.get("date") else "")
              + f'  <script type="application/ld+json">{json.dumps(ld_article, ensure_ascii=False)}</script>\n'
@@ -340,7 +341,8 @@ def article_page(series, ed, eds):
     {'<p class="bf-draft-banner" role="status">DRAFT PREVIEW — not published. Only visible on your computer.</p>' if draft else ''}
     <nav class="bf-crumbs wrap" aria-label="Breadcrumb">
       <a href="/index.html">Home</a><span aria-hidden="true">›</span>
-      <a href="/index.html?c=History%20%26%20Heritage">{e(series['category'])}</a><span aria-hidden="true">›</span>
+      <a href="/education/">Education</a><span aria-hidden="true">›</span>
+      <a href="/history/">{e(series['category'])}</a><span aria-hidden="true">›</span>
       <a href="/history/{series['slug']}/">{e(series['name'])}</a><span aria-hidden="true">›</span>
       <span aria-current="page">Edition {e(ed['edition'])}</span>
     </nav>
@@ -437,8 +439,9 @@ def landing_page(series, eds):
                    {"@type": "ListItem", "position": n + 1, "url": SITE + ed_url(series, x), "name": x["title"]} for n, x in enumerate(eds)]}}
     ld_crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": series["category"], "item": SITE + "/index.html?c=History%20%26%20Heritage"},
-        {"@type": "ListItem", "position": 3, "name": series["name"], "item": url}]}
+        {"@type": "ListItem", "position": 2, "name": "Education", "item": SITE + "/education/"},
+        {"@type": "ListItem", "position": 3, "name": series["category"], "item": SITE + "/history/"},
+        {"@type": "ListItem", "position": 4, "name": series["name"], "item": url}]}
     extra = (f'  <script type="application/ld+json">{json.dumps(ld_page, ensure_ascii=False)}</script>\n'
              f'  <script type="application/ld+json">{json.dumps(ld_crumbs, ensure_ascii=False)}</script>\n')
     return head(f"{series['name']} · IMMA News", series["description"], url, (latest["images"][latest["cover"]]["src"] if latest else "/images/og-image.png"),
@@ -448,7 +451,8 @@ def landing_page(series, eds):
       <div class="wrap bfx-mast-inner">
         <nav class="bf-crumbs bfx-crumbs" aria-label="Breadcrumb">
           <a href="/index.html">Home</a><span aria-hidden="true">›</span>
-          <a href="/index.html?c=History%20%26%20Heritage">{e(series['category'])}</a><span aria-hidden="true">›</span>
+          <a href="/education/">Education</a><span aria-hidden="true">›</span>
+      <a href="/history/">{e(series['category'])}</a><span aria-hidden="true">›</span>
           <span aria-current="page">{e(series['name'])}</span>
         </nav>
         <p class="bfx-eyebrow">A Signature IMMA News Series</p>

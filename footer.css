@@ -210,3 +210,6 @@
 /* RSS link in the legal bar: a small, discreet feed icon */
 .sf-rss { display: inline-flex; align-items: center; gap: 5px; }
 .sf-rss-icon { flex: none; color: var(--sf-gold, #C5A059); }
+
+/* Secondary brand statement under the tagline */
+.sf-motto { margin: -4px 0 10px; font: italic 400 .95rem/1.4 var(--font-head, Georgia, serif); color: var(--sf-text); opacity: .85; }

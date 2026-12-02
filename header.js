@@ -17,20 +17,39 @@
     sun: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
   };
 
-  // Sections shown in the navigation. Category sections appear only when they have stories
-  // (the build passes the list); the rest always exist.
-  function navItems(sections) {
-    const s = sections || [];
-    const items = [["Home", "/"]];
-    const order = [["Kenya", "kenya"], ["Nairobi", "nairobi"], ["Politics", "politics"], ["World", "world"], ["Business", "business"], ["Sports", "sports"], ["Health", "health"], ["Travel", "travel"], ["Lifestyle", "lifestyle"], ["IMMA Living", "living"], ["IMMA Style", "style"], ["Opinion", "opinion"]];
-    order.forEach(([name, slug]) => { if (s.includes(slug)) items.push([name, `/news/${slug}/`]); });
-    items.push(["History & Heritage", "/history/before-they-became-famous/"], ["Today in History", "/history/today-in-history/"], ["Videos", "/videos/"], ["Resource Centre", "/resources.html"], ["Business Directory", "/business-directory/"]);
-    return items;
+  // Main navigation: Home · News · Lifestyle · Education · Business Directory.
+  // Each pillar opens a dropdown of its sections (taxonomy.js). A section is listed only when
+  // it has published articles (the build passes the categories that have stories).
+  const TAX = typeof module === "object" && module.exports ? require("./taxonomy.js") : null;
+  function navItems(categories) {
+    const pillars = TAX ? TAX.PILLARS.map((p) => ({
+      name: p.name, path: p.path, key: p.key, dek: p.dek,
+      links: TAX.activeSubs(p, categories).map((s) => [s.name, s.path]).concat(
+        p.key === "education" ? [["Today in History", "/history/today-in-history/"], ["Before They Became Famous", "/history/before-they-became-famous/"]] : []),
+      extras: p.extras
+    })) : [];
+    return { pillars, tail: [["Business Directory", "/business-directory/"]] };
+  }
+  const CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  function navHtml(nav) {
+    const pillar = (p) => {
+      const paths = [p.path].concat(p.links.map(([, u]) => u), p.extras.map(([, u]) => u)).join(" ");
+      return `<li class="mh-dd" data-dd data-paths="${esc(paths)}">
+          <a class="mh-dd-link" href="${p.path}">${esc(p.name)}</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="mh-dd-${p.key}"><span class="sr-only">${esc(p.name)} sections</span>${CHEVRON}</button>
+          <div class="mh-dd-panel" id="mh-dd-${p.key}">
+            <p class="mh-dd-dek">${esc(p.dek)}</p>
+            <ul class="mh-dd-list">${p.links.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join("")}</ul>
+            ${p.extras.length ? `<ul class="mh-dd-extra">${p.extras.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join("")}</ul>` : ""}
+            <a class="mh-dd-all" href="${p.path}">All ${esc(p.name)} <span aria-hidden="true">→</span></a>
+          </div>
+        </li>`;
+    };
+    return `<ul class="wrap mh-top"><li><a href="/">Home</a></li>${nav.pillars.map(pillar).join("")}${nav.tail.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join("")}</ul>`;
   }
 
   function render(opts = {}) {
     const days = daysToElection(opts.now);
-    const nav = navItems(opts.sections);
+    const nav = navItems(opts.categories);
     return `<div class="ut-bar">
     <div class="wrap ut-inner">
       <span class="ut-date" data-today>${esc(longDate(opts.now))}</span>
@@ -59,18 +78,18 @@
         <img class="logo-dark" src="/images/imma-news-masthead-reverse.webp" alt="" width="219" height="160">
       </a>
       <div class="mh-right">
-        <p class="mh-tagline">Kenya <span>•</span> Africa <span>•</span> The World</p>
+        <p class="mh-tagline">Inform. Inspire. Educate.</p>
         <a class="mh-subscribe" href="#sf-newsletter" data-newsletter-link>Subscribe</a>
       </div>
     </div>
-    <nav class="mh-nav" id="site-nav" aria-label="Sections">
-      <ul class="wrap">${nav.map(([n, u]) => `<li><a href="${u}"${opts.active === u ? ' aria-current="page"' : ""}>${esc(n)}</a></li>`).join("")}</ul>
+    <nav class="mh-nav" id="site-nav" aria-label="Main">
+      ${navHtml(nav)}
     </nav>
   </header>`;
   }
 
   // Runs in <head> before the page paints, so dark mode does not flash
-  const THEME_BOOT = "(function(){try{var t=localStorage.getItem('imma_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();";
+  const THEME_BOOT = "(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('imma_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();";
 
   const api = { render, navItems, longDate, daysToElection, THEME_BOOT };
   if (typeof module === "object" && module.exports) { module.exports = api; return; }
@@ -111,12 +130,41 @@
       });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.focus(); } });
     }
-    // Current section
+    // Current section: the pillar is highlighted, and the exact section inside its dropdown
     const here = location.pathname.replace(/index\.html$/, "");
-    document.querySelectorAll(".mh-nav a").forEach((a) => {
-      const u = a.getAttribute("href");
-      if (u === here || (u !== "/" && here.startsWith(u))) a.setAttribute("aria-current", "page");
+    const within = (u) => u === here || (u !== "/" && u.endsWith("/") && here.startsWith(u)) || (u.endsWith(".html") && here === u);
+    document.querySelectorAll(".mh-nav .mh-top > li > a:not(.mh-dd-link)").forEach((a) => { if (a.getAttribute("href") === here || (a.getAttribute("href") !== "/" && within(a.getAttribute("href")))) a.setAttribute("aria-current", "page"); });
+    // The pillar whose matching path is the most specific wins (e.g. /news/health/ is Lifestyle, not News)
+    let best = null, bestLen = 0;
+    document.querySelectorAll(".mh-dd").forEach((li) => {
+      (li.dataset.paths || "").split(" ").filter(within).forEach((u) => { if (u.length > bestLen) { best = li; bestLen = u.length; } });
+      li.querySelectorAll(".mh-dd-panel a").forEach((a) => { if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); });
     });
+    if (best) { const l = best.querySelector(".mh-dd-link"); l.setAttribute("aria-current", here === l.getAttribute("href") ? "page" : "true"); }
+
+    // Dropdowns (disclosure pattern): the chevron button opens and closes a pillar's sections.
+    // Mouse users also get them on hover (CSS). Escape closes and returns focus to the button;
+    // moving focus or clicking elsewhere closes them. On phones they become an accordion.
+    const dds = [...document.querySelectorAll("[data-dd]")];
+    const setOpen = (li, open) => {
+      li.classList.toggle("is-open", open);
+      const b = li.querySelector(".mh-dd-btn"); if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    dds.forEach((li) => {
+      const btn = li.querySelector(".mh-dd-btn");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !li.classList.contains("is-open");
+        dds.forEach((o) => { if (o !== li) setOpen(o, false); });
+        setOpen(li, open);
+      });
+      li.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && li.classList.contains("is-open")) { e.stopPropagation(); setOpen(li, false); btn.focus(); }
+        if (e.key === "ArrowDown" && e.target === btn) { e.preventDefault(); setOpen(li, true); const f = li.querySelector(".mh-dd-panel a"); if (f) f.focus(); }
+      });
+      li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget) && !matchMedia("(max-width: 900px)").matches) setOpen(li, false); });
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest("[data-dd]") && !matchMedia("(max-width: 900px)").matches) dds.forEach((li) => setOpen(li, false)); });
 
     // Newsletter links go to the footer sign-up (on every page)
     document.querySelectorAll("[data-newsletter-link]").forEach((a) => a.addEventListener("click", (e) => {

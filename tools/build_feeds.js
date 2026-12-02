@@ -221,7 +221,7 @@ function build({ ROOT, NEWS, SERIES }) {
   const meta = [{ slug: "all", title: "All IMMA News articles", desc: "Every story from IMMA News: news, features, History & Heritage, IMMA Living and IMMA Style.", url: SITE + "/feed.xml", path: "/feed.xml", count: allItems.length }];
   for (const f of FEEDS) {
     const list = items.filter(f.match).slice(0, 50);
-    const link = fs.existsSync(path.join(ROOT, f.page.replace(/^\//, ""), "index.html")) ? SITE + f.page : SITE + "/news/";   // the section page may not exist yet
+    const link = list.length && fs.existsSync(path.join(ROOT, f.page.replace(/^\//, ""), "index.html")) ? SITE + f.page : SITE + "/news/";   // empty sections only have a hidden (noindex) page
     write(path.join(dir, f.slug + ".xml"), rss({ url: `${SITE}/rss/${f.slug}.xml`, title: `IMMA News: ${f.title}`, desc: f.desc, link, items: list, year }));
     meta.push({ slug: f.slug, title: f.title, desc: f.desc, url: `${SITE}/rss/${f.slug}.xml`, path: `/rss/${f.slug}.xml`, count: list.length });
   }

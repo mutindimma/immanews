@@ -11,7 +11,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Sports](https://immanews.com/news/sports/)
-- [Health](https://immanews.com/news/health/)
+- [Health & Wellness](https://immanews.com/news/health/)
 - [Travel](https://immanews.com/news/travel/)
 - [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)

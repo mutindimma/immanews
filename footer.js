@@ -13,7 +13,8 @@
   const WA_NUMBER = "254785887830";
   const DEFAULTS = {
     logo: "/images/imma-news-logo-reverse.png",
-    tagline: "Inform. Inspire. Empower.",
+    tagline: "Inform. Inspire. Educate.",
+    motto: "Rooted in Africa. Connected to the World.",
     description: "An independent Kenyan digital publication bringing you news, meaningful stories, practical information and perspectives that matter.",
     contact: {
       location: "Nairobi, Kenya",
@@ -47,15 +48,16 @@
     // show: "always" | "auto" (only when that news category has stories) | "hidden"
     columns: [
       { title: "Explore IMMA", links: [
-        { label: "Latest News", href: "/news/", show: "always" },
-        { label: "Around the Web", href: "/around-the-web/", show: "always" },
-        { label: "Videos", href: "/videos/", show: "always" },
-        { label: "Politics & Governance", href: "/index.html?c=Politics", show: "auto" },
+        { label: "News", href: "/news/", show: "always" },
+        { label: "Lifestyle", href: "/lifestyle/", show: "always" },
+        { label: "Education", href: "/education/", show: "always" },
+        { label: "Politics & Governance", href: "/news/politics/", show: "always" },
         { label: "Business & Economy", href: "/index.html?c=Business", show: "auto" },
-        { label: "Sports", href: "/index.html?c=Sports", show: "auto" },
-        { label: "Lifestyle", href: "/index.html?c=Lifestyle", show: "auto" },
+        { label: "Sports", href: "/news/sports/", show: "always" },
         { label: "Technology", href: "/index.html?c=Technology", show: "auto" },
-        { label: "History & Heritage", href: "/history/before-they-became-famous/", show: "always" },
+        { label: "History & Heritage", href: "/history/", show: "always" },
+        { label: "Videos", href: "/videos/", show: "always" },
+        { label: "Around the Web", href: "/around-the-web/", show: "always" },
         { label: "Opinion & Analysis", href: "/index.html?c=Opinion", show: "auto" }
       ] },
       { title: "Useful Information", links: [
@@ -170,6 +172,7 @@
     const out = {
       logo: safeHref(str(o.logo, D.logo, 300)) || D.logo,
       tagline: str(o.tagline, D.tagline, 80),
+      motto: str(o.motto, D.motto, 120),
       description: str(o.description, D.description, 400),
       contact: {
         location: str(c.location, D.contact.location, 80),
@@ -302,7 +305,7 @@ ${renderNewsletter(s)}
 <div class="wrap sf-main">
   <div class="sf-brand">
     <a class="sf-logo" href="/index.html" aria-label="IMMA News home"><img src="${esc(s.logo)}" alt="IMMA News" width="320" height="234" loading="lazy" decoding="async"></a>
-    <p class="sf-tagline">${esc(s.tagline)}</p>
+    <p class="sf-tagline">${esc(s.tagline)}</p>${s.motto ? `<p class="sf-motto">${esc(s.motto)}</p>` : ""}
     <p class="sf-desc">${esc(s.description)}</p>
     ${social.length ? `<ul class="sf-social" aria-label="IMMA News on social media">${social.map((k) => `<li><a href="${esc(s.social[k])}" target="_blank" rel="noopener me" aria-label="IMMA News on ${SOCIAL[k].name} (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${SOCIAL[k].svg}</svg></a></li>`).join("")}</ul>` : ""}
   </div>

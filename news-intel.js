@@ -12,7 +12,10 @@
   if (!A || !A.configured) { $("#loading").textContent = "Supabase is not configured."; return; }
   const db = A.client;
 
-  const CATEGORIES = ["Kenya", "Politics", "Business", "Technology", "Health", "Sports", "Africa", "World", "Education", "Environment", "Entertainment", "Lifestyle"];
+  // The site's own category names (taxonomy.js maps them to News / Lifestyle / Education)
+  const CATEGORIES = ["Kenya", "Nairobi", "Politics", "International", "Africa", "Business", "Technology", "Sports",
+    "IMMA Living", "IMMA Style", "Food & Recipes", "Health", "Travel", "Family & Relationships", "Personal Finance",
+    "History & Heritage", "Science & Discovery", "General Knowledge", "Schools & Universities", "Careers & Skills", "Scholarships", "Explainers"];
   const STATUS = { new: "Awaiting review", saved: "Saved", researching: "Researching", drafted: "Draft started", duplicate: "Duplicate", rejected: "Rejected", archived: "Archived" };
   const ERRORS = {
     not_authorised: "Only IMMA Media administrators can do this.", url_not_allowed: "That address is not allowed. Use a public http(s) feed address (no IP addresses, ports or private hosts).",

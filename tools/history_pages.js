@@ -88,7 +88,7 @@ module.exports = function buildHistory(ctx) {
     const newer = editions[i - 1], older = editions[i + 1];
     const published = ed.published_at ? ed.published_at.slice(0, 10) : ed.edition_date;
     const modified = ed.updated_at ? ed.updated_at.slice(0, 10) : published;
-    const list = [["Home", "/"], ["Today in History", T.BASE], [T.dayMonth(ed.edition_date) + " " + ed.edition_date.slice(0, 4), p]];
+    const list = [["Home", "/"], ["Education", "/education/"], ["History & Heritage", "/history/"], ["Today in History", T.BASE], [T.dayMonth(ed.edition_date) + " " + ed.edition_date.slice(0, 4), p]];
     const evs = T.events(ed);
     const ld = [ORG,
       { "@type": "WebPage", "@id": url, url, name: ed.title, description: desc, inLanguage: "en-KE", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" } },
@@ -166,7 +166,7 @@ ${relatedBlock()}
   fs.writeFileSync(path.join(DIR, "search.json"), JSON.stringify({ editions: searchData }));
   {
     const url = SITE + T.BASE;
-    const list = [["Home", "/"], ["Today in History", T.BASE]];
+    const list = [["Home", "/"], ["Education", "/education/"], ["History & Heritage", "/history/"], ["Today in History", T.BASE]];
     const ld = [ORG,
       { "@type": "CollectionPage", "@id": url, url, name: "Today in History", description: "Daily History & Heritage editions from IMMA News.", inLanguage: "en-KE", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" },
         mainEntity: { "@type": "ItemList", itemListElement: editions.slice(0, 60).map((e, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + T.url(e), name: e.title })) } },
@@ -220,7 +220,7 @@ ${relatedBlock()}
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${SITE + T.BASE}">`) + topbar()) + `
   ${MARK}
   <main class="bf-page" id="main">
-    ${crumbs([["Home", "/"], ["Today in History", T.BASE], ["Edition", T.BASE + "edition.html"]])}
+    ${crumbs([["Home", "/"], ["Education", "/education/"], ["History & Heritage", "/history/"], ["Today in History", T.BASE], ["Edition", T.BASE + "edition.html"]])}
     <article class="bf-article tih-article" data-tih-live><p class="tih-empty">Loading the edition…</p></article>
 ${relatedBlock()}
   </main>

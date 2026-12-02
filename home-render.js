@@ -88,7 +88,7 @@
           <a href="${esc(s.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(s, 264, 176))}" alt="" width="132" height="88" loading="lazy" decoding="async"></a></li>`).join("")}</ol>
       </section>` : "",
       kenya: () => sectionBlock("kenya", "Kenya", "/news/kenya/", inSec(["Kenya", "Nairobi", "Politics"])),
-      world: () => sectionBlock("world", "International", "/news/world/", inSec(["International"])),
+      world: () => sectionBlock("world", "World", "/news/world/", inSec(["International"])),
       business: () => sectionBlock("business", "Business & Economy", "/news/business/", inSec(["Business"])),
       sports: () => sectionBlock("sports", "Sports", "/news/sports/", inSec(["Sports"]), { three: true }),
       tih: () => TIH ? TIH.teaser(data.history || null) : "",
