@@ -500,3 +500,51 @@ body.bf:has(.art--living), body.bf:has(.lv-landing) { background: #F8F5EF; }
   .bfx-engage { padding: 36px 0; }
 }
 @media print { .bfx-engage, .bfx-rail, .bfx-adwrap, .bfx-tools, .bfx-more-wrap { display: none !important; } .bfx-mast { background: none; color: #000; } .bfx-mast h1 { color: #000; } }
+
+/* =====================================================================
+   2027 redesign — section (category) landing pages: left-aligned header with the brand rule,
+   then a grid of story cards with 16:9 pictures (the newest story twice as wide on large screens)
+   ===================================================================== */
+.bf-page .art-section-head { position: relative; text-align: left; max-width: none; margin-top: 8px; margin-bottom: 28px; padding: 6px 0 18px; border-bottom: 3px solid var(--navy-deep); }
+.bf-page .art-section-head::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 110px; height: 3px; background: var(--yellow); }
+.bf-page .art-section-head h1 { font: 800 clamp(2rem, 1.4rem + 2vw, 3.2rem)/1.08 var(--font-head); letter-spacing: -.015em; color: var(--ink); text-align: left; }
+.bf-page .art-section-head .bf-intro { max-width: 70ch; margin: 10px 0 0; text-align: left; font: 400 clamp(1rem, .95rem + .25vw, 1.15rem)/1.55 var(--font-body); color: var(--ink-2); }
+.bf-page .art-list .bf-more-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 24px; }
+.bf-page .art-list .bf-mini.art-card { position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--hair); background: var(--paper); transition: box-shadow .2s; }
+.bf-page .art-list .bf-mini.art-card:hover { box-shadow: 0 8px 20px rgba(7,28,70,.12); }
+.bf-page .art-list .bf-mini.art-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.bf-page .art-list .bf-mini.art-card img.fit-contain { object-fit: contain; }
+.bf-page .art-list .bf-mini.art-card > span { display: grid; gap: 6px; padding: 12px 14px 16px; }
+.bf-page .art-list .bf-mini.art-card small { font: 800 .7rem var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--red-text); }
+.bf-page .art-list .bf-mini.art-card b { font: 800 1.15rem/1.25 var(--font-head); color: var(--ink); }
+.bf-page .art-list .bf-mini.art-card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1100px) {
+  .bf-page .art-list .bf-more-list > .bf-mini.art-card:first-child { grid-column: span 2; }
+  .bf-page .art-list .bf-more-list > .bf-mini.art-card:first-child b { font-size: 1.7rem; }
+}
+.bf-page .art-sections { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); }
+/* Section and pillar pages use the full editorial width; pillar sections also get the card grid */
+.bf-page .bf-more.art-list { max-width: none; }
+.bf-page .pl-sec .bf-more-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px; }
+.bf-page .pl-sec .bf-mini.art-card { position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--hair); background: var(--paper); transition: box-shadow .2s; }
+.bf-page .pl-sec .bf-mini.art-card:hover { box-shadow: 0 8px 20px rgba(7,28,70,.12); }
+.bf-page .pl-sec .bf-mini.art-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.bf-page .pl-sec .bf-mini.art-card img.fit-contain { object-fit: contain; }
+.bf-page .pl-sec .bf-mini.art-card > span { display: grid; gap: 6px; padding: 12px 14px 16px; }
+.bf-page .pl-sec .bf-mini.art-card small { font: 800 .7rem var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--red-text); }
+.bf-page .pl-sec .bf-mini.art-card b { font: 800 1.1rem/1.25 var(--font-head); color: var(--ink); }
+.bf-page .pl-sec .bf-mini.art-card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+/* Pillar hubs: midnight navy band with a signature-yellow rule */
+.pl-mast { background: var(--navy-deep); border-bottom-color: var(--yellow); }
+.pl-mast h1 { font-weight: 800; }
+.pl-kicker { color: var(--yellow); }
+.pl-subnav a { border-color: rgba(255, 214, 0, .6); }
+.pl-subnav a:hover, .pl-subnav a:focus-visible { background: var(--yellow); color: var(--navy-ink); }
+.pl-head { border-top: 3px solid var(--navy-deep); }
+.pl-all { color: var(--royal); }
+:root[data-theme="dark"] .pl-all { color: #9DB8F5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-all { color: #9DB8F5; } }
+/* History & Heritage feature box: label darkened for contrast (7.1:1), and readable in dark mode */
+.pl-feature small { color: #6B4F12; }
+:root[data-theme="dark"] .pl-feature small { color: #E8C774; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-feature small { color: #E8C774; } }

@@ -63,12 +63,21 @@
   <div class="ut-bar">
     <div class="wrap ut-inner">
       <div class="ut-left">
-        <span class="ut-date" data-today>Wednesday, 2 December 2026</span>
+        <span class="ut-date" data-today>Thursday, 3 December 2026</span>
         <span class="ut-weather" data-weather-mini hidden></span>
       </div>
       <div class="ut-right">
         <a class="ut-link" href="/advertise.html">Advertise</a>
         <a class="ut-link" href="#sf-newsletter" data-newsletter-link>Newsletter</a>
+        <div class="ut-pop ut-find">
+          <button type="button" class="ut-icon" data-ut-toggle="ut-search" aria-expanded="false" aria-controls="ut-search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+          <form class="ut-panel mh-search ut-search" id="ut-search" data-ut-panel action="/index.html" method="get" role="search">
+            <label class="sr-only" for="mh-q">Search IMMA News</label>
+            <input id="mh-q" type="search" name="q" placeholder="Search IMMA News" autocomplete="off">
+            <button type="submit" class="ut-search-go">Search</button>
+          </form>
+        </div>
+        <button type="button" class="ut-icon ut-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
         <div class="ut-pop ut-acct">
           <button type="button" class="ut-icon" data-ut-toggle="ut-acct-menu" aria-expanded="false" aria-controls="ut-acct-menu" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
           <div class="ut-panel ut-acct-menu" id="ut-acct-menu" data-ut-panel>
@@ -82,18 +91,31 @@
             </ul>
           </div>
         </div>
-        <div class="ut-pop ut-find">
-          <button type="button" class="ut-icon" data-ut-toggle="ut-search" aria-expanded="false" aria-controls="ut-search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-          <form class="ut-panel mh-search ut-search" id="ut-search" data-ut-panel action="/index.html" method="get" role="search">
-            <label class="sr-only" for="mh-q">Search IMMA News</label>
-            <input id="mh-q" type="search" name="q" placeholder="Search IMMA News" autocomplete="off">
-            <button type="submit" class="ut-search-go">Search</button>
-          </form>
-        </div>
-        <button type="button" class="ut-icon ut-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       </div>
     </div>
   </div>
+  <header class="masthead" id="top">
+    <svg class="mh-africa" viewBox="0 0 240 260" aria-hidden="true" focusable="false"><defs><pattern id="mh-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="currentColor"/></pattern><clipPath id="mh-af"><path d="M92 6c16-6 36-3 50 5 11 6 15 18 26 23 10 4 24 1 32 10 6 7 1 18 7 25 9 10 26 12 27 27 1 14-13 21-21 31-10 12-11 30-21 42-9 11-25 15-34 26-7 9-7 23-17 27-10 4-21-3-27-12-7-10-6-23-10-34-5-12-16-21-18-33-2-11 4-23-1-33-6-9-19-9-27-16-11-9-21-23-20-38 1-14 13-24 22-35 7-9 15-18 28-25z"/><path d="M214 168c6 2 8 12 6 20-2 9-8 17-14 15-5-2-3-12-1-19 2-8 4-17 9-16z"/></clipPath></defs><rect width="240" height="260" fill="url(#mh-dots)" clip-path="url(#mh-af)"/></svg>
+    <div class="wrap mh-inner">
+      <div class="mh-left">
+        <button type="button" class="mh-menu" data-menu aria-expanded="false" aria-controls="site-drawer" aria-label="Open sections menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <p class="mh-motto">Rooted in Africa.<br>Connected to the World.</p>
+      </div>
+      <div class="mh-center">
+        <a class="mh-logo" href="/" aria-label="IMMA News home">
+          <img class="logo-light" src="/images/imma-news-masthead-bold.webp" alt="IMMA News" width="219" height="160">
+        </a>
+        <p class="mh-tagline mh-tagline--m">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
+      </div>
+      <div class="mh-right">
+        <p class="mh-tagline">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
+        <a class="mh-subscribe" href="#sf-newsletter" data-newsletter-link><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Subscribe</span></a>
+        <a class="mh-find" href="/index.html?q=" data-find aria-controls="mh-msearch" aria-expanded="false" role="button" aria-label="Search IMMA News"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      </div>
+    </div>
+    <form class="wrap mh-msearch" id="mh-msearch" action="/index.html" method="get" role="search" hidden><label class="sr-only" for="mh-mq">Search IMMA News</label><input id="mh-mq" type="search" name="q" placeholder="Search IMMA News" autocomplete="off"><button type="submit">Search</button></form>
+    <div class="wrap mh-strap"><p class="mh-motto mh-motto--m">Rooted in Africa.<br>Connected to the World.</p><a class="mh-subscribe mh-subscribe--m" href="#sf-newsletter" data-newsletter-link><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Subscribe</span></a></div>
+  </header>
   <div class="mk-bar" data-ut-markets hidden>
     <div class="wrap mk-inner">
       <span class="mk-title" id="mk-title">Markets</span>
@@ -104,50 +126,71 @@
       </div>
     </div>
   </div>
-  <header class="masthead" id="top">
-    <div class="wrap mh-inner">
-      <div class="mh-left">
-        <button type="button" class="mh-menu" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Sections menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Sections</span></button>
-        <p class="mh-motto">Rooted in Africa.<br>Connected to the World.</p>
+  <nav class="mh-nav nb" id="site-nav" aria-label="Main">
+    <ul class="wrap nb-list"><li><a class="nb-link" href="/" data-paths="/">Home</a></li><li class="nb-dd" data-dd data-paths="/news/kenya/ /news/kenya/ /news/nairobi/ /news/politics/"><a class="nb-link mh-dd-link" href="/news/kenya/">Kenya</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="nb-dd-1"><span class="sr-only">Kenya sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="mh-dd-panel" id="nb-dd-1"><li><a href="/news/kenya/">Kenya news</a></li><li><a href="/news/nairobi/">Nairobi</a></li><li><a href="/news/politics/">Politics</a></li></ul></li><li><a class="nb-link" href="/news/africa/" data-paths="/news/africa/">Africa</a></li><li><a class="nb-link" href="/news/world/" data-paths="/news/world/">World</a></li><li class="nb-dd" data-dd data-paths="/news/business/ /news/business/ /business-directory/"><a class="nb-link mh-dd-link" href="/news/business/">Business</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="nb-dd-4"><span class="sr-only">Business sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="mh-dd-panel" id="nb-dd-4"><li><a href="/news/business/">Business &amp; Economy</a></li><li><a href="/business-directory/">Business Directory</a></li></ul></li><li><a class="nb-link" href="/news/sports/" data-paths="/news/sports/">Sports</a></li><li class="nb-dd" data-dd data-paths="/lifestyle/ /lifestyle/ /news/living/ /news/style/ /news/health/ /news/travel/"><a class="nb-link mh-dd-link" href="/lifestyle/">Lifestyle</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="nb-dd-6"><span class="sr-only">Lifestyle sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="mh-dd-panel" id="nb-dd-6"><li><a href="/lifestyle/">All Lifestyle</a></li><li><a href="/news/living/">IMMA Living</a></li><li><a href="/news/style/">IMMA Style</a></li><li><a href="/news/health/">Health &amp; Wellness</a></li><li><a href="/news/travel/">Travel</a></li></ul></li><li class="nb-dd" data-dd data-paths="/education/ /education/ /education/scholarships/ /resources.html"><a class="nb-link mh-dd-link" href="/education/">Education</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="nb-dd-7"><span class="sr-only">Education sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="mh-dd-panel" id="nb-dd-7"><li><a href="/education/">All Education</a></li><li><a href="/education/scholarships/">Scholarships</a></li><li><a href="/resources.html">Resource Centre</a></li></ul></li><li class="nb-dd" data-dd data-paths="/history/ /history/ /history/today-in-history/ /history/before-they-became-famous/"><a class="nb-link mh-dd-link" href="/history/">History &amp; Heritage</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="nb-dd-8"><span class="sr-only">History &amp; Heritage sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="mh-dd-panel" id="nb-dd-8"><li><a href="/history/">History &amp; Heritage</a></li><li><a href="/history/today-in-history/">Today in History</a></li><li><a href="/history/before-they-became-famous/">Before They Became Famous</a></li></ul></li><li><a class="nb-link" href="/business-directory/" data-paths="/business-directory/">Business Directory</a></li></ul>
+  </nav>
+  <div class="dw" id="site-drawer" role="dialog" aria-modal="true" aria-label="Sections menu" hidden>
+    <div class="dw-scrim" data-dw-close></div>
+    <div class="dw-panel" tabindex="-1">
+      <div class="dw-head">
+        <a class="dw-logo" href="/" aria-label="IMMA News home"><img src="/images/imma-news-masthead-bold.webp" alt="IMMA News" width="219" height="160" loading="lazy" decoding="async"></a>
+        <button type="button" class="dw-x" data-dw-close aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <p class="dw-tagline">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
       </div>
-      <div class="mh-center">
-        <a class="mh-logo" href="/" aria-label="IMMA News home">
-          <img class="logo-light" src="/images/imma-news-masthead-bold.webp" alt="IMMA News" width="219" height="160">
-        </a>
-        <p class="mh-tagline">Inform<span>.</span> Inspire<span>.</span> Educate<span>.</span></p>
-      </div>
-      <div class="mh-right">
-        <a class="mh-subscribe" href="#sf-newsletter" data-newsletter-link>Subscribe</a>
-      </div>
+      <nav class="dw-nav" aria-label="Sections"><ul><li class="dw-item" data-paths="/">
+          <div class="dw-row"><a class="dw-link" href="/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a></div>
+          
+        </li><li class="dw-item" data-paths="/news/kenya/ /news/kenya/ /news/nairobi/ /news/politics/">
+          <div class="dw-row"><a class="dw-link" href="/news/kenya/"><svg class="ico ico-flag" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#000"/><rect y="5" width="24" height="6" fill="#fff"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="11" width="24" height="5" fill="#006600"/><path d="M12 2.5c1.6 1.6 1.6 9.4 0 11-1.6-1.6-1.6-9.4 0-11z" fill="#BB0000" stroke="#fff" stroke-width=".7"/></svg><span>Kenya</span></a><button type="button" class="dw-more" aria-expanded="false" aria-controls="dw-sub-1"><span class="sr-only">Kenya sections</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          <ul class="dw-sub" id="dw-sub-1" hidden><li><a href="/news/kenya/">Kenya news</a></li><li><a href="/news/nairobi/">Nairobi</a></li><li><a href="/news/politics/">Politics</a></li></ul>
+        </li><li class="dw-item" data-paths="/news/africa/">
+          <div class="dw-row"><a class="dw-link" href="/news/africa/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 2.8c1.5-.5 3.3-.2 4.7.5 1 .5 1.4 1.6 2.4 2 .9.4 2.2.1 2.9.9.5.6.1 1.6.6 2.2.8.9 2.3 1.1 2.4 2.4.1 1.2-1.2 1.9-1.9 2.8-.9 1.1-1 2.7-1.9 3.8-.8 1-2.2 1.3-3 2.3-.6.8-.6 2-1.5 2.4-.9.4-1.9-.3-2.4-1.1-.6-.9-.5-2.1-.9-3.1-.4-1.1-1.4-1.9-1.6-3-.2-1 .4-2.1-.1-3-.5-.8-1.7-.8-2.4-1.4-1-.8-1.9-2.1-1.8-3.4.1-1.3 1.2-2.2 2-3.2.6-.8 1.3-1.6 2.5-2z"/></svg><span>Africa</span></a></div>
+          
+        </li><li class="dw-item" data-paths="/news/world/">
+          <div class="dw-row"><a class="dw-link" href="/news/world/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>World</span></a></div>
+          
+        </li><li class="dw-item" data-paths="/news/business/ /news/business/ /business-directory/">
+          <div class="dw-row"><a class="dw-link" href="/news/business/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 17v-4M10 17v-7M14 17v-5M18 17V7"/><path d="m4 9 5-4 4 3 7-5"/></svg><span>Business</span></a><button type="button" class="dw-more" aria-expanded="false" aria-controls="dw-sub-4"><span class="sr-only">Business sections</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          <ul class="dw-sub" id="dw-sub-4" hidden><li><a href="/news/business/">Business &amp; Economy</a></li><li><a href="/business-directory/">Business Directory</a></li></ul>
+        </li><li class="dw-item" data-paths="/news/sports/">
+          <div class="dw-row"><a class="dw-link" href="/news/sports/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 7V3.2M16 10l3.6-1.2M14.5 14.5l2.2 3.2M9.5 14.5l-2.2 3.2M8 10 4.4 8.8"/></svg><span>Sports</span></a></div>
+          
+        </li><li class="dw-item" data-paths="/lifestyle/ /lifestyle/ /news/living/ /news/style/ /news/health/ /news/travel/">
+          <div class="dw-row"><a class="dw-link" href="/lifestyle/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c0 1.5-1 1.5-1 3M12 2.5c0 1.5-1 1.5-1 3"/></svg><span>Lifestyle</span></a><button type="button" class="dw-more" aria-expanded="false" aria-controls="dw-sub-6"><span class="sr-only">Lifestyle sections</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          <ul class="dw-sub" id="dw-sub-6" hidden><li><a href="/lifestyle/">All Lifestyle</a></li><li><a href="/news/living/">IMMA Living</a></li><li><a href="/news/style/">IMMA Style</a></li><li><a href="/news/health/">Health &amp; Wellness</a></li><li><a href="/news/travel/">Travel</a></li></ul>
+        </li><li class="dw-item" data-paths="/education/ /education/ /education/scholarships/ /resources.html">
+          <div class="dw-row"><a class="dw-link" href="/education/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg><span>Education</span></a><button type="button" class="dw-more" aria-expanded="false" aria-controls="dw-sub-7"><span class="sr-only">Education sections</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          <ul class="dw-sub" id="dw-sub-7" hidden><li><a href="/education/">All Education</a></li><li><a href="/education/scholarships/">Scholarships</a></li><li><a href="/resources.html">Resource Centre</a></li></ul>
+        </li><li class="dw-item" data-paths="/history/ /history/ /history/today-in-history/ /history/before-they-became-famous/">
+          <div class="dw-row"><a class="dw-link" href="/history/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M5 18V9M9.5 18V9M14.5 18V9M19 18V9"/><path d="M2.5 9 12 3l9.5 6z"/></svg><span>History &amp; Heritage</span></a><button type="button" class="dw-more" aria-expanded="false" aria-controls="dw-sub-8"><span class="sr-only">History &amp; Heritage sections</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          <ul class="dw-sub" id="dw-sub-8" hidden><li><a href="/history/">History &amp; Heritage</a></li><li><a href="/history/today-in-history/">Today in History</a></li><li><a href="/history/before-they-became-famous/">Before They Became Famous</a></li></ul>
+        </li><li class="dw-item" data-paths="/business-directory/">
+          <div class="dw-row"><a class="dw-link" href="/business-directory/"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg><span>Business Directory</span></a></div>
+          
+        </li></ul></nav>
+      <ul class="dw-links">
+        <li><a href="/advertise.html"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>Advertise with Us</a></li>
+        <li><a href="#sf-newsletter" data-newsletter-link data-dw-close><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Newsletter</a></li>
+        <li><a href="/resources.html#rc-notices"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h7"/></svg>Public Notices</a></li>
+        <li><a href="/about.html"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>About IMMA News</a></li>
+        <li><a href="/contact.html"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Contact Us</a></li>
+      </ul>
+      <div class="dw-social"><p class="dw-h">Follow us</p><ul><li><a href="https://wa.me/254785887830" target="_blank" rel="noopener" aria-label="IMMA News on WhatsApp"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 6.3 6 6.5l1.2-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a></li></ul></div>
+      <a class="dw-wx" href="https://open-meteo.com/" target="_blank" rel="noopener" data-wx-card hidden></a>
     </div>
-    <nav class="mh-nav" id="site-nav" aria-label="Main">
-      <ul class="wrap mh-top"><li><a href="/">Home</a></li><li class="mh-dd" data-dd data-paths="/news/ /news/world/ /news/africa/ /news/kenya/ /news/politics/ /news/business/ /news/sports/ /videos/ /around-the-web/">
-          <a class="mh-dd-link" href="/news/">News</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="mh-dd-news"><span class="sr-only">News sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="mh-dd-panel" id="mh-dd-news">
-            <p class="mh-dd-dek">Current affairs from Kenya and around the world, reported clearly for Kenyan readers.</p>
-            <ul class="mh-dd-list"><li><a href="/news/world/">World</a></li><li><a href="/news/africa/">Africa</a></li><li><a href="/news/kenya/">Kenya</a></li><li><a href="/news/politics/">Politics</a></li><li><a href="/news/business/">Business &amp; Economy</a></li><li><a href="/news/sports/">Sports</a></li></ul>
-            <ul class="mh-dd-extra"><li><a href="/videos/">Videos</a></li><li><a href="/around-the-web/">Around the Web</a></li></ul>
-            <a class="mh-dd-all" href="/news/">All News <span aria-hidden="true">→</span></a>
-          </div>
-        </li><li class="mh-dd" data-dd data-paths="/lifestyle/ /news/living/ /news/style/ /news/health/ /news/travel/">
-          <a class="mh-dd-link" href="/lifestyle/">Lifestyle</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="mh-dd-lifestyle"><span class="sr-only">Lifestyle sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="mh-dd-panel" id="mh-dd-lifestyle">
-            <p class="mh-dd-dek">Ideas for living well in Kenya: homes, style, health and travel, from IMMA Living and IMMA Style.</p>
-            <ul class="mh-dd-list"><li><a href="/news/living/">Homes &amp; Living</a></li><li><a href="/news/style/">Fashion &amp; Beauty</a></li><li><a href="/news/health/">Health &amp; Wellness</a></li><li><a href="/news/travel/">Travel</a></li></ul>
-            
-            <a class="mh-dd-all" href="/lifestyle/">All Lifestyle <span aria-hidden="true">→</span></a>
-          </div>
-        </li><li class="mh-dd" data-dd data-paths="/education/ /history/ /education/scholarships/ /history/today-in-history/ /history/before-they-became-famous/ /resources.html">
-          <a class="mh-dd-link" href="/education/">Education</a><button type="button" class="mh-dd-btn" aria-expanded="false" aria-controls="mh-dd-education"><span class="sr-only">Education sections</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="mh-dd-panel" id="mh-dd-education">
-            <p class="mh-dd-dek">Knowledge worth keeping: Kenyan and world history, remarkable lives and practical public information.</p>
-            <ul class="mh-dd-list"><li><a href="/history/">History &amp; Heritage</a></li><li><a href="/education/scholarships/">Scholarships</a></li><li><a href="/history/today-in-history/">Today in History</a></li><li><a href="/history/before-they-became-famous/">Before They Became Famous</a></li></ul>
-            <ul class="mh-dd-extra"><li><a href="/resources.html">Resource Centre</a></li></ul>
-            <a class="mh-dd-all" href="/education/">All Education <span aria-hidden="true">→</span></a>
-          </div>
-        </li><li><a href="/business-directory/">Business Directory</a></li></ul>
-    </nav>
-  </header>
+  </div>
+  <nav class="bnav" aria-label="Quick links">
+    <a href="/" data-bnav="home"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
+    <a href="/news/" data-bnav="latest"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><span>Latest</span></a>
+    <a href="/news/business/" data-bnav="business"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 17v-4M10 17v-7M14 17v-5M18 17V7"/><path d="m4 9 5-4 4 3 7-5"/></svg><span>Business</span></a>
+    <a href="/videos/" data-bnav="video"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>Video</span></a>
+    <button type="button" data-menu aria-expanded="false" aria-controls="site-drawer"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button>
+  </nav>
   <div class="pn-ticker" data-pn-ticker role="region" aria-label="Latest public notices" hidden></div>
   <script src="/notices-ticker.js" defer></script>
   <!-- SITE-HEADER:END -->
@@ -193,7 +236,7 @@
   <div class="sf-cta-copy"><p class="sf-eyebrow">Advertising &amp; partnerships</p><h2 id="sf-cta-h">Put Your Brand Where Kenya Reads.</h2><p>Discover advertising and partnership opportunities with IMMA News.</p></div>
   <div class="sf-cta-btns"><a class="sf-btn sf-btn-gold" href="/advertise.html">Advertise With Us</a><a class="sf-btn sf-btn-ghost" href="/advertise.html#packages">View Advertising Packages</a></div>
 </div></section>
-<footer class="sf" id="site-footer" data-site-footer data-cats="[&quot;Africa&quot;,&quot;Business&quot;,&quot;Health&quot;,&quot;History &amp; Heritage&quot;,&quot;IMMA Living&quot;,&quot;IMMA Style&quot;,&quot;International&quot;,&quot;Kenya&quot;,&quot;Nairobi&quot;,&quot;Politics&quot;,&quot;Scholarships&quot;,&quot;Sports&quot;,&quot;Travel&quot;]" style="--sf-bg:#1746C7;--sf-gold:#FFC928;--sf-text:#FFFFFF;--sf-muted:#E0E8FB;--sf-line:#4A6FD6">
+<footer class="sf" id="site-footer" data-site-footer data-cats="[&quot;Africa&quot;,&quot;Business&quot;,&quot;Health&quot;,&quot;History &amp; Heritage&quot;,&quot;IMMA Living&quot;,&quot;IMMA Style&quot;,&quot;International&quot;,&quot;Kenya&quot;,&quot;Nairobi&quot;,&quot;Politics&quot;,&quot;Scholarships&quot;,&quot;Sports&quot;,&quot;Travel&quot;]" style="--sf-bg:#071C46;--sf-gold:#FFD600;--sf-text:#FFFFFF;--sf-muted:#C9D4EA;--sf-line:#22345E">
 <section class="sf-news" aria-labelledby="sf-news-h"><div class="wrap sf-news-inner">
   <div class="sf-news-copy"><p class="sf-eyebrow">The IMMA News newsletter</p><h2 id="sf-news-h">Stay Informed. Stay Ahead.</h2><p>Kenya&#39;s news, insights and essential information, delivered to your inbox.</p></div>
   <form class="sf-news-form" data-newsletter novalidate>

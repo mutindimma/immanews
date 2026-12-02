@@ -1,7 +1,7 @@
 /* IMMA News — global footer. Colours come from CSS variables set on the footer
    (editable by administrators); the values below are the defaults. */
 .sf, .sf-cta, .sf-dialog {
-  --sf-bg: #09192E; --sf-gold: #EAB43F; --sf-text: #FFFFFF; --sf-muted: #B4C0D1; --sf-line: #364357;
+  --sf-bg: #071C46; --sf-gold: #FFD600; --sf-text: #FFFFFF; --sf-muted: #C9D4EA; --sf-line: #22345E;
   --sf-serif: var(--font-head);
 }
 .sf-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -29,8 +29,8 @@
 
 /* Buttons */
 .sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 6px; border: 1.5px solid transparent; font: 700 .95rem/1 var(--font-ui); cursor: pointer; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; text-decoration: none; }
-.sf-btn-gold { background: var(--sf-gold); color: #09192E; }
-.sf-btn-gold:hover { background: #f3c766; }
+.sf-btn-gold { background: var(--sf-gold); color: #071C46; }
+.sf-btn-gold:hover { background: #FFE24D; }
 .sf-btn-gold:disabled { opacity: .7; cursor: progress; }
 .sf-btn-ghost { background: transparent; color: var(--sf-text); border-color: currentColor; }
 .sf-btn-ghost-dark { background: transparent; color: inherit; border-color: var(--sf-line); }
@@ -214,18 +214,18 @@
 /* Secondary brand statement under the tagline */
 .sf-motto { margin: -4px 0 10px; font: italic 400 .95rem/1.4 var(--font-head, Georgia, serif); color: var(--sf-text); opacity: .85; }
 
-/* ---------- 2026 brand: royal-blue footer, white text, golden-yellow accents ---------- */
-.sf, .sf-cta, .sf-dialog { --sf-bg: #1746C7; --sf-gold: #FFC928; --sf-text: #FFFFFF; --sf-muted: #E0E8FB; --sf-line: #4A6FD6; }
-.sf-btn-gold { color: #14213D; }
-.sf-btn-gold:hover { background: #FFD95E; }
+/* ---------- 2027 brand: midnight-navy footer, white text, signature-yellow accents ---------- */
+.sf, .sf-cta, .sf-dialog { --sf-bg: #071C46; --sf-gold: #FFD600; --sf-text: #FFFFFF; --sf-muted: #C9D4EA; --sf-line: #22345E; }
+.sf-btn-gold { color: #071C46; }
+.sf-btn-gold:hover { background: #FFE24D; }
 .sf-news-row input { background: rgba(255, 255, 255, .12); }
 .sf-news-row input::placeholder { color: #D6E0FA; }
-.sf-cta .sf-eyebrow { color: #C81E2E; }
+.sf-cta .sf-eyebrow { color: #C2161C; }
 .sf-cta h2 { color: var(--ink, #171717); }
-.sf-cta .sf-btn-gold { background: var(--royal, #1746C7); color: #fff; }
-.sf-cta .sf-btn-gold:hover { background: #0F35A0; }
-.sf-cta .sf-btn-ghost { color: var(--royal, #1746C7); border-color: var(--royal, #1746C7); }
-.sf-cta .sf-btn-ghost:hover { background: var(--royal, #1746C7); color: #fff; }
+.sf-cta .sf-btn-gold { background: var(--royal, #003B99); color: #fff; }
+.sf-cta .sf-btn-gold:hover { background: #002A75; }
+.sf-cta .sf-btn-ghost { color: var(--royal, #003B99); border-color: var(--royal, #003B99); }
+.sf-cta .sf-btn-ghost:hover { background: var(--royal, #003B99); color: #fff; }
 .sf-motto { color: #fff; opacity: 1; }
 :root[data-theme="dark"] .sf-cta .sf-eyebrow { color: #FF8A93; }
 :root[data-theme="dark"] .sf-cta .sf-btn-ghost { color: #C9D7FA; border-color: #C9D7FA; }

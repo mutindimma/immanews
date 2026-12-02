@@ -111,7 +111,7 @@
       copyright: "© {year} IMMA Media. All rights reserved."
     },
     // 2026 brand: royal blue with golden-yellow accents ("gold" is the accent colour)
-    colors: { bg: "#1746C7", gold: "#FFC928", text: "#FFFFFF", muted: "#E0E8FB", line: "#4A6FD6" }
+    colors: { bg: "#071C46", gold: "#FFD600", text: "#FFFFFF", muted: "#C9D4EA", line: "#22345E" }
   };
 
   const SOCIAL = {

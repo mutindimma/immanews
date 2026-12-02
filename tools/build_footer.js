@@ -107,7 +107,7 @@ for (const file of pages(ROOT)) {
   if (!/src="\/?config\.js"/.test(html)) html = html.replace("</body>", `  <script src="/config.js"></script>\n</body>`);
   if (!/<script src="\/?footer\.js">/.test(html)) html = html.replace("</body>", `  <script src="/footer.js"></script>\n</body>`);
   // ---------- Shared masthead (header.js) ----------
-  const mast = `${HSTART}\n  <a class="skip-link" href="#main">Skip to main content</a>\n  ${H.render({ categories: NAV_CATEGORIES })}\n  <div class="pn-ticker" data-pn-ticker role="region" aria-label="Latest public notices" hidden></div>\n  <script src="/notices-ticker.js" defer></script>\n  ${HEND}`;   // the public-notices ticker is filled by notices-ticker.js (hidden when there are none)
+  const mast = `${HSTART}\n  <a class="skip-link" href="#main">Skip to main content</a>\n  ${H.render({ categories: NAV_CATEGORIES, contact: F.DEFAULTS.contact })}\n  <div class="pn-ticker" data-pn-ticker role="region" aria-label="Latest public notices" hidden></div>\n  <script src="/notices-ticker.js" defer></script>\n  ${HEND}`;   // the public-notices ticker is filled by notices-ticker.js (hidden when there are none)
   if (html.includes(HSTART)) {
     const a = html.indexOf(HSTART), b = html.indexOf(HEND, a) + HEND.length;
     html = html.slice(0, a) + mast + html.slice(b);

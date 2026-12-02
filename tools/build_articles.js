@@ -66,6 +66,7 @@ const longDate = (d) => new Date(d.slice(0, 10) + "T12:00:00Z").toLocaleDateStri
 const iso = (d) => d;
 const when = (d) => new Date(d.length === 10 ? d + "T00:00:00+03:00" : d).getTime();
 const plain = (md) => String(md).replace(/<[^>]+>/g, " ").replace(/[#*_`|>\[\]()-]+/g, " ").replace(/\s+/g, " ").trim();
+const F_DEFAULTS = require(path.join(ROOT, "footer.js")).DEFAULTS;   // contact and social accounts
 const words = (s) => plain(s.body || "").split(" ").filter(Boolean).length;
 const sectionName = (cat) => T.label(cat);
 
@@ -1050,10 +1051,13 @@ const homeData = {
   stories: stories.map((s) => ({ key: storyKey(s), title: s.title, url: U.storyPath(s), date: s.date, category: s.category, summary: s.summary,
     image: s.image || "", thumb: U.resizable(s.image) ? img(s.image, 264, 176) : (s.image || ""), caption: s.caption || "", featured: !!s.featured,
     type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined, imageFit: s.imageFit || undefined, eduFeature: s.eduFeature || undefined,
-    subcategory: s.category === "IMMA Style" ? s.subcategory : undefined, edition: s.category === "IMMA Style" ? s.edition : undefined })),
+    subcategory: s.category === "IMMA Style" ? s.subcategory : undefined, edition: s.category === "IMMA Style" ? s.edition : undefined,
+    author: author(s).name, mins: Math.max(1, Math.round(words(s) / 220)), published: s.published || undefined })),
   series: SERIES.map((s) => ({ key: storyKey(s), title: s.title, url: s.url, date: s.date, summary: s.summary, image: s.image, edition: s.edition, series: true })),
   history: TIH.latest ? { edition_date: TIH.latest.edition_date, edition_no: TIH.latest.edition_no, slug: TIH.latest.slug, title: TIH.latest.title, dek: TIH.latest.dek, sections: TIH.latest.sections } : null,
-  resources
+  resources,
+  // Stay Connected: only accounts that are actually configured (footer.js)
+  social: Object.assign({ whatsapp: F_DEFAULTS.contact.whatsapp }, F_DEFAULTS.social)
 };
 const home = HOME.render(homeData, {});
 {
