@@ -7,11 +7,12 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
 - [Scholarships](https://immanews.com/education/scholarships/)
+- [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
+- [World](https://immanews.com/news/world/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Kenya](https://immanews.com/news/kenya/)
-- [World](https://immanews.com/news/world/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Travel](https://immanews.com/news/travel/)
@@ -22,6 +23,9 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Latest stories
 - [Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About](https://immanews.com/education/scholarships/study-abroad-2027-scholarships-kenyan-students/): Ten major scholarships for Kenyan students in 2027, from Commonwealth and Chevening to DAAD and Erasmus Mundus, with deadlines and official links.
+- [Jose Chameleone: The Voice That United East Africa](https://immanews.com/news/africa/jose-chameleone-dies-voice-that-united-east-africa/): Ugandan music icon Jose Chameleone has died aged 47. We remember the career that took him from Kampala to Nairobi and across East Africa.
+- [Warren Buffett: The Man Who Taught the World the Value of Patience](https://immanews.com/news/business/warren-buffett-dies-value-of-patience/): Warren Buffett, who built Berkshire Hathaway on patience and long-term thinking, has died aged 96. His life, legacy and lessons for entrepreneurs.
+- [Sir Michael Caine: From Working-Class London to Hollywood Immortality](https://immanews.com/news/world/michael-caine-dies-working-class-london-to-hollywood/): Sir Michael Caine, two-time Oscar winner and star of Zulu, Alfie, The Italian Job and the Batman films, has died aged 93. We look back on his career.
 - [The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?](https://immanews.com/news/business/real-cost-of-christmas-kenya-2026-family-budgets/): Plan Christmas in Kenya with practical KSh 10,000, 30,000 and 60,000 festive budgets, food costs and travel tips.
 - [The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels](https://immanews.com/news/style/quiet-luxury-wardrobe-kenya/): Discover how to build an elegant wardrobe without designer prices, with timeless fashion, flattering silhouettes and practical styling advice for Kenyan women.
 - [The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices](https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/): As living costs rise in Kenya, discover how families can celebrate a meaningful Christmas without entering January in financial distress.
@@ -38,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [7 High-Protein, High-Fibre Kenyan Meals for Healthy Weight Management](https://immanews.com/news/health/high-protein-high-fibre-kenyan-meals/): Seven affordable Kenyan recipes rich in protein and fibre to keep you full, with ingredients, methods and estimated nutrition per serving.
 - [How to Apply for a Kenyan Passport in 2026: Fees, Requirements and Step-by-Step Guide](https://immanews.com/news/travel/kenyan-passport-application-guide-2026/): Kenyan passport requirements, fees, eCitizen application steps, biometric capture at an immigration centre and collection, explained for 2026.
 - [Opposition Quits IEBC Talks, Saying 2027 Reform Concerns Were Ignored](https://immanews.com/news/politics/opposition-quits-iebc-talks-2027-reforms/): Rigathi Gachagua and other opposition figures left an IEBC consultative session, saying their concerns were left off the agenda. President Ruto hit back.
-- [Nine Killed in Two Nairobi Construction Collapses in Two Days](https://immanews.com/news/nairobi/nairobi-building-collapses-nine-killed/): An unfinished eight-storey block near the SGR terminus collapsed, killing six. A day later a wall at a Riverside site fell, killing at least three.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)

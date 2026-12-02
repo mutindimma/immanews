@@ -94,5 +94,32 @@
       "Careers and skills"
     ],
     "sameAs": []
+  },
+  "features-desk": {
+    "type": "Organization",
+    "published": true,
+    "name": "IMMA News Special Features Desk",
+    "jobTitle": "Special features, Nairobi",
+    "bio": "The IMMA News Special Features Desk produces longer profiles, tributes and retrospectives from our Nairobi newsroom. Facts are checked against named sources before publication, sources are listed at the end of every story, and errors are corrected openly.",
+    "knowsAbout": [
+      "Profiles",
+      "Tributes and obituaries",
+      "East African culture",
+      "Music"
+    ],
+    "sameAs": []
+  },
+  "world-desk": {
+    "type": "Organization",
+    "published": true,
+    "name": "IMMA News World & Culture Desk",
+    "jobTitle": "World and culture, Nairobi",
+    "bio": "The IMMA News World & Culture Desk covers international news, film, arts and culture from our Nairobi newsroom. Facts are checked against named sources before publication, sources are listed at the end of every story, and errors are corrected openly.",
+    "knowsAbout": [
+      "International news",
+      "Film",
+      "Arts and culture"
+    ],
+    "sameAs": []
   }
 }
