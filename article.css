@@ -328,3 +328,8 @@ html.text-xl .tih-prose, html.text-xl .tih-event-body { font-size: 1.4375rem; }
 .bc-note { margin: 0; font: 400 .88rem/1.5 var(--font-ui); color: var(--bf-ink-soft); }
 @media (max-width: 599px) { .art-calc { padding: 16px 14px; } .bc-table td input { width: 7.5em; } .bc-btn--ghost { width: 100%; } }
 @media print { .art-calc { display: none; } }
+/* Campaign graphics (portrait infographics) in the reading column: smaller than photographs so the text leads */
+.art-graphic { margin: 1.8em auto; }
+.lv-figure--portrait.art-graphic img { max-width: 440px; }
+.art-graphic figcaption { max-width: 440px; margin-left: auto; margin-right: auto; }
+@media (max-width: 599px) { .lv-figure--portrait.art-graphic img, .art-graphic figcaption { max-width: 100%; } }

@@ -81,6 +81,8 @@ p { margin: 0 0 1em; }
 .tag { display: inline-block; font: 700 .68rem/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border: 1px solid currentColor; color: var(--muted); vertical-align: middle; }
 .tag--analysis { color: #2D5C8F; } .tag--opinion { color: #8A3B2E; } .tag--sponsored { color: #7A5600; background: #FFF6DF; border-color: #E9D29A; }
 .tag--guide { color: #2E6B4F; } .tag--ai { color: #6A4C93; } .tag--breaking { color: #fff; background: #B3261E; border-color: #B3261E; }
+:root[data-theme="dark"] .tag--ai { color: #C9B3EA; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag--ai { color: #C9B3EA; } }
 :root[data-theme="dark"] .tag--sponsored { background: transparent; color: #E9C877; }
 
 /* Buttons */
@@ -596,3 +598,5 @@ body.home .sf-news { display: none; }
 .pn-ticker :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 :root[data-theme="dark"] .pn-track b { color: #FF9EA1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pn-track b { color: #FF9EA1; } }
+/* Banners with words in them are shown whole, never cropped (story imageFit: "contain") */
+img.fit-contain { object-fit: contain !important; background: #14213D; }

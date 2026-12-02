@@ -373,3 +373,4 @@ body.home .hp-countdown--desk .kicker { font-size: .68rem; letter-spacing: .12em
 body.home .hp-countdown--desk .hp-countdown-n { margin: 8px 0 4px; }
 body.home .hp-countdown--desk b { font-size: 2rem; }
 body.home .hp-countdown--desk p:last-child { margin: 0; font-size: .78rem; line-height: 1.45; }
+.hp-pic--contain { background: #14213D; } .hp-pic--contain img { object-fit: contain; }

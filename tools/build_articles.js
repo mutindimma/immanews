@@ -74,7 +74,8 @@ const img = U.imageUrl;
 function imageSet(s) {
   if (!s.image || /placeholder/.test(s.image)) return { src: SITE + "/images/og-image.png", w: 1200, h: 630, list: [SITE + "/images/og-image.png"], resizable: false };
   // Local photo sets have their own shape, so no cropped sizes are claimed for them
-  if (U.isLocalSet(s.image)) return { src: abs(img(s.image, 1600)), w: null, h: null, list: [abs(img(s.image, 1600))], resizable: false };
+  // (imageSize: [width, height] states the real shape of a local set, e.g. a 1200 x 630 campaign banner)
+  if (U.isLocalSet(s.image)) return { src: abs(img(s.image, 1600)), w: s.imageSize ? s.imageSize[0] : null, h: s.imageSize ? s.imageSize[1] : null, list: [abs(img(s.image, 1600))], resizable: false };
   const resizable = U.resizable(s.image);
   if (!resizable) return { src: abs(s.image), w: null, h: null, list: [abs(s.image)], resizable };
   return { src: img(s.image, 1600, 900), w: 1600, h: 900, list: [img(s.image, 1600, 900), img(s.image, 1600, 1200), img(s.image, 1200, 1200)], resizable };
@@ -201,7 +202,7 @@ const ORG = {
   logo: { "@type": "ImageObject", "@id": SITE + "/#logo", url: SITE + "/images/imma-news-logo.png", width: 632, height: 462, caption: "IMMA News" },
   image: { "@id": SITE + "/#logo" },
   description: "IMMA News is a Kenyan digital publication based in Nairobi, covering Kenyan current affairs, public health, food and nutrition, and the public services Kenyans use every day.",
-  slogan: "Inform. Inspire. Empower.",
+  slogan: "Inform. Inspire. Educate.",
   address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressRegion: "Nairobi County", addressCountry: "KE" },
   areaServed: { "@type": "Country", name: "Kenya" },
   knowsLanguage: "en-KE",
@@ -350,11 +351,15 @@ const SCRIPTS = (inlineJs = "") => `
 
 function card(s, { eager = false } = {}) {
   const has = s.image && !/placeholder/.test(s.image);
-  const src = has ? (U.resizable(s.image) ? img(s.image, 480, 300) : local(s.image)) : "/images/placeholder.svg";
-  const srcset = has && U.resizable(s.image) ? ` srcset="${esc(img(s.image, 480, 300))} 480w, ${esc(img(s.image, 800, 500))} 800w" sizes="(max-width: 700px) 40vw, 260px"` : "";
+  const localSet = has && U.isLocalSet(s.image);
+  const src = has ? (U.resizable(s.image) ? img(s.image, 480, 300) : localSet ? img(s.image, 480) : local(s.image)) : "/images/placeholder.svg";
+  const srcset = has && U.resizable(s.image) ? ` srcset="${esc(img(s.image, 480, 300))} 480w, ${esc(img(s.image, 800, 500))} 800w" sizes="(max-width: 700px) 40vw, 260px"`
+    : localSet ? ` srcset="${esc(img(s.image, 480))} 480w, ${esc(img(s.image, 800))} 800w" sizes="(max-width: 700px) 40vw, 260px"` : "";
+  // Banners with words in them are shown whole (imageFit: "contain"), never cropped
+  const fit = s.imageFit === "contain" ? ' class="fit-contain"' : "";
   return `
           <a class="bf-mini art-card" href="${esc(U.storyPath(s))}">
-            <img src="${esc(src)}"${srcset} alt="" width="480" height="300" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+            <img src="${esc(src)}"${srcset}${fit} alt="" width="480" height="300" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
             <span><small>${esc(sectionName(s.category))} · <time datetime="${esc(s.date)}">${esc(longDate(s.date))}</time></small><b>${esc(s.title)}</b></span>
           </a>`;
 }
@@ -432,14 +437,14 @@ function dirWidget(s) {
 // A photograph: { image, alt, caption, credit, source, licence, licenceUrl, portrait }
 function creditLine(ph) {
   if (!ph || !ph.credit) return "";
-  return `<span class="bf-credit">Photo: ${esc(ph.credit)}${ph.source ? `, <a href="${esc(ph.source)}" target="_blank" rel="noopener">original</a>` : ""}${ph.licence ? `. Licence: ${ph.licenceUrl ? `<a href="${esc(ph.licenceUrl)}" target="_blank" rel="noopener license">${esc(ph.licence)}</a>` : esc(ph.licence)}` : ""}.</span>`;
+  return `<span class="bf-credit">${esc(ph.creditLabel || "Photo")}: ${esc(ph.credit)}${ph.source ? `, <a href="${esc(ph.source)}" target="_blank" rel="noopener">original</a>` : ""}${ph.licence ? `. Licence: ${ph.licenceUrl ? `<a href="${esc(ph.licenceUrl)}" target="_blank" rel="noopener license">${esc(ph.licence)}</a>` : esc(ph.licence)}` : ""}.</span>`;
 }
 function photoFigure(ph) {
   if (!ph || !ph.image) return "";
   const src = U.resizable(ph.image) ? img(ph.image, 1200) : local(ph.image);
   const set = U.isLocalSet(ph.image) ? ` srcset="${[480, 800, 1200, 1600].map((w) => esc(img(ph.image, w)) + " " + w + "w").join(", ")}" sizes="(max-width: 860px) 100vw, 760px"` : "";
-  return `<figure class="bf-figure lv-figure${ph.portrait ? " lv-figure--portrait" : ""}">
-        <img src="${esc(src)}"${set} alt="${esc(ph.alt || "")}" loading="lazy" decoding="async">
+  return `<figure class="bf-figure lv-figure${ph.portrait ? " lv-figure--portrait" : ""}${ph.graphic ? " art-graphic" : ""}">
+        <img src="${esc(src)}"${set} alt="${esc(ph.alt || "")}"${ph.size ? ` width="${ph.size[0]}" height="${ph.size[1]}"` : ""} loading="lazy" decoding="async">
         <figcaption>${ph.caption ? `<span class="bf-cap">${esc(ph.caption)}</span>` : ""}${creditLine(ph)}</figcaption>
       </figure>`;
 }
@@ -580,7 +585,7 @@ function storyPage(s) {
       </header>
 
       ${s.coverStyle === "type" ? styleCover(s) : `<figure class="bf-figure art-hero">
-        <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 760px) 100vw, 720px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""} fetchpriority="high" decoding="async">
+        <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 760px) 100vw, 720px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}${s.imageSize ? ` style="aspect-ratio:${s.imageSize[0]} / ${s.imageSize[1]}"` : ""} fetchpriority="high" decoding="async">
         ${s.caption || aiImage || s.imageCredit ? `<figcaption><span class="bf-cap">${aiImage && !/AI-generated|AI generated/i.test(s.caption || "") ? "AI-generated illustration. " : ""}${esc(s.caption || "")}</span>${creditLine(s.imageCredit)}</figcaption>` : ""}
       </figure>`}
 ${toc}
@@ -1006,7 +1011,7 @@ try {
 const homeData = {
   stories: stories.map((s) => ({ key: storyKey(s), title: s.title, url: U.storyPath(s), date: s.date, category: s.category, summary: s.summary,
     image: s.image || "", thumb: U.resizable(s.image) ? img(s.image, 264, 176) : (s.image || ""), caption: s.caption || "", featured: !!s.featured,
-    type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined,
+    type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined, imageFit: s.imageFit || undefined,
     subcategory: s.category === "IMMA Style" ? s.subcategory : undefined, edition: s.category === "IMMA Style" ? s.edition : undefined })),
   series: SERIES.map((s) => ({ key: storyKey(s), title: s.title, url: s.url, date: s.date, summary: s.summary, image: s.image, edition: s.edition, series: true })),
   history: TIH.latest ? { edition_date: TIH.latest.edition_date, edition_no: TIH.latest.edition_no, slug: TIH.latest.slug, title: TIH.latest.title, dek: TIH.latest.dek, sections: TIH.latest.sections } : null,

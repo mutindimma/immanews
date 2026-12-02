@@ -240,6 +240,8 @@ p { margin: 0 0 1em; }
 .tag { display: inline-block; font: 700 .68rem/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border: 1px solid currentColor; color: var(--muted); vertical-align: middle; }
 .tag--analysis { color: #2D5C8F; } .tag--opinion { color: #8A3B2E; } .tag--sponsored { color: #7A5600; background: #FFF6DF; border-color: #E9D29A; }
 .tag--guide { color: #2E6B4F; } .tag--ai { color: #6A4C93; } .tag--breaking { color: #fff; background: #B3261E; border-color: #B3261E; }
+:root[data-theme="dark"] .tag--ai { color: #C9B3EA; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag--ai { color: #C9B3EA; } }
 :root[data-theme="dark"] .tag--sponsored { background: transparent; color: #E9C877; }
 .btn, .pill, .form button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border: 1px solid var(--navy); border-radius: var(--radius); background: var(--navy); color: #fff !important; font: 600 var(--fs-sm)/1.2 var(--font-ui); letter-spacing: .02em; cursor: pointer; text-decoration: none; }
 .btn:hover, .pill:hover, .form button:hover { background: var(--navy-2); }
@@ -660,6 +662,7 @@ body.home .sf-news { display: none; }
 .pn-ticker :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 :root[data-theme="dark"] .pn-track b { color: #FF9EA1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pn-track b { color: #FF9EA1; } }
+img.fit-contain { object-fit: contain !important; background: #14213D; }
 .ad-slot { --ad-w: 728; --ad-h: 90; width: 100%; margin: 18px auto; text-align: center; }
 .ad-slot[hidden] { display: none !important; }
 .ad-label { display: block; font: 600 .66rem/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; text-align: center; }
@@ -1497,3 +1500,4 @@ body.home .hp-countdown--desk .kicker { font-size: .68rem; letter-spacing: .12em
 body.home .hp-countdown--desk .hp-countdown-n { margin: 8px 0 4px; }
 body.home .hp-countdown--desk b { font-size: 2rem; }
 body.home .hp-countdown--desk p:last-child { margin: 0; font-size: .78rem; line-height: 1.45; }
+.hp-pic--contain { background: #14213D; } .hp-pic--contain img { object-fit: contain; }

@@ -85,9 +85,11 @@
   function picture(s, cls, w, h, widths, sizes, o = {}) {
     if (!s.image) return "";
     const r = h / w;
-    const one = (x) => (U && U.resizable(s.image) ? U.imageUrl(s.image, x, Math.round(x * r)) : s.image);
-    const set = U && U.resizable(s.image) ? [...new Set(widths.map((x) => one(x) + " " + x + "w"))] : [];
-    return `<div class="hp-pic ${cls}"><img src="${esc(one(w))}"${set.length > 1 ? ` srcset="${esc(set.join(", "))}" sizes="${sizes}"` : ""} alt="${esc(altOf(s))}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>`;
+    const localSet = U && U.isLocalSet && U.isLocalSet(s.image);
+    const one = (x) => (U && U.resizable(s.image) ? U.imageUrl(s.image, x, Math.round(x * r)) : localSet ? U.imageUrl(s.image, x <= 480 ? 480 : x <= 800 ? 800 : 1200) : s.image);
+    const set = (U && U.resizable(s.image)) || localSet ? [...new Set(widths.map((x) => one(x) + " " + (localSet ? (x <= 480 ? 480 : x <= 800 ? 800 : 1200) : x) + "w"))] : [];
+    // Banners with words in them are shown whole (imageFit: "contain"), never cropped
+    return `<div class="hp-pic ${cls}${s.imageFit === "contain" ? " hp-pic--contain" : ""}"><img src="${esc(one(w))}"${set.length > 1 ? ` srcset="${esc(set.join(", "))}" sizes="${sizes}"` : ""} alt="${esc(altOf(s))}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>`;
   }
   const meta = (s) => `<p class="hp-meta"><time datetime="${esc(s.date)}">${esc(shortDate(s.date))}</time></p>`;
 

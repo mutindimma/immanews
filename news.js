@@ -35,12 +35,45 @@ const NEWS = [
   keywords: ["Christmas 2026", "Kenya Economy", "Cost of Living", "Household Budgeting", "Personal Finance", "KNBS", "Christmas in Kenya"],
   date: "2026-12-02",
   format: "markdown",
-  image: "/images/stories/christmas-dining-table-1600.webp",
-  imageAlt: "Christmas dining table with festive decorations",
-  caption: "A festive Christmas dining table. Illustrative photograph.",
-  imageCredit: { credit: "Eugenia Pan'kiv", source: "https://unsplash.com/photos/festive-dining-table-with-christmas-tree-_RLj8o-xA4M", licence: "Unsplash License", licenceUrl: "https://unsplash.com/license" },
+  image: "/images/stories/christmas-cost-kenya-banner-1600.webp",
+  imageSize: [1200, 630],
+  imageFit: "contain",
+  imageAi: true,
+  imageAlt: "Banner reading 'The Real Cost of Christmas in Kenya: three practical family budgets for 2026', beside wrapped gifts, a Christmas budget notebook and a cushion in the colours of the Kenyan flag",
+  caption: "AI-generated illustration. The Real Cost of Christmas in Kenya: three practical family budgets for 2026.",
+  imageCredit: { creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)" },
   summary: "With rising food and transport costs, Kenyan households are preparing for a more expensive festive season. Here is how families can celebrate meaningfully while protecting their January finances.",
   photos: {
+    comparison: {
+      image: "/images/stories/christmas-budget-comparison-1600.webp", size: [1080, 1350], portrait: true, graphic: true,
+      alt: "Table titled 'How much should you budget for Christmas 2026?' comparing modest, mid-range and extended-family budgets: groceries and vegetables 2,500, 5,000 and 10,500; meat and poultry 2,500, 6,500 and 15,000; drinks and treats 1,200, 3,000 and 6,500; transport 800, 6,500 and 16,000; gifts, clothing and decorations 2,000, 5,500 and 7,000; outings and contingency 1,000, 3,500 and 5,000; totals KSh 10,000, 30,000 and 60,000.",
+      caption: "The three illustrative budgets at a glance. AI-generated illustration; the figures are the same as in the table below.",
+      creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)"
+    },
+    k10: {
+      image: "/images/stories/christmas-budget-ksh-10000-1600.webp", size: [1080, 1350], portrait: true, graphic: true,
+      alt: "Graphic titled 'The KSh 10,000 Christmas' listing groceries KSh 2,500, meat and poultry KSh 2,500, drinks and treats KSh 1,200, transport KSh 800, gifts, clothing and decor KSh 2,000, and outings and contingency KSh 1,000, beside a teddy bear in a Santa hat.",
+      caption: "The KSh 10,000 Christmas. AI-generated illustration; figures are illustrative.",
+      creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)"
+    },
+    k30: {
+      image: "/images/stories/christmas-budget-ksh-30000-1600.webp", size: [1080, 1350], portrait: true, graphic: true,
+      alt: "Graphic titled 'The KSh 30,000 Christmas' listing groceries KSh 5,000, meat and poultry KSh 6,500, drinks and treats KSh 3,000, transport KSh 6,500, gifts, clothing and decor KSh 5,500, and outings and contingency KSh 3,500, beside a teddy bear in a red gift bag.",
+      caption: "The KSh 30,000 Christmas. AI-generated illustration; figures are illustrative.",
+      creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)"
+    },
+    k60: {
+      image: "/images/stories/christmas-budget-ksh-60000-1600.webp", size: [1080, 1350], portrait: true, graphic: true,
+      alt: "Graphic titled 'The KSh 60,000 Christmas' listing groceries KSh 10,500, meat and poultry KSh 15,000, drinks and treats KSh 6,500, transport KSh 16,000, gifts, clothing and decor KSh 7,000, and outings and contingency KSh 5,000, beside a teddy bear on a wrapped gift.",
+      caption: "The KSh 60,000 Christmas. AI-generated illustration; figures are illustrative.",
+      creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)"
+    },
+    tips: {
+      image: "/images/stories/christmas-debt-tips-1600.webp", size: [1080, 1350], portrait: true, graphic: true,
+      alt: "Graphic titled '3 ways to avoid Christmas debt': 1, set a total spending limit before shopping; 2, prioritise essentials and agree gift limits with family; 3, avoid borrowing for non-essential celebrations.",
+      caption: "Three of the steps above, in brief. AI-generated illustration; general guidance, not personal financial advice.",
+      creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)"
+    },
     vendor: {
       image: "/images/stories/nairobi-produce-vendor-1600.webp",
       alt: "Woman selling fresh produce in Nairobi",
@@ -110,6 +143,8 @@ There is no universal figure for the cost of Christmas. Household size, travel d
 
 The following three illustrative budgets offer practical starting points for families with different spending limits.
 
+[[photo:comparison]]
+
 | Expense | KSh 10,000 | KSh 30,000 | KSh 60,000 |
 |---|---:|---:|---:|
 | Groceries and vegetables | 2,500 | 5,000 | 10,500 |
@@ -130,11 +165,15 @@ Suitable as a starting point for a family of four celebrating at home, this budg
 
 Keeping decorations simple, preparing food at home and avoiding long-distance travel can help stretch the allocation.
 
+[[photo:k10]]
+
 ### The KSh 30,000 Christmas
 
 A family of five might use this budget for a larger festive menu, gifts for children, a family outing or a short journey outside Nairobi.
 
 The transport allocation should be adjusted according to the actual destination and number of passengers.
+
+[[photo:k30]]
 
 ### The KSh 60,000 Christmas
 
@@ -143,6 +182,8 @@ This budget provides a framework for a household hosting approximately 12 to 15 
 It allows for larger quantities of food, drinks, additional household expenses and travel for a core family of four. It does not cover transport for every guest.
 
 Agreeing on shared contributions before the gathering can reduce the financial burden on the host.
+
+[[photo:k60]]
 
 ## Remember January before spending in December
 
@@ -165,6 +206,8 @@ Money reserved for essential January expenditure should remain in an accessible 
 **4. Share the cost of hosting.** Relatives can contribute ingredients, drinks, desserts or other items rather than leaving every expense to one household.
 
 **5. Avoid expensive short-term borrowing.** Where possible, adjust festive plans to available income rather than taking out costly loans to finance a celebration.
+
+[[photo:tips]]
 
 ## A meaningful Christmas does not require excessive spending
 
@@ -192,7 +235,7 @@ A carefully planned festive budget can make room for those experiences while pro
     start: 1,
     note: "These are illustrative festive budgets. They exclude routine household expenses and January school fees."
   },
-  editorialNote: "Food prices are national averages published by KNBS, not individual shop prices. The three budgets are illustrative allocations prepared by IMMA News, not survey results. Photographs are illustrative; the vendor photograph was resized and converted to WebP by IMMA News, and that version is shared under the same CC BY-SA 4.0 licence."
+  editorialNote: "Food prices are national averages published by KNBS, not individual shop prices. The three budgets are illustrative allocations prepared by IMMA News, not survey results. The featured image and budget graphics are AI-generated illustrations (created with ChatGPT and designed in Canva by IMMA News); they do not show real people, products or prices. The vendor photograph is a real photograph, resized and converted to WebP by IMMA News, and that version is shared under the same CC BY-SA 4.0 licence."
 },
   {
   title: "The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels",
