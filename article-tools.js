@@ -57,6 +57,41 @@
     f.focus();
   }));
 
+  // Deadlines: notices and phrases switch to their "closed" wording once the stated time has passed
+  // (the build does the same whenever the site is rebuilt, so readers without JavaScript catch up too)
+  const closeAll = () => {
+    const now = Date.now();
+    let next = Infinity;
+    document.querySelectorAll("[data-until]").forEach((el) => {
+      const t = Date.parse(el.dataset.until);
+      if (!t) return;
+      if (now < t) { next = Math.min(next, t); return; }
+      el.removeAttribute("data-until");
+      if (el.classList.contains("art-deadline")) {
+        el.classList.add("is-closed");
+        const st = el.querySelector("[data-deadline-status]"), tx = el.querySelector("[data-deadline-text]");
+        if (st) st.textContent = el.dataset.afterStatus || "Applications closed";
+        if (tx) tx.textContent = el.dataset.after || "";
+      } else el.textContent = el.dataset.after || "";
+    });
+    if (next - now < 864e5) setTimeout(closeAll, next - now + 1000);   // a page left open past the deadline
+  };
+  closeAll();
+
+  // Checklists: ticks are remembered on this device only
+  document.querySelectorAll("[data-checklist]").forEach((list) => {
+    const key = "imma_ck_" + location.pathname + "_" + list.dataset.checklist;
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    list.querySelectorAll("input[data-ck]").forEach((box) => {
+      box.checked = saved.includes(Number(box.dataset.ck));
+      box.addEventListener("change", () => {
+        const on = [...list.querySelectorAll("input[data-ck]:checked")].map((b) => Number(b.dataset.ck));
+        try { localStorage.setItem(key, JSON.stringify(on)); } catch (e) {}
+      });
+    });
+  });
+
   // Print
   const pr = document.querySelector("[data-print]");
   if (pr) pr.addEventListener("click", () => print());

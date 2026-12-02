@@ -79,5 +79,20 @@
       "Fuel prices"
     ],
     "sameAs": []
+  },
+  "education-desk": {
+    "type": "Organization",
+    "published": true,
+    "name": "IMMA News Education Desk",
+    "jobTitle": "IMMA Education, Nairobi",
+    "bio": "The IMMA News Education Desk covers schools, universities, scholarships and learning opportunities for Kenyan students from our Nairobi newsroom. Deadlines and eligibility details are checked against the official provider before publication, sources are listed at the end of every story, and errors are corrected openly.",
+    "knowsAbout": [
+      "Scholarships",
+      "Study abroad",
+      "Higher education",
+      "Schools and universities",
+      "Careers and skills"
+    ],
+    "sameAs": []
   }
 }

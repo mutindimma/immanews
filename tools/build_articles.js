@@ -105,7 +105,20 @@ function inline(t) {
 //   [[gallery:a,b,c]]            photos from the article's "photos" list, as a gallery
 const BOXES = { takeaways: "Key takeaways", explainer: "Explainer", timeline: "Timeline", recipe: "Recipe", faq: "Frequently asked questions", note: "Note" };
 function components(src) {
-  return String(src).replace(/\r/g, "").replace(/^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, kind, title, inner) => {
+  return String(src).replace(/\r/g, "")
+    // ::: facts — "Label: value" lines shown as a compact key-facts list (status, deadline, level)
+    .replace(/^:::[ \t]*facts[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (m, inner) => {
+      const rows = inner.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(":"); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
+      return `\n\n<dl class="art-facts">${rows.map(([k, v]) => `<div><dt>${inline(k)}</dt><dd>${inline(v)}</dd></div>`).join("")}</dl>\n\n`;
+    })
+    // ::: checklist Title — "- item" lines become tick boxes (ticks are kept on the reader's device only)
+    .replace(/^:::[ \t]*checklist[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, title, inner) => {
+      const heading = (title || "").trim() || "Checklist";
+      const id = "ck-" + U.slugify(heading, 30);
+      const items = inner.split("\n").map((l) => l.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean);
+      return `\n\n<aside class="art-box art-box--checklist" aria-labelledby="${id}"><p class="art-box-h" id="${id}">${esc(heading)}</p><ul class="art-checklist" data-checklist="${id}">${items.map((x, i) => `<li><label><input type="checkbox" data-ck="${i}"> <span>${inline(x)}</span></label></li>`).join("")}</ul></aside>\n\n`;
+    })
+    .replace(/^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, kind, title, inner) => {
     const heading = (title || "").trim() || BOXES[kind];
     let html = markdown(inner).replace(/<(\/?)h2>/g, "<$1h3>");   // headings inside a box are sub-headings
     if (kind === "faq") html = html.replace(/<h[23]>([\s\S]*?)<\/h[23]>/g, '<h3 class="art-faq-q">$1</h3>');
@@ -161,7 +174,11 @@ function markdown(src) {
         const right = hasSep ? cells(rows[1]).map((c) => /^-{3,}:$/.test(c)) : [];
         const al = (j) => (right[j] ? ' class="num"' : "");
         const head = cells(rows[0]), body = rows.slice(hasSep ? 2 : 1).map(cells);
-        out.push(`<div class="art-table"><table><thead><tr>${head.map((c, j) => `<th scope="col"${al(j)}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => `<td${al(j)}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        // Wide text tables (4+ columns, no figures) become one card per row on phones; any table that
+        // still scrolls can be reached and scrolled with the keyboard
+        const stack = head.length >= 4 && !right.some(Boolean);
+        const lab = (j) => ` data-label="${esc(String(head[j] || "").replace(/[*_]/g, ""))}"`;
+        out.push(`<div class="art-table${stack ? " art-table--stack" : ""}" tabindex="0" role="region" aria-label="${esc(String(head[0] || "Table").replace(/[*_]/g, ""))} table"><table><thead><tr>${head.map((c, j) => `<th scope="col"${al(j)}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => `<td${al(j)}${stack ? lab(j) : ""}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
         continue;
       }
       const para = [];
@@ -226,7 +243,7 @@ function author(s) {
   const id = s.author && AUTHORS[s.author] && AUTHORS[s.author].published !== false ? s.author : "desk";
   if (s.author && id !== s.author) problems.push(`author "${s.author}" not found or not published (used the Editorial Desk): ${s.title}`);
   const a = AUTHORS[id];
-  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : id === "business-desk" ? `${SITE}/news/business/` : `${SITE}/masthead.html#editorial-desk`;
+  const url = a.type === "Person" ? `${SITE}/authors/${id}/` : id === "living-desk" ? `${SITE}/news/living/` : id === "style-desk" ? `${SITE}/news/style/` : id === "business-desk" ? `${SITE}/news/business/` : id === "education-desk" ? `${SITE}/education/` : `${SITE}/masthead.html#editorial-desk`;
   return { id, ...a, url };
 }
 function authorLd(a) {
@@ -448,6 +465,19 @@ function photoFigure(ph) {
         <figcaption>${ph.caption ? `<span class="bf-cap">${esc(ph.caption)}</span>` : ""}${creditLine(ph)}</figcaption>
       </figure>`;
 }
+// A deadline notice: { title, closes: "ISO time with offset", open: "text while open", closed: "text after", link, linkLabel }
+function deadlineNotice(d) {
+  if (!d || !d.closes) return "";
+  const shut = Date.now() >= Date.parse(d.closes);
+  const status = shut ? "Applications closed" : "Deadline approaching";
+  const body = shut ? d.closed : d.open;
+  return `<aside class="art-deadline${shut ? " is-closed" : ""}" role="note" aria-label="${esc(d.title)}" data-until="${shut ? "" : esc(d.closes)}" data-after-status="Applications closed" data-after="${esc(d.closed)}">
+        <p class="art-deadline-status"><span class="art-deadline-dot" aria-hidden="true"></span><span data-deadline-status>${status}</span></p>
+        <p class="art-deadline-title">${esc(d.title)}</p>
+        <p class="art-deadline-text" data-deadline-text>${esc(body)}</p>${d.link ? `
+        <p class="art-deadline-link"><a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.linkLabel || "Official page")}<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>` : ""}
+      </aside>`;
+}
 // A palette: { name, colours: [[name, "#RRGGBB"], ...] }; readers click a swatch to copy its code
 function paletteCards(list) {
   if (!list || !list.length) return "";
@@ -535,13 +565,21 @@ function storyPage(s) {
              .replace(/<p>\[\[capsule\]\]<\/p>/g, () => capsuleGrid(s.capsule))
              .replace(/<p>\[\[shapes\]\]<\/p>/g, () => shapeCards(s.shapes))
              // Interactive budget calculator (budget-calc.js); the same figures stay in the article's HTML table
-             .replace(/<p>\[\[calculator\]\]<\/p>/g, () => s.budgetCalc ? `<section class="art-calc" data-budget-calc hidden><script type="application/json">${json(s.budgetCalc)}</script></section>` : "");
+             .replace(/<p>\[\[calculator\]\]<\/p>/g, () => s.budgetCalc ? `<section class="art-calc" data-budget-calc hidden><script type="application/json">${json(s.budgetCalc)}</script></section>` : "")
+             // [[deadline:key]] — a highlighted notice from s.deadlines[key]; it reads "closed" after the time,
+             // both when the site is rebuilt and in the reader's browser (article-tools.js)
+             .replace(/<p>\[\[deadline:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => deadlineNotice((s.deadlines || {})[k]))
+             // [[link:Label|https://...]] — a prominent button to an official site
+             .replace(/<p>\[\[link:([^|\]]+)\|(https?:\/\/[^\]\s]+)\]\]<\/p>/g, (m, label, url) => { const host = url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]; return `<p class="art-cta"><a class="art-cta-link" href="${url}" target="_blank" rel="noopener">${label.trim()} <span class="art-cta-host">${esc(host)}</span><span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>`; })
+             // {{until:ISO-time::text before::text after}} — wording that changes when a deadline passes
+             .replace(/\{\{until:(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?[+-]\d\d:\d\d)::([\s\S]*?)::([\s\S]*?)\}\}/g, (m, iso, before, after) =>
+               Date.now() >= Date.parse(iso) ? after : `<span data-until="${iso}" data-after="${after.replace(/"/g, "&quot;")}">${before}</span>`);
   if (isLiving) body = body.replace("<p>", '<p class="lv-lede">');
   // Long guides get a table of contents (every main heading gets an address)
   const heads = [];
   body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => { const id = "s-" + (U.slugify(inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "and").replace(/&[a-z#0-9]+;/g, ""), 50) || heads.length + 1); heads.push([id, inner.replace(/<[^>]+>/g, "")]); return `<h2 id="${id}">${inner}</h2>`; });
   const toc = heads.length >= 4 ? `
-      <nav class="art-toc" aria-labelledby="toc-h"><h2 id="toc-h">In this guide</h2><ol>${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>` : "";
+      <nav class="art-toc" aria-labelledby="toc-h"><h2 id="toc-h">In this guide</h2>${heads.some(([, t]) => /^\d+\.\s/.test(t)) ? `<ul class="art-toc-plain">${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul>` : `<ol>${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol>`}</nav>` : "";
   const HOME_R = require(path.join(ROOT, "home-render.js"));
   const kind = HOME_R.tags(s);
   const aiImage = s.imageAi || /AI-generated|AI generated/i.test(s.caption || "");
@@ -1011,7 +1049,7 @@ try {
 const homeData = {
   stories: stories.map((s) => ({ key: storyKey(s), title: s.title, url: U.storyPath(s), date: s.date, category: s.category, summary: s.summary,
     image: s.image || "", thumb: U.resizable(s.image) ? img(s.image, 264, 176) : (s.image || ""), caption: s.caption || "", featured: !!s.featured,
-    type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined, imageFit: s.imageFit || undefined,
+    type: s.type || undefined, feature: s.feature || undefined, imageAi: s.imageAi || undefined, imageFit: s.imageFit || undefined, eduFeature: s.eduFeature || undefined,
     subcategory: s.category === "IMMA Style" ? s.subcategory : undefined, edition: s.category === "IMMA Style" ? s.edition : undefined })),
   series: SERIES.map((s) => ({ key: storyKey(s), title: s.title, url: s.url, date: s.date, summary: s.summary, image: s.image, edition: s.edition, series: true })),
   history: TIH.latest ? { edition_date: TIH.latest.edition_date, edition_no: TIH.latest.edition_no, slug: TIH.latest.slug, title: TIH.latest.title, dek: TIH.latest.dek, sections: TIH.latest.sections } : null,

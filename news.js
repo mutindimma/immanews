@@ -26,6 +26,332 @@
 // ============================================================
 const NEWS = [
   {
+  title: "Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About",
+  category: "Scholarships",
+  author: "education-desk",
+  type: "guide",
+  eduFeature: true,
+  slug: "study-abroad-2027-scholarships-kenyan-students",
+  seoTitle: "Study Abroad 2027: 10 Scholarships for Kenyan Students",
+  description: "Ten major scholarships for Kenyan students in 2027, from Commonwealth and Chevening to DAAD and Erasmus Mundus, with deadlines and official links.",
+  keywords: ["Scholarships", "Study abroad", "Kenyan students", "Commonwealth Shared Scholarships", "Chevening", "Erasmus Mundus", "DAAD", "Mastercard Foundation", "2027"],
+  date: "2026-12-02",
+  format: "markdown",
+  // Typographic cover made by IMMA News (no photograph has been cleared for this story yet)
+  image: "/images/stories/study-abroad-2027-cover-1600.webp",
+  imageSize: [1200, 630],
+  imageFit: "contain",
+  imageAlt: "IMMA Education cover reading 'Study Abroad in 2027: 10 major scholarships Kenyan students should know about', listing the UK, Europe, Germany, Hungary, Türkiye, South Korea, China and Japan",
+  caption: "Ten scholarship programmes for Kenyan students, from the UK to Japan.",
+  imageCredit: { creditLabel: "Graphic", credit: "IMMA News" },
+  summary: "From opportunities in the United Kingdom to universities across Europe and Asia, international scholarships can make higher education more accessible to Kenyan students. Here is what prospective applicants need to know.",
+  deadlines: {
+    csc: {
+      title: "Commonwealth Shared Scholarships 2027/28",
+      closes: "2026-12-08T19:00:00+03:00",
+      open: "Applications close on Tuesday 8 December 2026 at 7 p.m. East African Time (16:00 GMT). Candidates must also apply for admission to an approved Master's course at a participating UK university.",
+      closed: "Applications for the 2027/28 round closed on 8 December 2026 at 7 p.m. East African Time. Check the official page for details of the next round.",
+      link: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      linkLabel: "Official scholarship page"
+    }
+  },
+  body: `For many Kenyan families, the cost of an international university education can make studying abroad seem an impossible ambition. Between tuition fees, accommodation, airfare and daily living expenses, obtaining a degree overseas can require a substantial financial commitment.
+
+Yet international education need not be reserved exclusively for families with considerable financial resources.
+
+Governments, universities and philanthropic organisations offer scholarships that support talented students who demonstrate academic ability, leadership potential and a commitment to making meaningful contributions to society.
+
+As preparations for the 2027 academic year gather momentum, Kenyan students should pay particular attention to application deadlines. Some opportunities are already accepting applications, while others require advance preparation for future admission cycles.
+
+[[deadline:csc]]
+
+Here are ten major scholarship programmes worth exploring.
+
+## 1. Commonwealth Shared Scholarships — United Kingdom
+
+::: facts
+Application status: {{until:2026-12-08T19:00:00+03:00::Open::Closed for 2027/28}}
+Confirmed deadline: 8 December 2026 at 7 p.m. East African Time
+Academic level: Master's degree
+:::
+
+The Commonwealth Shared Scholarships programme offers postgraduate study opportunities to eligible students who would otherwise struggle to finance an education in the United Kingdom.
+
+Kenya is among the eligible countries for the 2027/28 academic year.
+
+The programme supports approved Master's courses at participating British universities, with funding towards tuition, living expenses and approved travel costs.
+
+Applicants are generally expected to hold at least an upper second-class undergraduate degree or an eligible alternative academic qualification.
+
+Candidates must apply for both the scholarship and admission to an approved university course.
+
+{{until:2026-12-08T19:00:00+03:00::With the deadline approaching, interested applicants should begin immediately.::Applications for the 2027/28 round have now closed. Check the official page for details of the next round.}}
+
+[[link:Official scholarship page and how to apply|https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/]]
+
+## 2. Erasmus Mundus Joint Masters — Europe
+
+::: facts
+Application status: Programme-specific
+Academic level: Master's degree
+:::
+
+Erasmus Mundus offers an opportunity to pursue postgraduate studies through international partnerships involving multiple higher education institutions.
+
+Students may study in more than one country during their degree, gaining academic knowledge alongside international professional and cultural experience.
+
+Competitive scholarships can provide support towards programme participation, travel, visas and living expenses.
+
+Each Master's programme has its own academic requirements, application procedures and deadlines.
+
+Prospective applicants should search the official catalogue and visit the individual programme's website for its current admission information.
+
+[[link:Official programme catalogue|https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en]]
+
+## 3. Mastercard Foundation Scholars Program
+
+::: facts
+Application status: Institution-specific
+Academic level: Undergraduate and Master's degrees
+:::
+
+The Mastercard Foundation Scholars Program seeks to expand access to higher education for talented young Africans who face financial and other barriers to educational advancement.
+
+Through partnerships with universities in Africa and internationally, the programme provides educational opportunities alongside mentorship, leadership development and career preparation.
+
+Funding arrangements and admission requirements differ between participating universities.
+
+Applicants should consult the Foundation's official directory and apply directly to their preferred partner institution.
+
+[[link:Official university directory|https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/]]
+
+## 4. DAAD Scholarships — Germany
+
+::: facts
+Application status: Varies by scholarship
+Academic level: Postgraduate, doctoral and research opportunities
+:::
+
+Germany remains an attractive destination for students interested in engineering, technology, scientific research, development studies and other academic disciplines.
+
+The German Academic Exchange Service, commonly known as DAAD, administers numerous scholarship programmes for international students and researchers.
+
+Depending on the award, financial assistance may include monthly stipends, travel allowances and insurance.
+
+Some development-focused postgraduate programmes require relevant professional experience in addition to academic qualifications.
+
+Applicants should also establish whether their chosen university charges tuition or other compulsory fees, as these may not automatically be covered by every DAAD award.
+
+[[link:Official scholarship database|https://www.daad-kenya.org/en/find-funding/scholarship-database/]]
+
+## 5. Stipendium Hungaricum — Hungary
+
+::: facts
+Application status: Opening shortly, according to the provider's 26 November 2026 announcement
+Academic level: Undergraduate, Master's and doctoral studies
+:::
+
+Established by the Hungarian government, Stipendium Hungaricum supports international students pursuing higher education at participating Hungarian institutions.
+
+The programme covers tuition fees and offers assistance towards accommodation and living expenses.
+
+An important distinction is that the available allowances may not cover every living expense. Successful applicants may therefore require additional personal or family financial support.
+
+Prospective Kenyan students should check the forthcoming application guidelines, eligible academic programmes and nomination requirements.
+
+[[link:Official website|https://stipendiumhungaricum.hu/]]
+
+## 6. Türkiye Scholarships — Türkiye
+
+::: facts
+General application period: 10 January to 20 February annually
+2027 dates: Subject to official confirmation
+Academic level: Undergraduate, Master's and doctoral studies
+:::
+
+Türkiye Scholarships is a government-supported international education programme that attracts students from numerous countries.
+
+Comprehensive awards can include university placement, tuition, accommodation, living allowances, health insurance and Turkish language training.
+
+Applicants are assessed according to academic performance and programme-specific selection criteria.
+
+Kenyan students considering Türkiye should prepare their academic documents and personal statements in advance of the anticipated application period.
+
+[[link:Official application calendar|https://www.turkiyeburslari.gov.tr/calendar]]
+
+## 7. Global Korea Scholarship — South Korea
+
+::: facts
+Application status: Depends on academic level and application cycle
+Academic level: Undergraduate and postgraduate studies
+:::
+
+South Korea offers international students opportunities to study in areas including technology, engineering, business, science and the humanities.
+
+The Global Korea Scholarship provides comprehensive educational support to successful applicants, depending on the relevant award conditions.
+
+Applications may be submitted through participating universities or designated diplomatic missions.
+
+Undergraduate and postgraduate programmes follow different admission schedules. Students should consult the official announcements rather than relying on dates circulated through unofficial scholarship websites.
+
+[[link:Official portal|https://www.studyinkorea.go.kr/]]
+
+## 8. Chevening Scholarships — United Kingdom
+
+::: facts
+Application status: Closed for the 2027/28 cycle
+Applications closed: October 2026
+Academic level: Master's degree
+:::
+
+Chevening is the British government's international scholarship programme for individuals with demonstrated leadership potential.
+
+The programme supports postgraduate studies in the United Kingdom and encourages recipients to contribute to their home countries through their professional and community activities.
+
+Applicants typically require an undergraduate qualification and must satisfy the programme's professional experience and other eligibility requirements.
+
+Although the current application window has closed, prospective candidates can use the coming months to prepare for a future cycle.
+
+[[link:Official Kenya scholarship page|https://www.chevening.org/scholarship/kenya/]]
+
+## 9. Chinese Government Scholarships — China
+
+::: facts
+Application status: Check current bilateral and university announcements
+Academic level: Undergraduate, Master's and doctoral studies
+:::
+
+Chinese government scholarship programmes provide international students with opportunities to pursue higher education at participating universities across China.
+
+Funding varies according to the scholarship category and may include tuition, accommodation, living allowances and medical insurance.
+
+Kenyan applicants should monitor announcements from Kenya's Ministry of Education and the China Scholarship Council.
+
+Some opportunities require nomination through designated government channels, while others follow university-specific application procedures.
+
+[[link:Official portal|https://www.campuschina.org/]]
+
+[[link:Kenya Ministry of Education|https://www.education.go.ke/]]
+
+## 10. MEXT Scholarships — Japan
+
+::: facts
+Application status: Consult the next official embassy announcement
+Academic level: Undergraduate and postgraduate research programmes, among other categories
+:::
+
+The Japanese government's MEXT scholarship programme offers international students opportunities to study and conduct research in Japan.
+
+Depending on the scholarship category, awards may provide tuition support, monthly allowances and approved travel expenses.
+
+Selection procedures can involve academic assessments, examinations and interviews.
+
+Kenyan applicants should follow guidance published by the Embassy of Japan in Kenya and check the specific requirements for their preferred scholarship category.
+
+[[link:Official embassy website|https://www.ke.emb-japan.go.jp/itprtop_en/index.html]]
+
+## International scholarship comparison
+
+| Scholarship | Destination | Academic level | Application guidance |
+|---|---|---|---|
+| Commonwealth Shared | UK | Master's | {{until:2026-12-08T19:00:00+03:00::Open until 8 Dec 2026, 7 p.m. EAT::2027/28 applications closed}} |
+| Erasmus Mundus | Europe | Master's | Check individual programmes |
+| Mastercard Foundation | Multiple countries | Undergraduate/Master's | Check partner universities |
+| DAAD | Germany | Postgraduate/Research | Check individual awards |
+| Stipendium Hungaricum | Hungary | Undergraduate to PhD | Opening shortly |
+| Türkiye Scholarships | Türkiye | Undergraduate to PhD | General window: January–February |
+| Global Korea Scholarship | South Korea | Undergraduate/Postgraduate | Check relevant application cycle |
+| Chevening | UK | Master's | 2027/28 applications closed |
+| Chinese Government Scholarships | China | Undergraduate to PhD | Check official announcements |
+| MEXT | Japan | Multiple academic levels | Monitor embassy announcements |
+
+*Application information reviewed on 2 December 2026. Eligibility, funding and deadlines are subject to change. Applicants should confirm details directly with the relevant scholarship provider before submitting an application.*
+
+## What does a fully funded scholarship actually cover?
+
+The expression "fully funded" can mean different things depending on the scholarship provider.
+
+While some awards cover tuition, accommodation, travel and living expenses, others provide a fixed allowance that may not meet the recipient's entire financial needs.
+
+Before accepting an offer, establish whether funding covers:
+
+- Full tuition fees
+- Accommodation
+- Monthly living expenses
+- Return airfare
+- Health insurance
+- Visa and residence permit costs
+- Books and academic materials
+- Initial relocation expenses
+
+Students should also enquire about any expenses they must meet before their scholarship payments begin.
+
+## How to prepare a competitive scholarship application
+
+Successful scholarship applications require considerably more than good academic grades.
+
+Begin by gathering your academic certificates, complete transcripts and identification documents. Check the passport validity requirements for your destination country.
+
+Identify suitable academic or professional referees early and allow them sufficient time to prepare their recommendations.
+
+Develop a personal statement that clearly explains your academic interests, career ambitions, leadership experience and the contribution you hope to make after completing your studies.
+
+Research your preferred university carefully. A convincing application should demonstrate why the particular course is relevant to your goals rather than simply expressing a desire to study abroad.
+
+Where English or another language proficiency test is required, confirm the accepted test and minimum score before paying examination fees.
+
+::: checklist Your application checklist
+- Academic certificates and complete transcripts gathered
+- Identification documents ready and passport validity checked for your destination
+- Referees identified early and given time to write their recommendations
+- Personal statement drafted: academic interests, career ambitions, leadership experience and intended contribution
+- Course and university researched, with clear reasons the course fits your goals
+- Accepted language test and minimum score confirmed before paying examination fees
+- Application deadlines recorded in a calendar
+- Application submitted well before the closing date, through the official provider's website
+:::
+
+## How to avoid scholarship scams
+
+Students should approach unsolicited scholarship offers with caution, particularly those circulated through social media and messaging platforms.
+
+Never pay an intermediary who promises guaranteed admission or scholarship selection.
+
+Always access application portals through the official scholarship provider or university website. A professional-looking website or familiar domain extension does not, by itself, establish legitimacy.
+
+Distinguish genuine university admission or examination fees from fraudulent charges. Verify any payment request directly with the institution concerned.
+
+Avoid sharing passport scans, identification documents or financial information through unverified communication channels.
+
+## Your next step
+
+Studying abroad requires planning, persistence and careful research.
+
+Start with scholarships that match your academic qualifications, financial circumstances and long-term ambitions. Maintain a calendar of application deadlines and submit your documents well before the closing date.
+
+{{until:2026-12-08T19:00:00+03:00::For eligible Kenyan graduates, the approaching Commonwealth Shared Scholarships deadline presents an immediate opportunity.::For eligible Kenyan graduates, the next Commonwealth Shared Scholarships round is worth preparing for now.}}
+
+For everyone else, the next few months offer valuable preparation time.
+
+An international education begins not with an airline ticket, but with a carefully researched and thoughtfully prepared application.
+
+*This article provides general educational information. IMMA News is not a scholarship provider or recruitment agency and cannot guarantee admission or funding.*`,
+  sources: [
+    { name: "Commonwealth Shared Scholarships", publisher: "Commonwealth Scholarship Commission in the UK", url: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/" },
+    { name: "Erasmus Mundus Catalogue", publisher: "European Education and Culture Executive Agency", url: "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" },
+    { name: "Mastercard Foundation Scholars Program: where to apply", publisher: "Mastercard Foundation", url: "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/" },
+    { name: "Scholarship database", publisher: "DAAD Kenya", url: "https://www.daad-kenya.org/en/find-funding/scholarship-database/" },
+    { name: "Stipendium Hungaricum Scholarship Applications Opening Soon", publisher: "Stipendium Hungaricum", date: "2026-11-26", url: "https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/" },
+    { name: "Application calendar", publisher: "Türkiye Scholarships", url: "https://www.turkiyeburslari.gov.tr/calendar" },
+    { name: "Study in Korea", publisher: "Study in Korea (Government of the Republic of Korea)", url: "https://www.studyinkorea.go.kr/" },
+    { name: "Chevening in Kenya", publisher: "Chevening Scholarships", url: "https://www.chevening.org/scholarship/kenya/" },
+    { name: "Application timeline", publisher: "Chevening Scholarships", url: "https://www.chevening.org/scholarships/application-timeline/" },
+    { name: "Campus China", publisher: "China Scholarship Council", url: "https://www.campuschina.org/" },
+    { name: "Embassy of Japan in Kenya", publisher: "Embassy of Japan in Kenya", url: "https://www.ke.emb-japan.go.jp/itprtop_en/index.html" }
+  ],
+  editorialNote: "Deadlines, eligibility and funding were checked against each provider's official website on 2 December 2026 and can change; confirm details with the provider before applying. IMMA News is not a scholarship provider or recruitment agency. The cover is a typographic graphic made by IMMA News."
+},
+  {
   title: "The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?",
   category: "Business",
   author: "business-desk",

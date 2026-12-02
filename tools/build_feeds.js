@@ -28,6 +28,7 @@ const FEEDS = [
   { slug: "history-heritage", title: "History & Heritage", desc: "Today in History, Before They Became Famous and other history features.", page: "/history/today-in-history/", match: (i) => i.kind === "tih" || i.kind === "series" || i.category === "History & Heritage" },
   { slug: "today-in-history", title: "Today in History", desc: "A daily History & Heritage edition: what happened on this day in Kenya, Africa and the world.", page: "/history/today-in-history/", match: (i) => i.kind === "tih" },
   { slug: "before-they-became-famous", title: "Before They Became Famous", desc: "A signature IMMA News series on the early lives of remarkable people. New editions every Sunday.", page: "/history/before-they-became-famous/", match: (i) => i.kind === "series" },
+  { slug: "education", title: "IMMA Education", desc: "Scholarships, schools, careers and learning for Kenyan students.", page: "/education/", match: (i) => ["Science & Discovery", "General Knowledge", "Schools & Universities", "Careers & Skills", "Scholarships", "Explainers"].includes(i.category) },
   { slug: "living", title: "IMMA Living", desc: "Homes, food, family and intentional living.", page: "/news/living/", match: (i) => i.section === "living" },
   { slug: "style", title: "IMMA Style", desc: "Fashion, beauty and personal style.", page: "/news/style/", match: (i) => i.section === "style" }
 ];
@@ -202,6 +203,7 @@ function feedsFor(rel) {
   let extra = null;
   const m = /^\/news\/([^/]+)\//.exec(p);
   if (m) extra = { kenya: "kenya", nairobi: "kenya", politics: "kenya", world: "world", sports: "sports", health: "health", business: "business", technology: "technology", living: "living", style: "style" }[m[1]];
+  if (p.startsWith("/education/")) extra = "education";
   if (p.startsWith("/history/today-in-history/")) extra = "today-in-history";
   if (p.startsWith("/history/before-they-became-famous/")) extra = "before-they-became-famous";
   const list = [{ title: "IMMA News", href: SITE + "/feed.xml" }];

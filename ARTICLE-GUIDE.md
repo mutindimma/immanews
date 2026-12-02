@@ -108,3 +108,14 @@ Usually 14 working days.
 - On phones they scroll sideways inside their own box.
 
 Only use real, verified content in these components. Never add an author biography, date, source or credit that has not been supplied and checked.
+
+## Deadlines, key facts, official links and checklists (added December 2026)
+
+- **Deadline notice:** add `deadlines: { key: { title, closes: "2026-12-08T19:00:00+03:00", open, closed, link, linkLabel } }` to the story and put `[[deadline:key]]` on its own line. It reads "Deadline approaching" until `closes`, then "Applications closed" with the `closed` text, both in the reader's browser and whenever the site is rebuilt.
+- **Wording that changes at a deadline:** `{{until:2026-12-08T19:00:00+03:00::text before::text after}}` (works in paragraphs, key facts and tables).
+- **Key facts:** `::: facts` then `Label: value` lines, closed with `:::`.
+- **Official-site button:** `[[link:Button label|https://official.example/]]` on its own line.
+- **Checklist:** `::: checklist Title` then `- item` lines, closed with `:::`. Readers can tick items; ticks stay on their device only.
+- **Tables:** `---:` in the separator row right-aligns a column of figures. Text tables with four or more columns turn into one card per row on phones.
+- **Banners with words in them:** `imageSize: [1200, 630]` and `imageFit: "contain"` keep them whole (never cropped) on the article and on cards.
+- **Homepage Education feature:** `eduFeature: true` puts an Education story at the top of the homepage Education section.

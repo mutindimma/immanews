@@ -242,10 +242,22 @@
     // ---- F IMMA Education (G Today in History and H Before They Became Famous follow as its bands) ----
     const eduChips = chips("education", categories, [["Resource Centre", "/resources.html"]])
       .replace(/(<li><a href="\/history\/">History &amp; Heritage<\/a><\/li>)/, '$1<li><a href="/history/today-in-history/">Today in History</a></li><li><a href="/history/before-they-became-famous/">Before They Became Famous</a></li>');
-    const eduList = education.filter((s) => !top.includes(s));
+    // An Education story marked eduFeature (news.js) leads the section as a wide feature
+    const eduFeat = education.find((s) => s.eduFeature && !top.includes(s));
+    const eduList = education.filter((s) => !top.includes(s) && s !== eduFeat);
+    const eduFeatHtml = eduFeat ? `<article class="hp-life-feature hp-edu-feature">
+          ${picture(eduFeat, "hp-pic--169", 960, 540, [640, 960, 1280], "(max-width: 900px) 100vw, 58vw")}
+          <div class="hp-life-text">${kicker(eduFeat)}
+            <h3 class="hp-h hp-h--feature"><a href="${esc(eduFeat.url)}">${esc(eduFeat.title)}</a></h3>
+            <p class="hp-dek hp-dek--feature">${esc(eduFeat.summary)}</p>
+            ${meta(eduFeat)}
+            <span class="hp-readmore" aria-hidden="true">Read the guide →</span>
+          </div>
+        </article>` : "";
     const eduHtml = hidden.has("education") ? "" : `<section class="hp-edu" data-section="education" aria-labelledby="h-education"><div class="wrap">
         ${head("education", 'IMMA <span>Education</span>', "/education/", "Explore Education", { cls: "hp-head--edu", dek: "Knowledge worth keeping: history, remarkable lives and practical public information." })}
         ${eduChips}
+        ${eduFeatHtml}
         ${eduList.length ? `<div class="hp-grid hp-grid--${Math.min(eduList.length, 4)}">${eduList.slice(0, 4).map((s) => card(s)).join("")}</div>` : ""}
       </div></section>`;
 
