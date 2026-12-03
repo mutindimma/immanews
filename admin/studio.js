@@ -3,6 +3,7 @@ import { sb, esc, $, $$, toast, errText, isConflict, modal, confirmBox, ico, fmt
 import { createEditor, htmlToMd, mdToHtml, mediaIdsIn } from "./editor.js";
 import { openImport } from "./import.js";
 import { openPreview } from "./preview.js";
+import { viewAI, aiReport } from "./ai.js";
 import { renderLibrary, pickMedia, editMedia, signedUrls, mediaByIds, licenceOk, creditOf, LICENCES, licenceCsv } from "./media.js";
 
 const app = document.getElementById("app");
@@ -96,7 +97,7 @@ async function showChallenge() {
 // ====================================================================== shell
 const NAV = [
   ["Overview", [["#/", "dash", "Dashboard"]]],
-  ["Editorial", [["#/new", "plus", "Create Article"], ["#/import", "import", "Import Article"], ["#/articles", "list", "All Articles"], ["#/articles?s=draft", "draft", "Drafts"], ["#/articles?s=review", "eye", "Awaiting approval"], ["#/articles?s=published", "globe", "Published"]]],
+  ["Editorial", [["#/new", "plus", "Create Article"], ["#/import", "import", "Import Article"], ["#/ai", "draft", "AI Writer"], ["#/articles", "list", "All Articles"], ["#/articles?s=draft", "draft", "Drafts"], ["#/articles?s=review", "eye", "Awaiting approval"], ["#/articles?s=published", "globe", "Published"]]],
   ["Content", [["#/media", "image", "Media Library"]]],
   ["Website (existing tools)", [["/ads-admin.html", "home", "Homepage & Advertising", 1], ["/directory-admin.html", "dir", "Business Directory", 1], ["/history-admin.html", "clock", "Today in History", 1], ["/resources-admin.html", "list", "Resource Centre", 1]]],
   ["Administration", [["#/activity", "log", "Activity Log"], ["#/settings", "gear", "Settings & Backups"]]],
@@ -175,6 +176,7 @@ async function route() {
     else if (path === "/import") { await viewArticles(main, ""); openImport((f) => newFromImport(f)); }
     else if (path.startsWith("/edit/")) await viewEditor(main, path.slice(6));
     else if (path === "/media") await viewMedia(main);
+    else if (path === "/ai") await viewAI(main, crumb);
     else if (path === "/activity") await viewActivity(main);
     else if (path === "/settings") await viewSettings(main);
     else main.innerHTML = "<h1>Not found</h1>";
@@ -309,6 +311,7 @@ async function viewEditor(main, id) {
   main.innerHTML = `
     <div class="ed-actions" id="actions"></div>
     ${doc.import_note ? `<div class="notice">${esc(doc.import_note)}</div>` : ""}
+    ${aiReport(doc.ai)}
     <div class="ed" id="ed">
       <div>
         <div class="ed-paper">
@@ -425,6 +428,7 @@ async function viewEditor(main, id) {
                social_description: $("#s-sdesc").value.trim(), social_media: socialMedia ? socialMedia.id : null, canonical: $("#s-canon").value.trim(), noindex: $("#s-noindex").checked },
         image: { caption: $("#f-caption").value.trim() }, sensitive: $("#f-sens").checked, editorial_note: $("#f-note").value.trim(),
         media_ids: ids, import_note: doc.import_note || "",
+        ...(doc.ai ? { ai: doc.ai } : {}),
       },
     };
   };
