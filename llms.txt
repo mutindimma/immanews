@@ -6,13 +6,13 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Kenya](https://immanews.com/news/kenya/)
 - [Scholarships](https://immanews.com/education/scholarships/)
 - [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
 - [World](https://immanews.com/news/world/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [IMMA Living](https://immanews.com/news/living/)
-- [Kenya](https://immanews.com/news/kenya/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Travel](https://immanews.com/news/travel/)
@@ -22,6 +22,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Kenya Begins Commercial Crude Oil Production as Ruto Flags Off First Turkana Consignment](https://immanews.com/news/kenya/kenya-begins-commercial-crude-oil-production-turkana-2026/): President William Ruto has switched on Kenya’s first commercial crude oil production at Amosing in Turkana County and flagged off the first shipment to Mombasa.
 - [Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About](https://immanews.com/education/scholarships/study-abroad-2027-scholarships-kenyan-students/): Ten major scholarships for Kenyan students in 2027, from Commonwealth and Chevening to DAAD and Erasmus Mundus, with deadlines and official links.
 - [Jose Chameleone: The Voice That United East Africa](https://immanews.com/news/africa/jose-chameleone-dies-voice-that-united-east-africa/): Ugandan music icon Jose Chameleone has died aged 47. We remember the career that took him from Kampala to Nairobi and across East Africa.
 - [Warren Buffett: The Man Who Taught the World the Value of Patience](https://immanews.com/news/business/warren-buffett-dies-value-of-patience/): Warren Buffett, who built Berkshire Hathaway on patience and long-term thinking, has died aged 96. His life, legacy and lessons for entrepreneurs.
@@ -41,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Medically Assisted Weight Loss: Safe Options and Medical Support Explained](https://immanews.com/news/health/medically-assisted-weight-loss-kenya/): A guide to medically supervised weight-loss programmes, prescription treatments and procedures, their risks, and how to get care in Kenya.
 - [7 High-Protein, High-Fibre Kenyan Meals for Healthy Weight Management](https://immanews.com/news/health/high-protein-high-fibre-kenyan-meals/): Seven affordable Kenyan recipes rich in protein and fibre to keep you full, with ingredients, methods and estimated nutrition per serving.
 - [How to Apply for a Kenyan Passport in 2026: Fees, Requirements and Step-by-Step Guide](https://immanews.com/news/travel/kenyan-passport-application-guide-2026/): Kenyan passport requirements, fees, eCitizen application steps, biometric capture at an immigration centre and collection, explained for 2026.
-- [Opposition Quits IEBC Talks, Saying 2027 Reform Concerns Were Ignored](https://immanews.com/news/politics/opposition-quits-iebc-talks-2027-reforms/): Rigathi Gachagua and other opposition figures left an IEBC consultative session, saying their concerns were left off the agenda. President Ruto hit back.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
