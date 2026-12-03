@@ -1,7 +1,29 @@
--- IMMA News Editorial Studio — publish checks for the articles migrated from news.js (step 1 of the migration).
--- Replaces public.cms_request_publish with the version in supabase/cms.sql. Studio articles are checked exactly as before;
--- only migrated articles (doc.migrated = true) get the image-licence rule. Safe to run more than once.
--- Rollback: run the same function from supabase/cms.sql at tag backup/pre-migration-2026-12 (or the previous main).
+-- IMMA News: migration of the earlier articles, STAGE 2 of 4: PUBLISH CHECK FOR EARLIER ARTICLES
+-- Replaces ONE function, public.cms_request_publish (the check the Studio runs before anything is published).
+-- Studio articles are checked exactly as before. Only articles carrying the migration mark AND their original
+-- record (none exist yet: they arrive in Stage 3) get the image-licence rule.
+-- No table, row, policy or trigger is changed. Runs as one transaction. Safe to run again.
+-- Reverse: supabase/migration-2026-12/2-rollback.sql (restores the exact definition saved by Stage 1).
+
+begin;
+
+-- Preconditions: Stage 1 backup exists, and the live function is still the one it saved (or already this new version)
+do $$
+declare live text := pg_get_functiondef('public.cms_request_publish(uuid, integer, text)'::regprocedure);
+        saved text;
+begin
+  if not exists (select 1 from information_schema.schemata where schema_name = 'cms_backup_20261203') then
+    raise exception 'STOP: the Stage 1 backup (cms_backup_20261203) was not found. Nothing was changed.';
+  end if;
+  select definition into saved from cms_backup_20261203.functions where name = 'cms_request_publish';
+  if saved is null then
+    raise exception 'STOP: the Stage 1 backup has no copy of cms_request_publish. Nothing was changed.';
+  end if;
+  if live <> saved and position('IMAGE LICENCE: the original photograph' in live) = 0 then
+    raise exception 'STOP: cms_request_publish has changed since the Stage 1 backup. Nothing was changed.';
+  end if;
+end $$;
+
 create or replace function public.cms_request_publish(p_id uuid, p_version int, p_action text)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare a public.cms_articles; j uuid; media jsonb; bad text; ids uuid[];
@@ -25,7 +47,7 @@ begin
     if a.author_id = '' then raise exception 'Choose an author or desk.' using errcode = '22023'; end if;
     if coalesce(trim(a.doc ->> 'excerpt'), '') = '' and coalesce(trim(a.doc ->> 'subtitle'), '') = '' then raise exception 'Add a subtitle or a short excerpt.' using errcode = '22023'; end if;
     if char_length(coalesce(a.doc ->> 'body_md', '')) < 200 then raise exception 'The article body is too short to publish.' using errcode = '22023'; end if;
-    if a.featured_media is null and coalesce(a.doc ->> 'migrated', '') = 'true' then
+    if a.featured_media is null and coalesce(a.doc ->> 'migrated', '') = 'true' and a.doc -> 'legacy' -> 'cms' ->> 'legacy' = 'true' then
       -- An article published before the Studio: its original photograph may only go back on the site
       -- with a recorded licence and credit. Otherwise replace it (Media Library) or remove it.
       if coalesce(a.doc ->> 'image_removed', '') = 'true' or coalesce(a.doc -> 'legacy_image' ->> 'status', 'none') = 'none' then
@@ -65,3 +87,22 @@ begin
   return j;
 end $$;
 grant execute on function public.cms_request_publish(uuid, int, text) to authenticated;
+
+-- Postcondition: the new rule is in place
+do $$
+begin
+  if position('IMAGE LICENCE: the original photograph' in pg_get_functiondef('public.cms_request_publish(uuid, integer, text)'::regprocedure)) = 0 then
+    raise exception 'STOP: the new check was not installed. Everything has been undone.';
+  end if;
+end $$;
+
+commit;
+
+-- Result
+select concat_ws(' | ',
+  'new image-licence check installed: ' || (position('IMAGE LICENCE: the original photograph' in pg_get_functiondef('public.cms_request_publish(uuid, integer, text)'::regprocedure)) > 0),
+  'same as Stage 1 backup: ' || (pg_get_functiondef('public.cms_request_publish(uuid, integer, text)'::regprocedure) = (select definition from cms_backup_20261203.functions where name = 'cms_request_publish')),
+  'signed-in editors may call it: ' || has_function_privilege('authenticated', 'public.cms_request_publish(uuid, integer, text)'::regprocedure, 'execute'),
+  'published Studio articles: ' || (select count(*) from public.cms_articles where status = 'published' and deleted_at is null),
+  'migrated articles so far: ' || (select count(*) from public.cms_articles where doc ->> 'migrated' = 'true')
+) as result;

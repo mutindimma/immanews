@@ -64,7 +64,7 @@ Prepared 3 December 2026. Branch `feature/studio-migration`, based on main at `0
 - **New:**
   - `tools/migrate_legacy.js`, the one-time migration script;
   - its outputs: 21 article files, `supabase/migrate-legacy.sql` and `tools/migration-inventory.json`;
-  - `supabase/legacy-publish-rules.sql`;
+  - `supabase/migration-2026-12/2-publish-rules.sql` (reverse: `2-rollback.sql`);
   - `tools/cms-tests/legacy.mjs`;
   - this report and IMAGE-LICENCE-AUDIT.md.
 - **Changed:**
@@ -82,7 +82,7 @@ The steps run in this order so the live site is never in a mixed state.
 | Step | Who | What | Affects the live site? |
 |---|---|---|---|
 | 0 | Me | Tag the current main as `backup/pre-migration-2026-12-03` and push the tag | No |
-| 1 | You, in the Supabase SQL editor (I can fill it in, as before) | Run `supabase/legacy-publish-rules.sql`. It updates the publish check, which only applies to migrated articles, so the 3 Studio articles are checked exactly as now. | No |
+| 1 | You, in the Supabase SQL editor (I can fill it in, as before) | Run `supabase/migration-2026-12/2-publish-rules.sql` (reverse: `2-rollback.sql`). It updates the publish check, which only applies to migrated articles, so the 3 Studio articles are checked exactly as now. | No |
 | 2 | Me, after you confirm | Merge `feature/studio-migration` into main. GitHub Pages redeploys. | Yes: the 21 pages gain their hidden revision line; news.js is regenerated |
 | 3 | Me | Check all 24 web addresses on immanews.com (each page loads and shows the right title and revision), plus the homepage, sections, RSS and sitemaps | No |
 | 4 | You, in the SQL editor | Run `supabase/migrate-legacy.sql`. It adds the 21 Studio records. It is safe to run twice and should report `migrated_rows = 21`. | No |

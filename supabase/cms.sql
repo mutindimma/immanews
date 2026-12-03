@@ -387,7 +387,7 @@ begin
     if a.author_id = '' then raise exception 'Choose an author or desk.' using errcode = '22023'; end if;
     if coalesce(trim(a.doc ->> 'excerpt'), '') = '' and coalesce(trim(a.doc ->> 'subtitle'), '') = '' then raise exception 'Add a subtitle or a short excerpt.' using errcode = '22023'; end if;
     if char_length(coalesce(a.doc ->> 'body_md', '')) < 200 then raise exception 'The article body is too short to publish.' using errcode = '22023'; end if;
-    if a.featured_media is null and coalesce(a.doc ->> 'migrated', '') = 'true' then
+    if a.featured_media is null and coalesce(a.doc ->> 'migrated', '') = 'true' and a.doc -> 'legacy' -> 'cms' ->> 'legacy' = 'true' then
       -- An article published before the Studio: its original photograph may only go back on the site
       -- with a recorded licence and credit. Otherwise replace it (Media Library) or remove it.
       if coalesce(a.doc ->> 'image_removed', '') = 'true' or coalesce(a.doc -> 'legacy_image' ->> 'status', 'none') = 'none' then
