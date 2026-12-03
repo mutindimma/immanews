@@ -226,7 +226,8 @@ async function callGemini({ model, key, prompt, maxOut, retries, fetchFn, sleep 
     }
     const msg = j && j.error ? `${j.error.status || ""} ${j.error.message || ""}`.trim() : `HTTP ${r.status}`;
     // never pass the key back: Google does not echo it, but remove anything key-shaped to be sure
-    const safe = msg.replace(/AIza[0-9A-Za-z_-]{20,}/g, "[key]").slice(0, 300);
+    // (older keys start "AIza", newer Google keys start "AQ.")
+    const safe = msg.replace(/AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z_.-]{20,}/g, "[key]").replace(key, "[key]").slice(0, 300);
     if (r.status === 400 && /API key|API_KEY/i.test(msg) || r.status === 401 || r.status === 403) return { attempts, usage, error: "Gemini rejected the API key (GEMINI_API_KEY in Supabase). Check that it is correct, active and in the project with billing.", keyProblem: true };
     if ((r.status === 429 || r.status >= 500) && attempts <= retries) { last = safe; await sleep(r.status === 429 ? 8000 : 3000); continue; }
     if (r.status === 429) return { attempts, usage, error: "Gemini's rate limit was reached. Wait a minute and try again. (" + safe + ")" };
