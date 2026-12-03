@@ -70,7 +70,9 @@ async function makeImages(job, media) {
 // kept) and apply only what the editor changed. Its original photograph goes back on the site only
 // with a recorded licence; otherwise it must be replaced from the Media Library or removed.
 function legacyStoryFrom(job, images) {
-  const a = job.snapshot.article, d = a.doc || {}, seo = d.seo || {}, orig = d.legacy;
+  const a = job.snapshot.article, d = a.doc || {}, seo = d.seo || {};
+  // the exact original (field order matters for galleries and palettes); the database copy as a fallback
+  const orig = typeof d.legacy_text === "string" ? JSON.parse(d.legacy_text) : d.legacy;
   if (!orig || !orig.cms || !orig.cms.legacy) throw new Error("This earlier article has lost its original record; it cannot be republished safely.");
   const media = Object.fromEntries((job.snapshot.media || []).map((m) => [m.id, m]));
   const fm = media[a.featured_media], li = d.legacy_image || {};
@@ -86,7 +88,10 @@ function legacyStoryFrom(job, images) {
   Object.assign(s, {
     cms: { id: a.id, revision: a.version, legacy: true, order: orig.cms.order },
     title: a.title.trim(), category: a.category, author: !orig.author && (a.author_id || "desk") === "desk" ? undefined : a.author_id || orig.author,
-    subcategory: a.subcategory || undefined, keywords: a.tags && a.tags.length ? a.tags : undefined,
+    subcategory: a.subcategory || undefined,
+    // the Studio stores tags alphabetically: keep the original order when the tags themselves are unchanged
+    keywords: !(a.tags && a.tags.length) ? undefined
+      : Array.isArray(orig.keywords) && [...orig.keywords].sort().join("\n") === [...a.tags].sort().join("\n") ? orig.keywords : a.tags,
     summary: (d.subtitle || "").trim() || orig.summary, body,
     seoTitle: (seo.title || "").trim() || undefined,
     description: (seo.description || "").trim() || orig.description,

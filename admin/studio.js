@@ -97,7 +97,7 @@ async function showChallenge() {
 const NAV = [
   ["Overview", [["#/", "dash", "Dashboard"]]],
   ["Editorial", [["#/new", "plus", "Create Article"], ["#/import", "import", "Import Article"], ["#/articles", "list", "All Articles"], ["#/articles?s=draft", "draft", "Drafts"], ["#/articles?s=review", "eye", "Awaiting approval"], ["#/articles?s=published", "globe", "Published"]]],
-  ["Content", [["#/media", "image", "Media Library"]]],
+  ["Content", [["#/media", "image", "Media Library"], ["#/licences", "eye", "Image licence review"]]],
   ["Website (existing tools)", [["/ads-admin.html", "home", "Homepage & Advertising", 1], ["/directory-admin.html", "dir", "Business Directory", 1], ["/history-admin.html", "clock", "Today in History", 1], ["/resources-admin.html", "list", "Resource Centre", 1]]],
   ["Administration", [["#/activity", "log", "Activity Log"], ["#/settings", "gear", "Settings & Backups"]]],
 ];
@@ -175,6 +175,7 @@ async function route() {
     else if (path === "/import") { await viewArticles(main, ""); openImport((f) => newFromImport(f)); }
     else if (path.startsWith("/edit/")) await viewEditor(main, path.slice(6));
     else if (path === "/media") await viewMedia(main);
+    else if (path === "/licences") await viewLicences(main);
     else if (path === "/activity") await viewActivity(main);
     else if (path === "/settings") await viewSettings(main);
     else main.innerHTML = "<h1>Not found</h1>";
@@ -190,7 +191,8 @@ const crumb = (t) => { $("#crumb").textContent = t; document.title = t + " · IM
 async function viewDashboard(main) {
   crumb("Dashboard");
   sb.rpc("cms_expire_stuck_jobs").then(() => {}, () => {});
-  const [{ data: d, error }, legacy] = await Promise.all([sb.rpc("cms_dashboard"), legacyStories()]);
+  const [{ data: d, error }, legacy, review] = await Promise.all([sb.rpc("cms_dashboard"), legacyStories(), licenceQueue().catch(() => [])]);
+  const open = review.filter((r) => r.state === "open").length;
   if (error) throw error;
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
   const weekAgo = new Date(Date.now() - 7 * 864e5).toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
@@ -202,6 +204,7 @@ async function viewDashboard(main) {
   const max = Math.max(1, ...pill.map((x) => x[1]));
   const lToday = legacy.filter((s) => s.date.slice(0, 10) === today).length, lWeek = legacy.filter((s) => s.date.slice(0, 10) >= weekAgo).length;
   main.innerHTML = `<div class="page-h"><div><h1>Dashboard</h1><p>Real figures from the Studio and the live site. No traffic numbers are shown until a real analytics service is connected.</p></div></div>
+    ${open ? `<div class="notice warn"><b>${open} earlier ${open === 1 ? "photograph needs" : "photographs need"} licence review.</b> They stay on the live site as they are, but cannot be republished until reviewed. <a href="#/licences">Open the review queue</a></div>` : ""}
     ${!d.publisher_key_set ? `<div class="notice warn"><b>Publishing is not set up yet.</b> Finish the one-time setup in <a href="#/settings">Settings &amp; Backups</a> before your first publication.</div>` : ""}
     <div class="quick"><a class="btn btn-primary" href="#/new">${ico("plus")} Create Article</a><a class="btn" href="#/import">${ico("import")} Import Article</a><a class="btn" href="#/media">${ico("image")} Upload Media</a><a class="btn" href="/ads-admin.html" target="_blank" rel="noopener">${ico("home")} Manage Homepage</a><a class="btn" href="${SITE}/" target="_blank" rel="noopener">${ico("globe")} View Live Website</a></div>
     <div class="grid stats">
@@ -411,7 +414,7 @@ async function viewEditor(main, id) {
     if (li.status === "none" || !li.src) h = `<p>This article had no photograph.</p><button type="button" class="btn btn-primary" id="ph-change">Add a licensed photograph</button>`;
     else if (imageRemoved) h = `<div class="notice warn">The original photograph will <b>not</b> be republished. The article goes back on the site without it (and without any extra pictures that have no recorded licence).</div>
       <div class="quick" style="justify-content:center"><button type="button" class="btn btn-sm" id="ph-change">Use a licensed photograph instead</button><button type="button" class="btn btn-sm btn-ghost" id="lg-undo">Keep the original photograph</button></div>`;
-    else h = `<img src="${esc(li.src)}" alt=""><p><span class="hint">${esc(li.alt || "No alternative text")}</span></p>
+    else h = `${legacyPic(li.src)}<p><span class="hint">${esc(li.alt || "No alternative text")}</span></p>
       ${li.status === "recorded" ? `<span class="badge published">Licence recorded</span><p class="hint">${esc(c.credit || "")}${c.licence ? " · " + esc(c.licence) : ""}</p>`
         : `<div class="notice bad"><b>No verified licence.</b> This photograph was published before the Studio and its credit and licence were never recorded. It cannot be republished until you record its licence, replace it, or remove it. Nothing changes on the live site until you publish.</div>`}
       <div class="quick" style="margin:10px 0 0;justify-content:center"><button type="button" class="btn btn-sm" id="lg-rec">${li.status === "recorded" ? "Edit licence record" : "Record its licence"}</button><button type="button" class="btn btn-sm" id="ph-change">Replace</button><button type="button" class="btn btn-sm btn-ghost" id="lg-rm">Remove</button></div>
@@ -473,7 +476,7 @@ async function viewEditor(main, id) {
                social_description: $("#s-sdesc").value.trim(), social_media: socialMedia ? socialMedia.id : null, canonical: $("#s-canon").value.trim(), noindex: $("#s-noindex").checked },
         image: { caption: $("#f-caption").value.trim() }, sensitive: $("#f-sens").checked, editorial_note: $("#f-note").value.trim(),
         media_ids: ids, import_note: doc.import_note || "",
-        ...(isLegacy ? { migrated: true, legacy: doc.legacy, format: doc.format, legacy_image: legacyImage, image_removed: imageRemoved && !featured } : {}),
+        ...(isLegacy ? { migrated: true, legacy: doc.legacy, legacy_text: doc.legacy_text, format: doc.format, legacy_image: legacyImage, image_removed: imageRemoved && !featured } : {}),
       },
     };
   };
@@ -764,6 +767,41 @@ async function viewMedia(main) {
 }
 
 // ====================================================================== activity
+// ====================================================================== image licence review (earlier articles)
+// A picture stored on this site is shown; one hosted elsewhere is linked (the Studio only loads pictures from
+// this site and Supabase).
+function legacyPic(src) {
+  if (/^\/[^/]/.test(src || "")) return `<img src="${esc(src)}" alt="">`;
+  return /^https:\/\//.test(src || "") ? `<p><a class="btn btn-sm" href="${esc(src)}" target="_blank" rel="noopener noreferrer">Open the photograph</a><br><span class="hint">Hosted at ${esc(new URL(src).host)}</span></p>` : "";
+}
+// Earlier articles whose original photograph needs (or needed) a licence review, most urgent first
+async function licenceQueue() {
+  const { data, error } = await sb.from("cms_articles").select("id,title,slug,live_url,featured_media,version,live_version,deleted_at,doc").limit(1000);
+  if (error) throw error;
+  return (data || []).filter((a) => !a.deleted_at && a.doc && a.doc.migrated && a.doc.legacy_image && a.doc.legacy_image.review)
+    .map((a) => {
+      const li = a.doc.legacy_image;
+      const state = a.featured_media ? "replaced" : a.doc.image_removed ? "removed" : li.status === "recorded" ? "recorded" : "open";
+      return { a, li, review: li.review, state, pending: a.live_version != null && a.version > a.live_version };
+    })
+    .sort((x, y) => (x.state === "open" ? 0 : 1) - (y.state === "open" ? 0 : 1) || x.review.priority - y.review.priority || x.a.title.localeCompare(y.a.title));
+}
+async function viewLicences(main) {
+  crumb("Image licence review");
+  const rows = await licenceQueue();
+  const open = rows.filter((r) => r.state === "open");
+  const LABEL = { open: ["failed", "Needs review"], recorded: ["published", "Licence recorded"], replaced: ["published", "Replaced"], removed: ["review", "Will be removed"] };
+  const row = (r) => `<tr><td>${r.state === "open" ? `<span class="sm-only">Priority </span><b>${r.review.priority <= 8 ? r.review.priority : "–"}</b>` : ""}</td>
+    <td><a class="title" href="#/edit/${esc(r.a.id)}">${esc(r.a.title)}</a><br><span class="badge ${LABEL[r.state][0]}">${LABEL[r.state][1]}</span>${r.pending ? ' <span class="badge review">Not yet published</span>' : ""}
+      ${r.a.live_url ? ` <a class="hint" href="${esc(r.a.live_url)}" target="_blank" rel="noopener">View live</a>` : ""}</td>
+    <td class="hide-sm"><span class="hint">${esc(r.li.caption || "No caption")}</span>${legacyPic(r.li.src).replace("<img ", '<img style="max-width:160px;height:auto;display:block;margin-top:6px;border-radius:6px" ')}</td>
+    <td><p style="margin:0 0 6px">${esc(r.review.concern)}</p><p class="hint" style="margin:0"><b>Recommended:</b> ${esc(r.review.action)}</p></td></tr>`;
+  main.innerHTML = `<div class="page-h"><div><h1>Image licence review</h1><p>Photographs from articles published before the Studio whose licence was never recorded. They stay on the live site as they are. None can be republished until you record its licence, replace it or remove it in the article's Photo tab. Nothing here changes the live site.</p></div></div>
+    ${open.length ? `<div class="notice warn"><b>${open.length} to review</b>, most urgent first. Never record a licence you have not checked yourself.</div>` : `<div class="notice good">Every earlier photograph has been reviewed.</div>`}
+    <div class="table-wrap"><table class="list lic"><thead><tr><th>Priority</th><th>Article</th><th class="hide-sm">Current photograph</th><th>Concern and recommended action</th></tr></thead>
+    <tbody>${rows.map(row).join("") || `<tr><td colspan="4">No earlier articles are in the Studio yet.</td></tr>`}</tbody></table></div>`;
+}
+
 async function viewActivity(main) {
   crumb("Activity Log");
   const { data, error } = await sb.from("cms_activity").select("*").order("at", { ascending: false }).limit(300);

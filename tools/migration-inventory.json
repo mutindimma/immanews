@@ -1,9 +1,9 @@
 {
  "migrated": 21,
- "generated": "2026-12-03T18:42:38.586Z",
  "articles": [
   {
    "order": 0,
+   "id": "34b05d73-ffe9-4586-b850-6e8aad574b30",
    "slug": "study-abroad-2027-scholarships-kenyan-students",
    "title": "Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About",
    "date": "2026-12-02",
@@ -13,12 +13,14 @@
    "format": "markdown",
    "image": "/images/stories/study-abroad-2027-cover-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": [
     "deadlines"
    ]
   },
   {
    "order": 1,
+   "id": "4872bd2a-0aaa-4018-87f8-5c7197864e38",
    "slug": "jose-chameleone-dies-voice-that-united-east-africa",
    "title": "Jose Chameleone: The Voice That United East Africa",
    "date": "2026-12-02",
@@ -27,11 +29,13 @@
    "path": "/news/africa/jose-chameleone-dies-voice-that-united-east-africa/",
    "format": "markdown",
    "image": "/images/stories/legends-chameleone-1600.webp",
-   "imageStatus": "recorded",
+   "imageStatus": "unverified",
+   "reviewPriority": 1,
    "specialFeatures": []
   },
   {
    "order": 2,
+   "id": "b4e119fb-b5b7-4891-9beb-225e36391c67",
    "slug": "warren-buffett-dies-value-of-patience",
    "title": "Warren Buffett: The Man Who Taught the World the Value of Patience",
    "date": "2026-12-02",
@@ -41,10 +45,12 @@
    "format": "markdown",
    "image": "/images/stories/legends-buffett-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": []
   },
   {
    "order": 3,
+   "id": "cb4a4437-ca7e-4ee6-a41c-74b38eec9c8b",
    "slug": "michael-caine-dies-working-class-london-to-hollywood",
    "title": "Sir Michael Caine: From Working-Class London to Hollywood Immortality",
    "date": "2026-12-02",
@@ -54,10 +60,12 @@
    "format": "markdown",
    "image": "/images/stories/legends-caine-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": []
   },
   {
    "order": 4,
+   "id": "a9eca663-2bcc-4fc0-965e-6437756ce369",
    "slug": "real-cost-of-christmas-kenya-2026-family-budgets",
    "title": "The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?",
    "date": "2026-12-02",
@@ -67,6 +75,7 @@
    "format": "markdown",
    "image": "/images/stories/christmas-cost-kenya-banner-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": [
     "photos",
     "budgetCalc"
@@ -74,6 +83,7 @@
   },
   {
    "order": 5,
+   "id": "666298bc-25a3-4724-bd8d-8dce034e5814",
    "slug": "quiet-luxury-wardrobe-kenya",
    "title": "The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels",
    "date": "2026-11-28",
@@ -83,6 +93,7 @@
    "format": "markdown",
    "image": "/images/stories/style-tooled-leather-handbag-raddi-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": [
     "photos",
     "palettes",
@@ -94,6 +105,7 @@
   },
   {
    "order": 6,
+   "id": "90519ba4-41a7-40fb-9455-28f4b4aae872",
    "slug": "christmas-kenya-2026-celebrating-on-a-budget",
    "title": "The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices",
    "date": "2026-11-28",
@@ -103,12 +115,14 @@
    "format": "markdown",
    "image": "/images/stories/christmas-tabletop-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": [
     "photos"
    ]
   },
   {
    "order": 7,
+   "id": "1e4037b6-5772-4e78-a490-c795abde714b",
    "slug": "quiet-luxury-affordable-home-decor",
    "title": "Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune",
    "date": "2026-11-28",
@@ -118,6 +132,7 @@
    "format": "markdown",
    "image": "/images/stories/quiet-luxury-living-room-1600.webp",
    "imageStatus": "recorded",
+   "reviewPriority": null,
    "specialFeatures": [
     "photos",
     "palettes"
@@ -125,6 +140,7 @@
   },
   {
    "order": 8,
+   "id": "9fe951f1-da1a-4c9d-9b8b-2172eb4a281d",
    "slug": "ecitizen-hacking-claim-change-passwords",
    "title": "eCitizen Users Told to Change Passwords as Government Probes Hacking Claim",
    "date": "2026-11-25",
@@ -134,10 +150,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 10,
    "specialFeatures": []
   },
   {
    "order": 9,
+   "id": "3ca0ab4b-ccd3-438a-b5cf-df47a7aa6a4c",
    "slug": "kws-ol-pejeta-rhino-count-17-deaths",
    "title": "KWS Begins Rhino-by-Rhino Count at Ol Pejeta After 17 Deaths",
    "date": "2026-11-25",
@@ -147,10 +165,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1790866268427-52d90d386804?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 2,
    "specialFeatures": []
   },
   {
    "order": 10,
+   "id": "e1ff264f-d08a-4f03-9d76-5a062274f898",
    "slug": "hustler-fund-ksh5-billion-loan-limit-ksh150000",
    "title": "Ruto Adds Ksh5 Billion to Hustler Fund and Lifts Loans to Ksh150,000",
    "date": "2026-11-25",
@@ -160,10 +180,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1637997840862-9aafaf835eed?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 7,
    "specialFeatures": []
   },
   {
    "order": 11,
+   "id": "ec9e884b-d6fb-472a-b12f-aa42df72ac7b",
    "slug": "huawei-guilty-trade-secrets-conspiracy",
    "title": "US Jury Finds Huawei Guilty of Trade Secrets Conspiracy and Bank Fraud",
    "date": "2026-11-25",
@@ -173,10 +195,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1779517670485-2976bc8e81b2?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 3,
    "specialFeatures": []
   },
   {
    "order": 12,
+   "id": "f28d9536-9b80-4f62-a3b5-bcdfd2761ad8",
    "slug": "china-first-foreign-astronaut-pakistan-zeeshan-ali",
    "title": "China Flies Its First Foreign Astronaut as Pakistan's Zeeshan Ali Heads to Tiangong",
    "date": "2026-11-25",
@@ -186,10 +210,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1541185934-01b600ea069c?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 10,
    "specialFeatures": []
   },
   {
    "order": 13,
+   "id": "64e9d449-4754-4df0-8318-c62ff180459c",
    "slug": "mirriam-cherop-wins-atapuerca-cross-country",
    "title": "Kenya's Mirriam Cherop Wins Thrilling Cross-Country Race in Spain",
    "date": "2026-11-23",
@@ -199,10 +225,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1760114852702-9c65fe257a52?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 4,
    "specialFeatures": []
   },
   {
    "order": 14,
+   "id": "2aa78f0a-017d-4246-90db-9582fb0c53cd",
    "slug": "kabras-sugar-beat-kcb-kenya-cup-opener",
    "title": "Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener",
    "date": "2026-11-23",
@@ -212,10 +240,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1791714997655-bd35fd515db9?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 5,
    "specialFeatures": []
   },
   {
    "order": 15,
+   "id": "55ca9a67-05ae-4068-b9db-28e2ddefc749",
    "slug": "liverpool-beat-manchester-united-4-0",
    "title": "Liverpool Thrash Manchester United 4-0 in Premier League Showdown",
    "date": "2026-11-23",
@@ -225,10 +255,12 @@
    "format": "paragraphs",
    "image": "/images/stories/football-stadium-aerial-1600.webp",
    "imageStatus": "unverified",
+   "reviewPriority": 9,
    "specialFeatures": []
   },
   {
    "order": 16,
+   "id": "93eeb069-72dc-4f23-af49-0aefee5f594e",
    "slug": "medically-assisted-weight-loss-kenya",
    "title": "Medically Assisted Weight Loss: Safe Options and Medical Support Explained",
    "date": "2026-11-23",
@@ -238,12 +270,14 @@
    "format": "paragraphs",
    "image": "/images/stories/doctor-patient-consultation-1600.webp",
    "imageStatus": "unverified",
+   "reviewPriority": 8,
    "specialFeatures": [
     "extraImages"
    ]
   },
   {
    "order": 17,
+   "id": "933163ad-3113-4ff5-9cfe-461ce8d32470",
    "slug": "high-protein-high-fibre-kenyan-meals",
    "title": "7 High-Protein, High-Fibre Kenyan Meals for Healthy Weight Management",
    "date": "2026-11-23",
@@ -253,10 +287,12 @@
    "format": "markdown",
    "image": "https://images.unsplash.com/photo-1666181551815-b9adecb24e46?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 10,
    "specialFeatures": []
   },
   {
    "order": 18,
+   "id": "878de3f7-2f3d-4e84-a90d-5571ba6d4bc9",
    "slug": "kenyan-passport-application-guide-2026",
    "title": "How to Apply for a Kenyan Passport in 2026: Fees, Requirements and Step-by-Step Guide",
    "date": "2026-11-23",
@@ -266,10 +302,12 @@
    "format": "markdown",
    "image": "https://images.unsplash.com/photo-1577345848762-8b7cab61de4d?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 10,
    "specialFeatures": []
   },
   {
    "order": 19,
+   "id": "75be4cc3-9ced-495b-82be-da5801988802",
    "slug": "opposition-quits-iebc-talks-2027-reforms",
    "title": "Opposition Quits IEBC Talks, Saying 2027 Reform Concerns Were Ignored",
    "date": "2026-11-19",
@@ -279,10 +317,12 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1675855549790-20aabcde8db2?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 10,
    "specialFeatures": []
   },
   {
    "order": 20,
+   "id": "7d7c089d-966e-4507-b2a1-43801e0c41af",
    "slug": "nairobi-building-collapses-nine-killed",
    "title": "Nine Killed in Two Nairobi Construction Collapses in Two Days",
    "date": "2026-11-14",
@@ -292,6 +332,7 @@
    "format": "paragraphs",
    "image": "https://images.unsplash.com/photo-1741916541913-7203d2be5e6e?auto=format&fit=crop&w=1600&q=75",
    "imageStatus": "unverified",
+   "reviewPriority": 6,
    "specialFeatures": []
   }
  ]

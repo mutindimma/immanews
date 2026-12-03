@@ -4,6 +4,8 @@ import http from "http"; import fs from "fs"; import path from "path"; import cr
 import { makeDb, ED } from "./db.mjs";
 const [repo, testSite, port = "8094"] = process.argv.slice(2);
 const db = await makeDb(repo);
+// optional extra SQL to load after the schema (for example the migrated articles): SHIM_SEED=file1.sql;file2.sql
+for (const f of (process.env.SHIM_SEED || "").split(";").filter(Boolean)) await db.exec(fs.readFileSync(f, "utf8"));
 const ORIGIN = `http://localhost:${port}`;
 const files = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1")), "storage");
 fs.mkdirSync(files, { recursive: true });

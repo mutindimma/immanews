@@ -39,7 +39,8 @@ const job = async (id) => (await as(db, "service", "select * from cms_publish_jo
 
 console.log("Image licence rules");
 let r = row("hustler-fund-ksh5-billion-loan-limit-ksh150000");
-ok("13 photographs flagged as unverified", rows.filter((x) => x.doc.legacy_image.status === "unverified").length === 13);
+ok("14 photographs flagged as unverified (13 without a licence + the Chameleone graphic)", rows.filter((x) => x.doc.legacy_image.status === "unverified").length === 14 && row("jose-chameleone-dies-voice-that-united-east-africa").doc.legacy_image.status === "unverified");
+ok("every flagged photograph has a review priority and note", rows.filter((x) => x.doc.legacy_image.status === "unverified").every((x) => x.doc.legacy_image.review && x.doc.legacy_image.review.priority && x.doc.legacy_image.review.concern));
 ok("a licence already recorded in the article's own gallery is recognised", row("quiet-luxury-wardrobe-kenya").doc.legacy_image.status === "recorded" && row("quiet-luxury-wardrobe-kenya").doc.legacy_image.credit.licence === "CC0 1.0");
 ok("its photograph is flagged as unverified", r.doc.legacy_image.status === "unverified");
 const edited = { ...r.doc, body_md: r.doc.body_md.replace(/\.(\s|$)/, ". (Corrected.)$1") };
@@ -89,10 +90,10 @@ let same = 0, diffs = [];
 for (const x of recorded) {
   const s = storyFrom({ snapshot: { article: { ...x, version: 1 }, media: [], requested_at: "2026-12-03T10:00:00Z" } }, {});
   const o = files[x.slug];
-  const keys = [...new Set([...Object.keys(s), ...Object.keys(o)])].filter((k) => k !== "updated" && canon(s[k]) !== canon(o[k]));
+  const keys = [...new Set([...Object.keys(s), ...Object.keys(o)])].filter((k) => k !== "updated" && JSON.stringify(s[k]) !== JSON.stringify(o[k]));
   if (keys.length) diffs.push(x.slug + ": " + keys.join(",")); else same++;
 }
-ok(`all ${recorded.length} articles without an unverified photograph are unchanged apart from the "updated" date`, !diffs.length, diffs.join(" | "));
+ok(`all ${recorded.length} articles without an unverified photograph are unchanged apart from the "updated" date (exact field order)`, !diffs.length, diffs.join(" | "));
 const unver = rows.filter((x) => x.doc.legacy_image.status === "unverified" && x.slug !== "hustler-fund-ksh5-billion-loan-limit-ksh150000");
 ok("the publisher also refuses an unverified photograph (second safeguard)", unver.every((x) => /no verified licence/.test((() => { try { storyFrom({ snapshot: { article: { ...x }, media: [], requested_at: "2026-12-03T10:00:00Z" } }, {}); return ""; } catch (e) { return e.message; } })())));
 const bad = row("china-first-foreign-astronaut-pakistan-zeeshan-ali");

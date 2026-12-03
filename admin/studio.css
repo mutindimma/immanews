@@ -280,3 +280,15 @@ dialog.modal::backdrop { background: rgba(7,28,70,.55); }
   .src-row { grid-template-columns: 1fr; }
 }
 .legacy-body { width: 100%; min-height: 480px; font: 15px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper, #fff); color: inherit; resize: vertical; }
+.sm-only { display: none; }
+@media (max-width: 640px) {
+  table.lic thead { display: none; }
+  table.lic, table.lic tbody, table.lic tr, table.lic td { display: block; }
+  table.lic td { overflow-wrap: anywhere; }
+  table.lic tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  table.lic td { border: 0; padding: 4px 14px; }
+  table.lic td:empty { display: none; }
+  table.lic .sm-only { display: inline; }
+}
+/* the main column may shrink below its content (long page titles in the top bar truncate instead of widening the page) */
+.work { min-width: 0; }
