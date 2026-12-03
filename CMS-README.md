@@ -70,7 +70,28 @@ IMMA News's own content management system, at **https://immanews.com/admin/**. I
 | supabase-js | 2.45.4 | MIT | `admin/vendor/supabase-2.45.4.min.js` |
 | sharp (publisher only, installed in GitHub Actions) | 0.33.5 | Apache-2.0 | not in the repository |
 
-## Deployment (after approval)
+## Deployment record (3 December 2026)
+
+| Item | Value |
+|---|---|
+| Production before the Studio | commit `7376043853d397b5ac963bcad2e0c55273fd9ca2` |
+| Backup tag (on GitHub) | `backup/pre-editorial-studio-2026-12-03` |
+| Offline backup | `backups/immanews-production-pre-cms-2026-12-03.bundle` (18 MB, a complete copy of the repository; kept outside the repository) |
+| Merged to `main` (fast-forward, approved by the editor-in-chief) | commit `ad43277` |
+| Public pages changed by the merge | None except `robots.txt` (adds `Disallow: /admin/`). Every article and section page builds identically. |
+| Security state at deployment | The Studio tables and the `cms-publish` function did not exist yet, so nothing privileged could run; no drafts, articles or credentials were in the repository. |
+
+### Rolling back the Studio
+Either of these restores the site exactly as it was before the Studio:
+
+1. **Revert (keeps history):** `git checkout main`, then `git revert --no-edit 7376043..ad43277`, then `git push origin main`.
+2. **Restore the backup tag's files:** `git checkout backup/pre-editorial-studio-2026-12-03 -- .`, then commit and push.
+
+Then, if wanted: delete the `cms-publish` Edge Function and the `CMS_GITHUB_TOKEN` secret in Supabase, delete the `CMS_PUBLISH_KEY` secret in GitHub, and revoke the GitHub token. The Studio tables can stay (they are private) or be dropped. Articles published from the Studio are files in `content/articles/`; remove them and rebuild to take them off the site.
+
+From the offline bundle (if GitHub were unavailable): `git clone immanews-production-pre-cms-2026-12-03.bundle immanews-restore`.
+
+## Deployment steps (for future reference)
 1. Back up the live site: tag the current `main` (for example `backup/pre-editorial-studio-YYYY-MM-DD`) and push the tag.
 2. Fast-forward `main` to `feature/imma-editorial-studio` and push. This adds `/admin/`, the publisher workflow and the build hooks; **no public page changes** (verified: every article page builds identically).
 3. Complete the one-time setup in `CMS-SECURITY.md`.
