@@ -4,6 +4,8 @@ import http from "http"; import fs from "fs"; import path from "path"; import cr
 import { makeDb, ED } from "./db.mjs";
 const [repo, testSite, port = "8094"] = process.argv.slice(2);
 const db = await makeDb(repo);
+// optional extra SQL to load after the schema (for example supabase/ai-writer.sql): SHIM_SEED=file1.sql;file2.sql
+for (const f of (process.env.SHIM_SEED || "").split(";").filter(Boolean)) await db.exec(fs.readFileSync(f, "utf8"));
 const ORIGIN = `http://localhost:${port}`;
 const files = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1")), "storage");
 fs.mkdirSync(files, { recursive: true });
@@ -95,6 +97,41 @@ async function publishFn(req, res) {
   p.stdout.pipe(log); p.stderr.pipe(log);
   send(res, 200, { job });
 }
+// "ai-writer" Edge Function stand-in: the real core.js with SIMULATED Gemini replies and source pages
+// (nothing leaves this computer). /__test/ai?reply=... chooses the next simulated reply.
+let aiNext = "good";
+const AI_PAGE = (t) => `<html><head><title>Official statement</title><meta property="article:published_time" content="2026-12-02"></head><body><p>${t.repeat(8)}</p></body></html>`;
+const aiReply = (kind) => JSON.stringify(kind === "refuse" ? { refused: true, refusal_reason: "The sources do not give enough detail for an accurate article." } : {
+  refused: false, headline: "Treasury says county allocations will be released by 15 December", subtitle: "The National Treasury set a date for county funds",
+  excerpt: "County allocations will be released by 15 December, the Treasury said.",
+  body_markdown: "The National Treasury said on 2 December 2026 that county allocations will be released by 15 December, according to [its statement](https://www.treasury.go.ke/press/budget-update).\n\n## What was announced\n\n" + "The statement gave the date and no further detail. ".repeat(12),
+  sources: [{ name: "National Treasury", url: "https://www.treasury.go.ke/press/budget-update" }],
+  claims: [{ claim: "Allocations by 15 December", source_url: "https://www.treasury.go.ke/press/budget-update", supported: "yes" }, { claim: "Counties welcomed the date", source_url: "", supported: "no" }],
+  fact_check: { summary: "The date is in the Treasury statement; reactions are not.", unverified: ["Whether all 47 counties are included"], date_check: { event_date: "2 December 2026", source_published: "2 December 2026", is_current: true, note: "" } },
+  seo: { title: "County allocations by 15 December", description: "The Treasury set 15 December for county allocations.", focus_keyword: "county allocations", tags: ["Treasury"] },
+  image_suggestions: [{ description: "The Treasury building in Nairobi", where_to_look: "Wikimedia Commons", licence_note: "" }], sensitive: true, flags: [] });
+async function aiFetch(url, opts = {}) {
+  if (url.startsWith("https://generativelanguage.googleapis.com/")) {
+    if (aiNext === "badkey") return new Response(JSON.stringify({ error: { code: 400, status: "INVALID_ARGUMENT", message: "API key not valid." } }), { status: 400 });
+    const r = { candidates: [{ content: { parts: [{ text: aiReply(aiNext) }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 2800, candidatesTokenCount: 1100, thoughtsTokenCount: 600, totalTokenCount: 4500 } };
+    aiNext = "good";
+    return new Response(JSON.stringify(r), { status: 200, headers: { "content-type": "application/json" } });
+  }
+  if (/treasury\.go\.ke|health\.go\.ke/.test(url)) return new Response(AI_PAGE("The National Treasury said on 2 December 2026 that county allocations will be released by 15 December. "), { status: 200, headers: { "content-type": "text/html" } });
+  return new Response("not found", { status: 404, headers: { "content-type": "text/html" } });
+}
+async function aiFn(req, res) {
+  const c = claimsOf(req);
+  const input = JSON.parse((await readBody(req)).toString() || "{}");
+  const core = await import(new URL("file:///" + path.join(repo, "supabase", "functions", "ai-writer", "core.js").replace(/\\/g, "/")).href);
+  const wrap = async (fn) => { try { return { data: await fn(), error: null }; } catch (e) { return { data: null, error: { message: e.message, code: e.code } }; } };
+  const out = await core.handle(input, {
+    rpcUser: (n, a) => wrap(() => rpc(c, n, a)), rpcAdmin: (n, a) => wrap(() => rpc({ role: "service_role" }, n, a)),
+    selectUser: (t, id) => wrap(async () => (await asRole(c, (tx) => tx.query(`select id, title, doc from public.${ident(t)} where id = $1`, [id]))).rows[0] || null),
+    fetch: aiFetch, geminiKey: "simulated-key", sleep: async () => {},
+  });
+  return send(res, out.status, out.body);
+}
 http.createServer(async (req, res) => {
   const u = new URL(req.url, ORIGIN); const p = decodeURIComponent(u.pathname);
   try {
@@ -107,6 +144,8 @@ http.createServer(async (req, res) => {
     if (p.startsWith("/rest/v1/rpc/")) { const body = JSON.parse((await readBody(req)).toString() || "{}"); try { return send(res, 200, await rpc(claimsOf(req), p.slice(13), body)); } catch (e) { return pgErr(res, e); } }
     if (p.startsWith("/rest/v1/")) return rest(req, res, p.slice(9), u.searchParams);
     if (p.startsWith("/functions/v1/cms-publish")) return publishFn(req, res);
+    if (p.startsWith("/functions/v1/ai-writer")) return aiFn(req, res);
+    if (p === "/__test/ai") { aiNext = u.searchParams.get("reply") || "good"; return send(res, 200, { ok: true }); }
     if (p.startsWith("/storage/v1/object/sign/cms-media")) {
       const rest = p.slice("/storage/v1/object/sign/cms-media".length).replace(/^\//, "");
       if (req.method === "GET") { const t = tokens.get(u.searchParams.get("token")); if (!t || t !== rest) return send(res, 400, { message: "bad token" }); res.writeHead(200, { "Content-Type": "image/webp" }); return res.end(fs.readFileSync(path.join(files, t.replace(/\//g, "_")))); }

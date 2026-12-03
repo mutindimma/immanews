@@ -279,3 +279,9 @@ dialog.modal::backdrop { background: rgba(7,28,70,.55); }
   table.list .hide-sm { display: none; }
   .src-row { grid-template-columns: 1fr; }
 }
+/* AI draft report in the editor */
+.ai-report summary { cursor: pointer; }
+.ai-report ul { margin: 6px 0 10px; padding-left: 20px; }
+.ai-report .table-wrap { margin: 6px 0 10px; }
+/* the main column may shrink below its content (long page titles in the top bar truncate instead of widening the page) */
+.work { min-width: 0; }
