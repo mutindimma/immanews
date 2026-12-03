@@ -149,3 +149,42 @@ The 3 published articles are intact, and each backup copy is identical to the li
 **Not included:** the image files themselves. Only their records were backed up. The published web sizes are in the git backup; the originals stay in private storage, which no stage of the migration touches.
 
 **Reverse:** `drop schema cms_backup_20261203 cascade;`. This removes only the backup.
+
+### Stage 2: publish check (completed 3 December 2026)
+
+Script: `supabase/migration-2026-12/2-publish-rules.sql`. I ran it at your request.
+
+**Before running** (read-only):
+- the backup exists and the counts match: articles 5/5, revisions 10/10, media 5/5, jobs 9/9, activity 30/30;
+- the 3 published articles are identical to their backups;
+- the live function was byte-for-byte the backup-tag version (md5 `5d3a2f38…`, 4,007 characters).
+
+**Result line:**
+
+`new image-licence check installed: true | same as Stage 1 backup: false | signed-in editors may call it: true | published Studio articles: 3 | migrated articles so far: 0`
+
+**Checks afterwards:**
+
+- **Function security settings are unchanged:**
+
+  | Setting | Value |
+  |---|---|
+  | Owner | `postgres` |
+  | Runs with owner's rights | yes |
+  | `search_path` | `public` |
+  | Permissions | `{=X/postgres, postgres=X/postgres, authenticated=X/postgres}` |
+  | Functions with this name | exactly one |
+
+- **Everything else is untouched:** every other Studio function matches its Stage 1 copy, and the access-policy count matches the backup.
+- **Unauthorised requests are refused:**
+  - a visitor calling the function directly gets **403 "Please sign in."**, before any article is read;
+  - the publishing function without sign-in returns **401 "Please sign in."**
+- **The public site is unchanged.** All 24 articles return 200 with the correct canonical address. RSS lists 24, the sitemap 24, the homepage 24. These pages are byte-identical to the backup tag:
+  - the homepage, `feed.xml` and `sitemap.xml`;
+  - the news, Kenya, politics, education and lifestyle pages;
+  - `rss/kenya.xml`.
+- **The Studio loads** at /admin/ and asks for the authenticator code. Checking its dashboard needs the editor's code.
+
+**Note:** the visitor role can technically call this function. That is Postgres's default for every function and is unchanged by Stage 2. The function's first step refuses anyone who isn't a signed-in administrator with a verified authenticator code. Withdrawing the default permission would be optional extra hardening.
+
+**Reverse:** `supabase/migration-2026-12/2-rollback.sql`.
