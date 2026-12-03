@@ -7,7 +7,7 @@
 | Sign-in | Google sign-in through Supabase Auth (already used by the site), then a 6-digit code from an authenticator app (TOTP multi-factor). The Studio refuses to work until both are done. |
 | Authorisation | Enforced **in the database**, not in the page: every table has row-level security, and every Studio function checks `is_admin()` **and** that the session passed multi-factor (`aal2`). A copied page, a hidden address or a modified browser cannot read drafts or change anything. |
 | Writing content | Articles, versions, publish jobs and the activity log cannot be written directly. Only checked functions can (`cms_save_article`, `cms_workflow`, `cms_request_publish`, `cms_restore_revision`). They enforce versions, workflow rules, the checklist and image licences. |
-| Publishing | Only the `cms-publish` Edge Function can start the GitHub publisher. It verifies the caller's token and passes the request to the database checks above. The GitHub token is stored only in Supabase's encrypted function secrets, never in the website, the browser or the repository. |
+| Publishing | Only the `cms-publish` Edge Function can start the GitHub publisher. It accepts requests only from immanews.com and passes every request to the database checks above (sign-in token, administrator, authenticator code), so a missing or forged sign-in is refused before anything happens. The GitHub token is stored only in Supabase's encrypted function secrets, never in the website, the browser or the repository. |
 | Publisher reporting | GitHub reports progress with a separate random key (`CMS_PUBLISH_KEY`). The database keeps only its SHA-256 fingerprint. With it, the publisher can claim queued jobs and report on them, nothing else. |
 | Pasted or imported text | Cleaned with DOMPurify, converted to Markdown, and rendered by the site's renderer with raw HTML switched off for Studio articles. The publisher also refuses to deploy a page whose article body contains scripts, frames, event handlers or `javascript:` links. |
 | Uploads | JPG, PNG and WebP only, checked by the file's actual bytes (not its name), 15 MB maximum, at least 600 px wide. Pictures are re-encoded in the browser (removing hidden data such as GPS location), stored under random names in a **private** bucket, and limited by storage policies on the server too. |
@@ -38,7 +38,15 @@ Supabase → **SQL Editor** → New query → paste the whole of `supabase/cms.s
 
 ### 3. The publish function (Supabase → Edge Functions)
 - **Deploy a new function** named exactly `cms-publish`, using the editor, and paste the contents of `supabase/functions/cms-publish/index.ts`.
-- Keep **"Verify JWT"** switched on.
+- **Function → Settings → "Verify JWT with legacy secret": OFF.** The IMMA project signs sign-ins with an ECC key (Settings → JWT Keys), and that front-door check only accepts the old shared secret, so it would refuse genuine sign-ins. The function does its own checks instead: every request goes to the database, which verifies the sign-in token (ECC keys included), the administrator role and the authenticator code before anything happens. Supabase recommends exactly this ("OFF with JWT and custom auth logic").
+- **Do not disable the legacy API keys** (Settings → API Keys → Legacy) without first updating the function: it uses the automatically provided `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
+
+### Setup record (3 December 2026)
+| Step | Done | Verified |
+|---|---|---|
+| 1. Database | `supabase/cms.sql` run in the SQL Editor (Free plan, project `gbajbqczpwdxghgpgsoo`); file fingerprint `af9f3070…` | 6 tables with RLS on, 10 policies, 18 functions, private `cms-media` bucket; anonymous reads and calls refused on production |
+| 2. Sign-in settings | No change needed: redirect `https://immanews.com/**` already allowed; TOTP enabled | Checked in the dashboard |
+| 3. Publish function | `cms-publish` deployed (fingerprint `3bdd9c40…`), legacy JWT check OFF (approved by the editor-in-chief) | No sign-in, forged tokens (HS256 and ES256), the public key, other websites and wrong methods all refused |
 
 ### 4. The GitHub token (you create it; it goes only into Supabase)
 1. GitHub → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
