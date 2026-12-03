@@ -564,7 +564,7 @@ async function viewEditor(main, id) {
       if (row && ["draft", "failed"].includes(s)) h += B("a-submit", "Submit for review");
       if (row && !approved && ["draft", "review", "failed", "published"].includes(s) && (s !== "published" || pending)) h += B("a-approve", "Approve…", "btn-yellow");
       // an approved article whose publication failed can be published again straight away
-      if (row && approved && (s === "approved" || s === "failed" || pending)) h += B("a-publish", pending ? "Publish changes" : s === "failed" ? "Try publishing again" : "Publish now", "btn-primary");
+      if (row && approved && (["approved", "failed", "review", "draft"].includes(s) || pending)) h += B("a-publish", pending ? "Publish changes" : s === "failed" ? "Try publishing again" : "Publish now", "btn-primary");
       if (row && row.live_url) h += `<a class="btn" href="${esc(row.live_url)}" target="_blank" rel="noopener">View live</a>`;
       if (row) h += B("a-more", "More…");
     }
