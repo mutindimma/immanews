@@ -47,6 +47,8 @@ Supabase → **SQL Editor** → New query → paste the whole of `supabase/cms.s
 | 1. Database | `supabase/cms.sql` run in the SQL Editor (Free plan, project `gbajbqczpwdxghgpgsoo`); file fingerprint `af9f3070…` | 6 tables with RLS on, 10 policies, 18 functions, private `cms-media` bucket; anonymous reads and calls refused on production |
 | 2. Sign-in settings | No change needed: redirect `https://immanews.com/**` already allowed; TOTP enabled | Checked in the dashboard |
 | 3. Publish function | `cms-publish` deployed (fingerprint `3bdd9c40…`), legacy JWT check OFF (approved by the editor-in-chief) | No sign-in, forged tokens (HS256 and ES256), the public key, other websites and wrong methods all refused |
+| 4. GitHub token | Fine-grained token "IMMA Editorial Studio": `mutindimma/immanews` only; Actions read & write, Contents read, Metadata read; no account permissions; expires 1 Dec 2027. Saved by the editor-in-chief as the Supabase secret `CMS_GITHUB_TOKEN` | Secret listed in Supabase; permissions confirmed on GitHub |
+| 5. Studio sign-in and publisher key | Editor-in-chief signed in with Google and enrolled an authenticator app (1 verified TOTP factor); created the publisher key in the Studio and saved it as the GitHub Actions secret `CMS_PUBLISH_KEY` | A manual run of "Editorial Studio publish" with no job reported "No queued Editorial Studio jobs." (the keys match); nothing was published |
 
 ### 4. The GitHub token (you create it; it goes only into Supabase)
 1. GitHub → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
