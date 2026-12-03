@@ -27,6 +27,9 @@ for (const f of ["news.js", "series-feed.js"]) {
   if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8") + "\n;this.NEWS = typeof NEWS !== 'undefined' ? NEWS : this.NEWS;", sandbox);
 }
 const NEWS = sandbox.NEWS || [];
+// Articles published from the Editorial Studio (content/articles/*.json) count too: feeds and category links
+const CMS_DIR = path.join(ROOT, "content", "articles");
+if (fs.existsSync(CMS_DIR)) for (const f of fs.readdirSync(CMS_DIR).filter((x) => x.endsWith(".json")).sort()) NEWS.push(JSON.parse(fs.readFileSync(path.join(CMS_DIR, f), "utf8")));
 const SERIES = sandbox.window.SERIES_FEED || [];
 const cats = new Set([...NEWS, ...SERIES].map((n) => n.category).filter(Boolean));
 const year = new Date().getFullYear();

@@ -36,6 +36,17 @@ if (process.env.IMMA_DRAFTS === "1" && fs.existsSync(path.join(ROOT, "drafts")))
 const SERIES_FILE = path.join(ROOT, "series-feed.js");
 if (fs.existsSync(SERIES_FILE)) vm.runInContext(fs.readFileSync(SERIES_FILE, "utf8"), sandbox);
 const NEWS = sandbox.NEWS;
+// Articles published from IMMA News Editorial Studio: one JSON file per story in content/articles/
+// (written by tools/cms_publish.js). Same fields as news.js; "cms" marks them so pasted HTML is never rendered.
+const CMS_DIR = path.join(ROOT, "content", "articles");
+if (fs.existsSync(CMS_DIR)) {
+  for (const f of fs.readdirSync(CMS_DIR).filter((x) => x.endsWith(".json")).sort()) {
+    const st = JSON.parse(fs.readFileSync(path.join(CMS_DIR, f), "utf8"));
+    if (!st.cms || !st.title || !st.slug || !st.date || !st.category) throw new Error(`content/articles/${f} is missing required fields`);
+    st.format = "markdown";
+    NEWS.push(st);
+  }
+}
 const SERIES = (sandbox.window.SERIES_FEED || []).filter((s) => !s.draft);
 const SERIES_INFO = sandbox.window.SERIES_INFO;
 const AUTHORS = JSON.parse(fs.readFileSync(path.join(__dirname, "authors.json"), "utf8"));
@@ -89,106 +100,11 @@ function altText(s) {
 }
 
 // ---------- story body ----------
-function inline(t) {
-  return esc(t)
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, (m, a, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${a}</a>`)
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
-}
-// Editorial components, written into a markdown article. Each appears only when the article uses it:
-//   ::: takeaways            ::: explainer What is X?     ::: timeline         ::: recipe Title
-//   - point                  text…                        - **1963** event…    ### Ingredients / ### Method
-//   :::                      :::                          :::                  :::
-//   ::: faq   (### Question, then the answer)              ::: note Title (a short boxed note)
-//   > A quotation            > — Name, role   (pull quote with attribution)
-//   [[video:YOUTUBE_ID|Title]]   a YouTube video that loads only when played (privacy-enhanced)
-//   [[gallery:a,b,c]]            photos from the article's "photos" list, as a gallery
-const BOXES = { takeaways: "Key takeaways", explainer: "Explainer", timeline: "Timeline", recipe: "Recipe", faq: "Frequently asked questions", note: "Note" };
-function components(src) {
-  return String(src).replace(/\r/g, "")
-    // ::: facts — "Label: value" lines shown as a compact key-facts list (status, deadline, level)
-    .replace(/^:::[ \t]*facts[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (m, inner) => {
-      const rows = inner.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(":"); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
-      return `\n\n<dl class="art-facts">${rows.map(([k, v]) => `<div><dt>${inline(k)}</dt><dd>${inline(v)}</dd></div>`).join("")}</dl>\n\n`;
-    })
-    // ::: checklist Title — "- item" lines become tick boxes (ticks are kept on the reader's device only)
-    .replace(/^:::[ \t]*checklist[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, title, inner) => {
-      const heading = (title || "").trim() || "Checklist";
-      const id = "ck-" + U.slugify(heading, 30);
-      const items = inner.split("\n").map((l) => l.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean);
-      return `\n\n<aside class="art-box art-box--checklist" aria-labelledby="${id}"><p class="art-box-h" id="${id}">${esc(heading)}</p><ul class="art-checklist" data-checklist="${id}">${items.map((x, i) => `<li><label><input type="checkbox" data-ck="${i}"> <span>${inline(x)}</span></label></li>`).join("")}</ul></aside>\n\n`;
-    })
-    .replace(/^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, kind, title, inner) => {
-    const heading = (title || "").trim() || BOXES[kind];
-    let html = markdown(inner).replace(/<(\/?)h2>/g, "<$1h3>");   // headings inside a box are sub-headings
-    if (kind === "faq") html = html.replace(/<h[23]>([\s\S]*?)<\/h[23]>/g, '<h3 class="art-faq-q">$1</h3>');
-    return `\n\n<aside class="art-box art-box--${kind}"${kind === "timeline" ? "" : ""} aria-label="${esc(heading)}"><p class="art-box-h">${esc(heading)}</p>${html}</aside>\n\n`;
-  });
-}
-function quoteBlock(lines) {
-  const text = [], by = [];
-  lines.forEach((l) => { const t = l.replace(/^>\s?/, ""); (/^(—|--|-)\s/.test(t) ? by : text).push(t.replace(/^(—|--|-)\s/, "")); });
-  return `<blockquote class="art-quote"><p>${inline(text.join(" "))}</p>${by.length ? `<footer>— ${inline(by.join(" "))}</footer>` : ""}</blockquote>`;
-}
-function videoEmbed(id, title) {
-  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return "";
-  return `<figure class="art-video"><button type="button" class="art-video-play" data-yt="${esc(id)}" aria-label="Play video: ${esc(title || "video")}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="art-video-icon" aria-hidden="true"></span></button>${title ? `<figcaption><span class="bf-cap">${esc(title)}</span> <span class="bf-credit">Video: YouTube</span></figcaption>` : ""}</figure>`;
-}
-// The small Markdown subset the guides use: ### headings, lists, tables, bold/italic, links, <figure> blocks.
-function markdown(src) {
-  const out = [];
-  const blocks = String(src).replace(/\r/g, "").split(/\n\s*\n/);
-  for (let b of blocks) {
-    b = b.trim();
-    if (!b) continue;
-    if (/^>/.test(b)) { out.push(quoteBlock(b.split("\n"))); continue; }
-    let v;
-    if ((v = /^\[\[video:([^|\]]+)(?:\|([^\]]*))?\]\]$/.exec(b))) { out.push(videoEmbed(v[1].trim(), (v[2] || "").trim())); continue; }
-    if (/^</.test(b)) {   // HTML written into the story (photos): keep, but make images lazy and async
-      out.push(b.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"').replace(/<img(?![^>]*decoding=)/g, '<img decoding="async"'));
-      continue;
-    }
-    const lines = b.split("\n");
-    let i = 0;
-    while (i < lines.length) {
-      const l = lines[i];
-      let m;
-      if ((m = /^(#{2,4})\s+(.*)$/.exec(l))) { const n = Math.min(4, m[1].length === 4 ? 3 : 2); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
-      if (/^\s*[-*]\s+/.test(l)) {
-        const items = [];
-        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*]\s+/, ""));
-        out.push(`<ul>${items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`); continue;
-      }
-      if (/^\s*\d+\.\s+/.test(l)) {
-        const items = [];
-        const start = parseInt(l, 10);
-        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+\.\s+/, ""));
-        out.push(`<ol${start > 1 ? ` start="${start}"` : ""}>${items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`); continue;
-      }
-      if (/^\|/.test(l)) {
-        const rows = [];
-        while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
-        const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-        const hasSep = /^\|?\s*:?-{3,}/.test(rows[1] || "");
-        // "---:" in the separator row right-aligns a column (figures, prices)
-        const right = hasSep ? cells(rows[1]).map((c) => /^-{3,}:$/.test(c)) : [];
-        const al = (j) => (right[j] ? ' class="num"' : "");
-        const head = cells(rows[0]), body = rows.slice(hasSep ? 2 : 1).map(cells);
-        // Wide text tables (4+ columns, no figures) become one card per row on phones; any table that
-        // still scrolls can be reached and scrolled with the keyboard
-        const stack = head.length >= 4 && !right.some(Boolean);
-        const lab = (j) => ` data-label="${esc(String(head[j] || "").replace(/[*_]/g, ""))}"`;
-        out.push(`<div class="art-table${stack ? " art-table--stack" : ""}" tabindex="0" role="region" aria-label="${esc(String(head[0] || "Table").replace(/[*_]/g, ""))} table"><table><thead><tr>${head.map((c, j) => `<th scope="col"${al(j)}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => `<td${al(j)}${stack ? lab(j) : ""}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
-        continue;
-      }
-      const para = [];
-      while (i < lines.length && !/^(#{2,4}\s|\s*[-*]\s+|\s*\d+\.\s+|\|)/.test(lines[i])) para.push(lines[i++].trim());
-      if (para.length) out.push(`<p>${inline(para.join(" "))}</p>`);
-    }
-  }
-  return out.join("\n      ");
-}
+// The renderer is shared with the Editorial Studio preview (article-render.js), so previews match the site.
+const R = require(path.join(ROOT, "article-render.js"));
+const { inline, quoteBlock, videoEmbed } = R;
+const components = (src, opts) => R.components(src, opts);
+const markdown = (src, opts) => R.markdown(src, opts);
 // News stories: paragraphs; a short "Heading: text" opener is bold (same as the homepage reader).
 function paragraphs(body, extras = []) {
   const parts = String(body).replace(/\r/g, "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => {
@@ -319,14 +235,14 @@ function head({ title, description, url, image, imageAlt, imageW, imageH, type =
   <meta property="og:site_name" content="IMMA News">
   <meta property="og:locale" content="en_KE">
   <meta property="og:title" content="${esc(extra.ogTitle || title)}">
-  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:description" content="${esc(extra.ogDescription || description)}">
   <meta property="og:url" content="${esc(url)}">
   <meta property="og:image" content="${esc(image)}">
   ${imageW ? `<meta property="og:image:width" content="${imageW}">\n  <meta property="og:image:height" content="${imageH}">` : ""}
   ${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : ""}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(extra.ogTitle || title)}">
-  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:description" content="${esc(extra.ogDescription || description)}">
   <meta name="twitter:image" content="${esc(image)}">
   ${imageAlt ? `<meta name="twitter:image:alt" content="${esc(imageAlt)}">` : ""}
   <meta name="theme-color" content="#1746C7">
@@ -561,7 +477,7 @@ function storyPage(s) {
   <meta property="article:author" content="${esc(a.url)}">
   <meta name="author" content="${esc(a.name)}">${s.keywords && s.keywords.length ? `
   <meta name="keywords" content="${esc(s.keywords.join(", "))}">` : ""}`;
-  let body = s.format === "markdown" ? markdown(components(s.body)) : paragraphs(s.body, s.extraImages);
+  let body = s.format === "markdown" ? markdown(components(s.body, { allowHtml: !s.cms }), { allowHtml: !s.cms }) : paragraphs(s.body, s.extraImages);
   // IMMA Living blocks written into the text as [[palettes]] and [[photo:name]]
   body = body.replace(/<p>\[\[palettes\]\]<\/p>/g, () => paletteCards(s.palettes))
              .replace(/<p>\[\[photo:([a-z0-9-]+)\]\]<\/p>/g, (m, k) => photoFigure((s.photos || {})[k]))
@@ -590,7 +506,8 @@ function storyPage(s) {
   const rel = related(s);   // 3–4 genuinely related stories, or none (section hidden)
   const storyData = { title: s.title, date: s.date, category: s.category };
 
-  return head({ title, description: desc, url, image: im.src, imageAlt: alt, imageW: im.w, imageH: im.h, ld, preload, extra: { meta, ogTitle: s.title } }) + topbar() + `
+  return head({ title, description: desc, url: s.canonical || url, image: s.socialImage ? abs(s.socialImage) : im.src, imageAlt: alt, imageW: s.socialImage ? 1200 : im.w, imageH: s.socialImage ? 630 : im.h, ld, preload, noindex: !!s.noindex, extra: { meta: meta + (s.cms ? `
+  <meta name="imma-revision" content="${esc(s.cms.id)}:${esc(s.cms.revision)}">` : ""), ogTitle: s.socialTitle || s.title, ogDescription: s.socialDescription } }) + topbar() + `
 
   <main class="bf-page" id="main">
     <nav class="bf-crumbs wrap" aria-label="Breadcrumb">

@@ -1,0 +1,41 @@
+# IMMA News Editorial Studio — publisher.
+# Started by the Studio (through the Supabase Edge Function "cms-publish") when the editor presses
+# Publish or Unpublish. Builds the site from the approved article, tests it, pushes to main and waits
+# until immanews.com serves the new version, reporting each step back to the Studio.
+# Needs the repository secret CMS_PUBLISH_KEY (created in the Studio under Settings → Publishing).
+name: Editorial Studio publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Editorial Studio job id (leave empty to process every queued job)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# One publish at a time; later requests wait their turn instead of being cancelled
+concurrency:
+  group: cms-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the image tool
+        run: npm install --no-save --no-package-lock sharp@0.33.5
+      - name: Publish
+        env:
+          CMS_PUBLISH_KEY: ${{ secrets.CMS_PUBLISH_KEY }}
+          JOB: ${{ inputs.job }}
+        run: node tools/cms_publish.js

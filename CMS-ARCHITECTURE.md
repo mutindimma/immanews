@@ -1,7 +1,32 @@
-# IMMA News Editorial Studio — architecture proposal
+# IMMA News Editorial Studio — architecture
 
-**Status: proposal awaiting the editor-in-chief's approval. No CMS code has been written yet.**
-Prepared 3 December 2026 on branch `feature/imma-editorial-studio`. The production commit at the time of writing is `7376043`, and the backup tag of the version before it is `backup/pre-redesign-2027-2026-12-03`.
+**Status: Phase 1 built and tested on branch `feature/imma-editorial-studio` (3 December 2026). Not yet live.** The architecture below was approved by the editor-in-chief on 3 December 2026; the migration of the 21 earlier articles (section 5) has **not** been approved yet and has not been done. Production commit when work began: `7376043`.
+
+## 0. Where everything is
+
+| Part | Files |
+|---|---|
+| Studio interface (`/admin/`) | `admin/index.html`, `admin/studio.js` (shell, sign-in, dashboard, lists, editor, workflow, publishing), `admin/editor.js` (visual editor and Markdown conversion), `admin/import.js`, `admin/media.js`, `admin/preview.js`, `admin/util.js`, `admin/studio.css`, `admin/boot.js` |
+| Self-hosted libraries | `admin/vendor/studio-libs.js` (Tiptap 2.27, DOMPurify 3.5, Turndown 7.2 + GFM plugin, marked 12, bundled with esbuild), `admin/vendor/mammoth.browser.min.js` (1.13), `admin/vendor/supabase-2.45.4.min.js` |
+| Shared renderer | `article-render.js`, used by both the site build and the Studio preview |
+| Database | `supabase/cms.sql` |
+| Trusted function | `supabase/functions/cms-publish/index.ts` |
+| Publisher | `.github/workflows/cms-publish.yml`, `tools/cms_publish.js` |
+| Build hooks | `tools/build_articles.js` and `tools/build_footer.js` read `content/articles/*.json` |
+| Tests | `tools/cms-tests/` |
+
+### Content model (one article)
+
+| Field | Where |
+|---|---|
+| Permanent ID, slug, headline, category, subcategory, pillar, author, desk, tags | columns of `cms_articles` |
+| Subtitle, excerpt, body (Markdown + IMMA blocks), sources, SEO (title, description, canonical, focus keyword, social title/description/picture, noindex), photo caption, sensitive flag, editorial note, media IDs | `cms_articles.doc` (JSON) |
+| Featured photograph | `featured_media` → `cms_media` (with the full licence record) |
+| Status, version, approval (version, who, when, checklist), live version, live path and URL, created/updated/first-published/published/scheduled times, trash time | columns |
+| Every saved version | `cms_revisions` (full snapshot) |
+| Published copy | `content/articles/<slug>.json` in Git: the same fields as `news.js`, plus `cms: { id, revision }` |
+
+Pictures in the body are written as `![alt](cms-media:<id> "caption || credit")` while drafting. The publisher replaces each with the site's own copy (`/images/stories/cms-<id>-480|800|1200|1600.webp`).
 
 ---
 
@@ -28,7 +53,7 @@ Prepared 3 December 2026 on branch `feature/imma-editorial-studio`. The producti
  Supabase (existing free project)
    ├─ Postgres: articles, revisions, media, checklist approvals, activity log, publish jobs
    │    row-level security: only admins with a verified MFA session can read drafts or write
-   ├─ Storage: private bucket for uploads → copied to a public bucket only when publishing
+   ├─ Storage: private bucket for uploads; the publisher gets 2-hour signed download links
    └─ Edge Function "publish" (holds the GitHub token as a secret, never in the browser)
          │  checks the caller is admin + MFA, then asks GitHub to run the publisher
          ▼

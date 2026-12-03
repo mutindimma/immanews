@@ -32,6 +32,7 @@ Disallow: /news-intel.html
 Disallow: /business-directory/dashboard.html
 Disallow: /business-directory/invoice.html
 Disallow: /business-directory/listing.html
+Disallow: /admin/
 
 Sitemap: https://immanews.com/sitemap.xml
 Sitemap: https://immanews.com/news-sitemap.xml
