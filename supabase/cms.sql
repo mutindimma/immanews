@@ -427,6 +427,13 @@ begin
 end $$;
 revoke execute on function public.cms_fail_job(uuid, text) from public, anon, authenticated;
 
+-- The cms-publish Edge Function uses the server-only key (service_role). Newer Supabase projects do not
+-- grant it rights on new tables automatically, so grant exactly what the function needs:
+-- read a queued job, attach the image links, and record a failure.
+grant usage on schema public to service_role;
+grant select, update on public.cms_publish_jobs to service_role;
+grant execute on function public.cms_fail_job(uuid, text) to service_role;
+
 -- ---------- The publisher's key (shown once in the Studio, stored here only as a hash) ----------
 create or replace function public.cms_set_publish_key(p_key text)
 returns void language plpgsql security definer set search_path = public as $$
