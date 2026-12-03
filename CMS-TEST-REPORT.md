@@ -5,8 +5,10 @@
 | Suite | Result |
 |---|---|
 | Database rules on real Postgres (`tools/cms-tests/db.mjs`) | **42 / 42 passed** |
-| Studio in headless Chrome, end to end (`ui.cjs`) | **77 / 77 passed** |
+| Studio in headless Chrome, end to end (`ui.cjs`) | **78 / 78 passed** |
 | Import parser: template, ChatGPT Markdown, JSON (`imp.cjs`) | **13 / 13 passed** |
+| Every body format and content block through import → editor → save → site renderer (`blocks.cjs`) | **21 / 21 unchanged** |
+| The working example in ARTICLE-IMPORT-TEMPLATE.md (`example.cjs`) | **All fields recognised; body unchanged after editing** |
 | Accessibility, WCAG 2.2 AA (axe-core) on 7 screens × light/dark × 1440/375 px | **0 violations** in 28 checks |
 | Existing site after the build changes | **Every existing article page rebuilt byte-for-byte identical** (only build timestamps differ) |
 
@@ -73,6 +75,10 @@ The tests ran on this computer against a **local stand-in for Supabase** (the re
 6. The "recover unsaved text" offer used a time margin that could hide a genuine change: it now compares the actual text.
 7. The template importer did not stop the body at a `SOURCES:` label: fixed.
 8. Inline handlers in the live article template caused security-policy noise in previews: they are now removed from the preview.
+9. **Serious, found before deployment:** after an imported article was opened and saved in the editor, lists split into one-item lists, tables turned into visible code, quotation attributions merged into the quote, and boxes (key takeaways, FAQ and the others) lost their box. Fixed: boxes and buttons are now protected editor elements (shown as the finished box, edited in a form), and lists, tables (including right-aligned figure columns) and attributions convert correctly. A regression check was added to `ui.cjs`, and `blocks.cjs` checks all 21 formats.
+10. Text that only looked like a box could pass through the renderer as HTML. The renderer now trusts only boxes it made itself (a private marker), so pasted text can never inject markup.
+11. Picture links in imported text could have been published without a licence record. They are now removed on import with a notice, and the publisher refuses any picture that is not from the Media Library.
+12. A subcategory could not be imported: a `SUBCATEGORY:` field was added.
 
 ## Screenshots
 Desktop and mobile screenshots of the dashboard, import review, editor, preview (desktop and phone dark), publishing progress, published confirmation and failure message were produced by `ui.cjs` and shared with the editor-in-chief.

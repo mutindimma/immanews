@@ -12,7 +12,7 @@
 // SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
-const ALLOWED_ORIGINS = ["https://immanews.com", "https://www.immanews.com", "http://localhost:8092"];
+const ALLOWED_ORIGINS = ["https://immanews.com", "https://www.immanews.com"];
 const WORKFLOW = "cms-publish.yml";
 
 function cors(origin: string | null) {

@@ -72,6 +72,9 @@ function storyFrom(job, images) {
   const fm = media[a.featured_media], first = a.first_published_at || job.snapshot.requested_at;
   let body = String(d.body_md || "").replace(/cms-media:([0-9a-f-]{36})/g, (x, id) => (images[id] ? images[id].src : x));
   if (/cms-media:/.test(body)) throw new Error("The article contains an image that is not in the media library.");
+  // only the site's own copies of Media Library pictures may appear in a Studio article
+  const foreign = [...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1]).filter((u) => !/^\/images\/stories\/cms-[0-9a-f]{8}-1600\.webp$/.test(u));
+  if (foreign.length) throw new Error(`The article contains a picture that is not from the Media Library (${foreign[0].slice(0, 80)}). Remove it, or add it through the Media Library with its licence.`);
   const credit = fm ? (fm.photographer || fm.copyright_holder) : "";
   const story = {
     cms: { id: a.id, revision: a.version },
@@ -106,6 +109,11 @@ function storyFrom(job, images) {
 function checkBuilt(story, unpublish) {
   const rel = U.storyPath(story).replace(/^\//, "") + "index.html";
   const file = path.join(ROOT, rel);
+  // A half-finished build must never go live: every generated page needs its header and footer
+  const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name === "index.html" ? [path.join(d, e.name)] : [])) : []);
+  const pages = [path.join(ROOT, "index.html"), ...["news", "education", "lifestyle"].flatMap((d) => walk(path.join(ROOT, d)))];
+  const broken = pages.filter((f) => { const h = fs.readFileSync(f, "utf8"); return !h.includes("<!-- SITE-HEADER:START") || !h.includes("<!-- SITE-FOOTER:START"); });
+  if (broken.length) throw new Error(`The build did not finish: ${broken.length} page(s) are missing the site header or footer (for example ${path.relative(ROOT, broken[0])}). Nothing was published.`);
   if (unpublish) { if (fs.existsSync(file)) throw new Error(`The page ${U.storyPath(story)} was not removed by the build.`); return; }
   if (!fs.existsSync(file)) throw new Error(`The build did not create ${U.storyPath(story)}.`);
   const html = fs.readFileSync(file, "utf8");

@@ -167,6 +167,16 @@ table.list td a.title:hover { text-decoration: underline; }
 .prose .selectedCell { background: rgba(7,85,217,.12); }
 .prose p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: #98A2B3; float: left; height: 0; pointer-events: none; }
 .prose code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+/* Protected IMMA blocks inside the editor, shown roughly as on the site */
+.imma-block { margin: 1em 0; border: 1.5px dashed var(--royal); border-radius: 8px; background: var(--paper); font-family: var(--sans); }
+.imma-block.ProseMirror-selectednode { outline: 3px solid var(--focus); }
+.imma-block-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--soft); border-bottom: 1px solid var(--line); font: 700 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.imma-block-bar span { flex: 1; }
+.imma-block-body { padding: 4px 14px 10px; font: 1rem/1.6 var(--serif); }
+.imma-block-body .art-box, .imp-preview .art-box { background: #FFF8D6; border-left: 4px solid var(--yellow); padding: 10px 14px; margin: 8px 0; color: #101828; }
+.imma-block-body .art-box-h, .imp-preview .art-box-h { font: 800 .8rem var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
+.imma-block-body .art-facts div, .imp-preview .art-facts div { display: flex; gap: 8px; } .imma-block-body dt, .imp-preview .art-facts dt { font-weight: 700; }
+.imma-block-body .art-cta-link, .imp-preview .art-cta-link { display: inline-block; background: var(--royal); color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font: 700 .9rem var(--sans); }
 .ed-foot { display: flex; flex-wrap: wrap; gap: 16px; font-size: .82rem; color: var(--slate); padding: 10px 2px 0; }
 .ed.focus-mode { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .ed.focus-mode .ed-panel { display: none; }

@@ -25,24 +25,27 @@
       .replace(/`([^`]+)`/g, "<code>$1</code>");
   }
 
+  // Box HTML made by components() carries this private marker (stripped from all input first), so text
+  // that merely looks like a box can never pass as trusted HTML.
+  const MARK = "\u0001";
   const BOXES = { takeaways: "Key takeaways", explainer: "Explainer", timeline: "Timeline", recipe: "Recipe", faq: "Frequently asked questions", note: "Note" };
   function components(src, opts) {
-    return String(src).replace(/\r/g, "")
+    return String(src).replace(/\r/g, "").replace(/\u0001/g, "")
       .replace(/^:::[ \t]*facts[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (m, inner) => {
         const rows = inner.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(":"); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
-        return `\n\n<dl class="art-facts">${rows.map(([k, v]) => `<div><dt>${inline(k)}</dt><dd>${inline(v)}</dd></div>`).join("")}</dl>\n\n`;
+        return `\n\n${MARK}<dl class="art-facts">${rows.map(([k, v]) => `<div><dt>${inline(k)}</dt><dd>${inline(v)}</dd></div>`).join("")}</dl>\n\n`;
       })
       .replace(/^:::[ \t]*checklist[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, title, inner) => {
         const heading = (title || "").trim() || "Checklist";
         const id = "ck-" + U.slugify(heading, 30);
         const items = inner.split("\n").map((l) => l.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean);
-        return `\n\n<aside class="art-box art-box--checklist" aria-labelledby="${id}"><p class="art-box-h" id="${id}">${esc(heading)}</p><ul class="art-checklist" data-checklist="${id}">${items.map((x, i) => `<li><label><input type="checkbox" data-ck="${i}"> <span>${inline(x)}</span></label></li>`).join("")}</ul></aside>\n\n`;
+        return `\n\n${MARK}<aside class="art-box art-box--checklist" aria-labelledby="${id}"><p class="art-box-h" id="${id}">${esc(heading)}</p><ul class="art-checklist" data-checklist="${id}">${items.map((x, i) => `<li><label><input type="checkbox" data-ck="${i}"> <span>${inline(x)}</span></label></li>`).join("")}</ul></aside>\n\n`;
       })
       .replace(/^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, kind, title, inner) => {
         const heading = (title || "").trim() || BOXES[kind];
         let html = markdown(inner, opts).replace(/<(\/?)h2>/g, "<$1h3>");
         if (kind === "faq") html = html.replace(/<h[23]>([\s\S]*?)<\/h[23]>/g, '<h3 class="art-faq-q">$1</h3>');
-        return `\n\n<aside class="art-box art-box--${kind}" aria-label="${esc(heading)}"><p class="art-box-h">${esc(heading)}</p>${html}</aside>\n\n`;
+        return `\n\n${MARK}<aside class="art-box art-box--${kind}" aria-label="${esc(heading)}"><p class="art-box-h">${esc(heading)}</p>${html}</aside>\n\n`;
       });
   }
   function quoteBlock(lines) {
@@ -71,6 +74,7 @@
     for (let b of blocks) {
       b = b.trim();
       if (!b) continue;
+      if (b[0] === MARK) { out.push(b.slice(1).replace(/\u0001/g, "")); continue; }   // a box made by components()
       if (/^>/.test(b)) { out.push(quoteBlock(b.split("\n"))); continue; }
       let v;
       if ((v = /^\[\[video:([^|\]]+)(?:\|([^\]]*))?\]\]$/.exec(b))) { out.push(videoEmbed(v[1].trim(), (v[2] || "").trim())); continue; }
@@ -78,7 +82,7 @@
       if (/^(-{3,}|\*{3,})$/.test(b)) { out.push('<hr class="art-rule">'); continue; }
       if (/^</.test(b)) {
         // Components above produce trusted HTML; anything else only for hand-written stories
-        if (allowHtml || /^<(aside class="art-box|dl class="art-facts")/.test(b)) {
+        if (allowHtml) {
           out.push(b.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"').replace(/<img(?![^>]*decoding=)/g, '<img decoding="async"'));
           continue;
         }
@@ -121,10 +125,18 @@
     return out.join("\n      ");
   }
 
+  // The final touches the site build applies in storyPage (tools/build_articles.js), for previews:
+  // the official-site button and wording that changes when a deadline passes
+  function finish(html) {
+    return html
+      .replace(/<p>\[\[link:([^|\]]+)\|(https?:\/\/[^\]\s]+)\]\]<\/p>/g, (m, label, url) => { const host = url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]; return `<p class="art-cta"><a class="art-cta-link" href="${url}" target="_blank" rel="noopener">${label.trim()} <span class="art-cta-host">${esc(host)}</span><span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>`; })
+      .replace(/\{\{until:(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?[+-]\d\d:\d\d)::([\s\S]*?)::([\s\S]*?)\}\}/g, (m, iso, before, after) => (Date.now() >= Date.parse(iso) ? after : before));
+  }
+
   // Words, for reading time (the same rule as the build)
   const words = (md) => String(md || "").replace(/<[^>]+>/g, " ").replace(/[#*_`|>\[\]()~+-]+/g, " ").split(/\s+/).filter(Boolean).length;
 
-  const api = { esc, inline, components, quoteBlock, videoEmbed, imageFigure, markdown, words, render: (md, opts) => markdown(components(md, opts), opts) };
+  const api = { esc, inline, components, quoteBlock, videoEmbed, imageFigure, markdown, words, render: (md, opts) => finish(markdown(components(md, opts), opts)) };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.IMMA_RENDER = api;
 })(typeof window !== "undefined" ? window : this);

@@ -10,6 +10,7 @@ const LABELS = {
   subtitle: ["subtitle", "subheadline", "standfirst", "dek"],
   byline: ["byline", "author", "by"],
   category: ["category", "section"],
+  subcategory: ["subcategory", "sub category", "subsection"],
   excerpt: ["excerpt", "homepage excerpt", "summary"],
   seo_title: ["seo title", "seo headline", "meta title"],
   meta_description: ["meta description", "seo description", "description"],
@@ -53,7 +54,7 @@ function parseSources(lines) {
 
 // Markdown (the common case: ChatGPT/Gemini answers, our template, converted HTML)
 export function parseMarkdown(md) {
-  const f = { headline: "", subtitle: "", byline: "", category: "", excerpt: "", seo_title: "", meta_description: "", tags: [], image_credit: "", sources: [], body: "", notes: [] };
+  const f = { headline: "", subtitle: "", byline: "", category: "", subcategory: "", excerpt: "", seo_title: "", meta_description: "", tags: [], image_credit: "", sources: [], body: "", notes: [] };
   const lines = String(md || "").replace(/\r/g, "").replace(/ /g, " ").split("\n");
   const body = [], src = [];
   let mode = "head", sawLabelledBody = false;
@@ -91,6 +92,11 @@ export function parseMarkdown(md) {
   }
   f.sources = parseSources(src);
   // Body headings: "## " heading, "### " sub-heading → stored as "##" and "####" (the site's convention)
+  // pictures cannot come in through an import (their licence must be recorded in the Media Library)
+  const isPic = (l) => /^\s*!\[[^\]]*\]\([^)]*\)/.test(l);
+  const pics = body.filter(isPic).length;
+  for (let i = body.length - 1; i >= 0; i--) if (isPic(body[i])) body.splice(i, 1);
+  if (pics) f.notes.push(`${pics} picture link(s) in the text were left out. Add photographs from the Media Library so their licence is recorded.`);
   f.body = body.join("\n").replace(/^### /gm, "#### ").replace(/^# /gm, "## ").replace(/\n{3,}/g, "\n\n").trim();
   if (!f.headline) f.notes.push("No headline was marked, so it is left empty.");
   return f;
@@ -106,7 +112,7 @@ export function parseJson(text) {
   const srcs = pick("sources", "references");
   return {
     headline: String(pick("headline", "title")), subtitle: String(pick("subtitle", "standfirst", "dek")),
-    byline: String(pick("byline", "author")).replace(/^by\s+/i, ""), category: String(pick("category", "section")),
+    byline: String(pick("byline", "author")).replace(/^by\s+/i, ""), category: String(pick("category", "section")), subcategory: String(pick("subcategory", "sub_category")),
     excerpt: String(pick("excerpt", "summary")), seo_title: String(pick("seo_title", "seoTitle")),
     meta_description: String(pick("meta_description", "metaDescription", "description")),
     tags: Array.isArray(o.tags) ? o.tags.map(String) : String(pick("tags", "keywords")).split(/[,;]/).map((t) => t.trim()).filter(Boolean),
@@ -210,6 +216,7 @@ async function review({ kind, f }, onUse) {
         ${row("Headline", "rv-h", f.headline, !!f.headline)}
         ${row("Subtitle", "rv-s", f.subtitle, !!f.subtitle)}
         ${row("Byline", "rv-b", f.byline, !!f.byline, `<input id="rv-b" type="text" value="${esc(f.byline)}"><span class="hint">${r.author_id ? "Matched to an IMMA News author." : f.byline ? "Not an IMMA News author on file: choose the author in the editor." : ""}</span>`)}
+        ${row("Subcategory", "rv-sc", f.subcategory || "", !!f.subcategory)}
         ${row("Category", "rv-c", f.category, !!r.category, `<input id="rv-c" type="text" value="${esc(f.category)}"><span class="hint">${r.category ? `Matched to “${esc(r.category)}”.` : f.category ? "Not one of the site's categories: choose it in the editor." : ""}</span>`)}
         ${row("Homepage excerpt", "rv-e", f.excerpt, !!f.excerpt)}
         ${row("SEO title", "rv-st", f.seo_title, !!f.seo_title)}
@@ -226,7 +233,7 @@ async function review({ kind, f }, onUse) {
   m.el.querySelector("[data-ok]").onclick = () => {
     const v = (id) => m.el.querySelector(id).value.trim();
     const out = {
-      title: v("#rv-h"), subtitle: v("#rv-s"), byline: v("#rv-b"), category: r.category && v("#rv-c") === f.category ? r.category : "", pillar: r.pillar,
+      title: v("#rv-h"), subtitle: v("#rv-s"), subcategory: v("#rv-sc"), byline: v("#rv-b"), category: r.category && v("#rv-c") === f.category ? r.category : "", pillar: r.pillar,
       author_id: r.author_id && v("#rv-b") === f.byline ? r.author_id : "", excerpt: v("#rv-e"), seo_title: v("#rv-st"), meta_description: v("#rv-md"),
       tags: v("#rv-t").split(",").map((t) => t.trim()).filter(Boolean), image_credit_note: v("#rv-ic"), sources: f.sources, body_md: f.body,
       sensitive: m.el.querySelector("#rv-sens").checked,

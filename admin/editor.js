@@ -1,16 +1,33 @@
 // IMMA News Editorial Studio — the visual article editor (Tiptap/ProseMirror, MIT licence)
 // and the conversions between the editor and the site's article format (Markdown + IMMA blocks).
-import { Editor, StarterKit, Link, Underline, Table, TableRow, TableCell, TableHeader, Image, Placeholder, DOMPurify, TurndownService, gfm, marked } from "./vendor/studio-libs.js";
-import { esc, ico, toast, modal } from "./util.js";
+import { Editor, Node, StarterKit, Link, Underline, Table, TableRow, TableCell, TableHeader, Image, Placeholder, DOMPurify, TurndownService, gfm, marked } from "./vendor/studio-libs.js";
+import { esc, ico, toast, modal, R } from "./util.js";
 
 // ---------- Safe HTML: what may come in through paste, import or Word files ----------
 const ALLOWED_TAGS = ["p", "br", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "b", "em", "i", "u", "s", "strike", "del", "a", "ul", "ol", "li", "blockquote", "hr", "table", "thead", "tbody", "tr", "th", "td", "code", "pre", "img", "figure", "figcaption", "sup", "sub"];
-const ALLOWED_ATTR = ["href", "src", "alt", "title", "colspan", "rowspan", "data-media-id"];
+const ALLOWED_ATTR = ["href", "src", "alt", "title", "colspan", "rowspan", "align", "data-media-id"];
+
+// IMMA editorial blocks the visual editor keeps exactly as written (shown as the real box, edited in a form)
+export const BLOCK_KINDS = {
+  takeaways: ["Key takeaways", "::: takeaways\n- First point\n- Second point\n:::"],
+  explainer: ["Explainer", "::: explainer What is …?\nA short explanation.\n:::"],
+  timeline: ["Timeline", "::: timeline\n- **1963** Kenya becomes independent\n- **2010** A new constitution is adopted\n:::"],
+  faq: ["Frequently asked questions", "::: faq\n### First question?\nThe answer.\n\n### Second question?\nThe answer.\n:::"],
+  note: ["Note", "::: note Important\nThe note text.\n:::"],
+  recipe: ["Recipe", "::: recipe Name of the dish\n### Ingredients\n- 2 cups flour\n- 1 cup water\n\n### Method\n1. First step.\n2. Second step.\n:::"],
+  facts: ["Key facts", "::: facts\nDeadline: 1 March 2027\nLevel: Undergraduate\n:::"],
+  checklist: ["Checklist", "::: checklist Before you apply\n- First item\n- Second item\n:::"],
+  link: ["Official-site button", "[[link:Apply on the official website|https://www.example.go.ke/]]"],
+};
+const BLOCK_RE = /^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note|facts|checklist)\b[^\n]*\n[\s\S]*?\n:::[ \t]*$/;
+const TOKEN_RE = /^\[\[(?!video:)[a-z]+:?[^\n\]]*(?:\|[^\n\]]*)?\]\]$/;
+export const validBlock = (raw) => { const t = String(raw || "").replace(/\r/g, "").trim(); return BLOCK_RE.test(t) || TOKEN_RE.test(t); };
+const kindOf = (raw) => { const m = /^:::[ \t]*([a-z]+)/.exec(raw) || /^\[\[([a-z]+)/.exec(raw); return m ? m[1] : "block"; };
 
 // Google Docs and Word express bold/italic with inline styles; turn those into real tags first
 function normaliseOfficeHtml(html) {
   const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll("*").forEach((el) => { for (const at of [...el.attributes]) if (/^on/i.test(at.name) || /^s*javascript:/i.test(at.value)) el.removeAttribute(at.name); });
+  doc.querySelectorAll("*").forEach((el) => { for (const at of [...el.attributes]) if (/^on/i.test(at.name) || /^\s*javascript:/i.test(at.value)) el.removeAttribute(at.name); });
   doc.querySelectorAll("b[id^='docs-internal-guid']").forEach((b) => b.replaceWith(...b.childNodes));
   doc.querySelectorAll("[style]").forEach((el) => {
     const st = el.getAttribute("style") || "";
@@ -56,8 +73,39 @@ td.addRule("blockquote", {
   filter: "blockquote",
   replacement: (c) => "\n\n" + c.trim().split("\n").filter((l) => l.trim()).map((l) => "> " + l.trim()).join("\n") + "\n\n",
 });
+// Tables: always a header row, "---:" for right-aligned (figure) columns, one row per line
+td.addRule("immaTable", {
+  filter: "table",
+  replacement: (c, node) => {
+    const rows = [...node.querySelectorAll("tr")];
+    if (!rows.length) return "";
+    const cell = (el) => td.turndown(el.innerHTML).replace(/\n+/g, " ").replace(/\|/g, "/").trim();
+    const head = [...rows[0].children];
+    const right = head.map((h) => (h.getAttribute("align") || "").toLowerCase() === "right");
+    const line = (cells) => "| " + cells.join(" | ") + " |";
+    const out = [line(head.map(cell)), line(head.map((h, i) => (right[i] ? "---:" : "---")))];
+    for (const r of rows.slice(1)) { const cs = [...r.children].map(cell); while (cs.length < head.length) cs.push(""); out.push(line(cs)); }
+    return "\n\n" + out.join("\n") + "\n\n";
+  },
+});
+// Protected IMMA blocks: written back exactly as they were (and only if they are a real block)
+td.addRule("immaBlock", {
+  filter: (n) => n.nodeName === "DIV" && n.hasAttribute("data-imma-block"),
+  replacement: (c, node) => {
+    let raw = "";
+    try { raw = decodeURIComponent(node.getAttribute("data-imma-block") || ""); } catch (e) { raw = ""; }
+    raw = raw.replace(/\r/g, "").trim();
+    return validBlock(raw) ? `\n\n${raw}\n\n` : raw ? `\n\n${raw.replace(/\n+/g, " ").replace(/^</, "​<")}\n\n` : "";
+  },
+});
 export function htmlToMd(html) {
-  let md = td.turndown(html || "");
+  // List items hold paragraphs in the editor: unwrap them so lists stay one tight list
+  const d = new DOMParser().parseFromString(html || "", "text/html");
+  d.querySelectorAll("li").forEach((li) => {
+    const ps = [...li.children].filter((c) => c.tagName === "P");
+    ps.forEach((p, i) => { if (i > 0) p.before(" "); p.replaceWith(...p.childNodes); });
+  });
+  let md = td.turndown(d.body.innerHTML);
   md = md.replace(/^(\s*)[-*]\s{2,}/gm, "$1- ").replace(/^(\s*\d+\.)\s{2,}/gm, "$1 ")   // tidy list spacing
          .replace(/ /g, " ").replace(/\n{3,}/g, "\n\n").trim();
   // A paragraph that starts with "<" would be read as HTML by the site: the renderer refuses it for Studio
@@ -72,9 +120,29 @@ export function htmlToMd(html) {
 export function mdToHtml(md, { stored = true, signed = {} } = {}) {
   let src = String(md || "").replace(/\r/g, "").replace(/​/g, "");
   if (stored) src = src.replace(/^#### /gm, "@@H3@@ ").replace(/^### /gm, "## ").replace(/^@@H3@@ /gm, "### ");
+  // keep IMMA blocks out of the Markdown parser; they come back as protected editor elements
+  const blocks = [];
+  src = src.replace(/^:::[ \t]*(takeaways|explainer|timeline|recipe|faq|note|facts|checklist)\b[^\n]*\n[\s\S]*?\n:::[ \t]*$/gm, (m) => { blocks.push(m); return `\n\nIMMABLOCK${blocks.length - 1}\n\n`; });
+  src = src.replace(/^\[\[(?!video:)[a-z]+:?[^\n\]]*(?:\|[^\n\]]*)?\]\][ \t]*$/gm, (m) => { blocks.push(m.trim()); return `\n\nIMMABLOCK${blocks.length - 1}\n\n`; });
+  // a quotation's "— Name" line stays a separate line (the attribution)
+  src = src.replace(/^(>.*)\n(>\s?(?:—|--|-)\s)/gm, "$1\n>\n$2");
   src = src.replace(/\+\+([^+\n]+)\+\+/g, "<u>$1</u>");
+  // remember which table columns are right-aligned ("---:"); the Markdown parser does not keep it
+  const aligns = [];
+  const lines = src.split("\n");
+  for (let i = 0; i + 1 < lines.length; i++) {
+    if (/^\|/.test(lines[i]) && (i === 0 || !/^\|/.test(lines[i - 1])) && /^\|?\s*:?-{3,}/.test(lines[i + 1])) {
+      aligns.push(lines[i + 1].replace(/^\||\|$/g, "").split("|").map((c) => /^\s*-{3,}:\s*$/.test(c)));
+    }
+  }
   let html = marked.parse(src, { gfm: true, breaks: false });
   html = cleanHtml(html, { keepImages: true });
+  if (aligns.some((a) => a.some(Boolean))) {
+    const d = new DOMParser().parseFromString(html, "text/html");
+    d.querySelectorAll("table").forEach((t, ti) => (aligns[ti] || []).forEach((right, ci) => { if (right) t.querySelectorAll("tr").forEach((tr) => tr.children[ci] && tr.children[ci].setAttribute("align", "right")); }));
+    html = d.body.innerHTML;
+  }
+  html = html.replace(/<p>IMMABLOCK(\d+)<\/p>/g, (m, i) => `<div data-imma-block="${encodeURIComponent(blocks[Number(i)] || "")}"></div>`);
   // photos: show the private library copy while editing, keep the library id for publishing
   html = html.replace(/<img([^>]*?)src="cms-media:([0-9a-f-]{36})"([^>]*)>/g, (m, a, id, b) => `<img${a}src="${esc(signed[id] || "")}" data-media-id="${id}"${b}>`);
   return html;
@@ -88,6 +156,54 @@ const MediaImage = Image.extend({
   },
 });
 
+// Table cells remember right alignment (figure columns: "---:" in the site format)
+const alignAttr = { align: { default: null, parseHTML: (el) => el.getAttribute("align") || (el.style && el.style.textAlign === "right" ? "right" : null), renderHTML: (a) => (a.align ? { align: a.align } : {}) } };
+const AlignedHeader = TableHeader.extend({ addAttributes() { return { ...this.parent?.(), ...alignAttr }; } });
+const AlignedCell = TableCell.extend({ addAttributes() { return { ...this.parent?.(), ...alignAttr }; } });
+
+// A protected IMMA block (key takeaways, explainer, timeline, FAQ, note, recipe, key facts, checklist,
+// official-site button). Shown as it will look; edited as text in a small form so nothing is lost.
+function blockDialog(raw, title) {
+  return new Promise((resolve) => {
+    const kinds = Object.entries(BLOCK_KINDS);
+    const m = modal({ title, wide: true, body: `<div class="field"><label for="bk-kind">Type</label><select id="bk-kind">${kinds.map(([k, [label]]) => `<option value="${k}"${kindOf(raw) === k ? " selected" : ""}>${esc(label)}</option>`).join("")}</select></div>
+        <div class="imp-grid"><div class="field"><label for="bk-raw">Contents</label><textarea id="bk-raw" rows="12" style="font:14px/1.5 ui-monospace,monospace">${esc(raw)}</textarea>
+        <span class="hint">Keep the first and last lines (<code>::: type</code> … <code>:::</code>). Use <code>- </code> for points, <code>### </code> for questions or sub-headings, <code>**bold**</code> for dates.</span></div>
+        <div><span class="label">How it will look</span><div class="imp-preview" id="bk-pv"></div></div></div>`,
+      foot: `<button type="button" class="btn" data-no>Cancel</button><button type="button" class="btn btn-primary" data-ok>Save block</button>` });
+    const ta = m.el.querySelector("#bk-raw"), pv = m.el.querySelector("#bk-pv");
+    const draw = () => { pv.innerHTML = validBlock(ta.value) ? R.render(ta.value, { allowHtml: false }) : '<p class="error-text">This is not a complete block yet: check the first and last lines.</p>'; };
+    m.el.querySelector("#bk-kind").onchange = (e) => { ta.value = BLOCK_KINDS[e.target.value][1]; draw(); };
+    ta.oninput = draw; draw(); ta.focus();
+    m.el.querySelector("[data-no]").onclick = () => m.close();
+    m.el.querySelector("[data-ok]").onclick = () => { if (!validBlock(ta.value)) { toast("The block is incomplete: keep its first and last lines.", "bad"); return; } m.close(); resolve(ta.value.replace(/\r/g, "").trim()); };
+    m.done.then(() => resolve(null));
+  });
+}
+const ImmaBlock = Node.create({
+  name: "immaBlock", group: "block", atom: true, selectable: true, draggable: true,
+  addAttributes() {
+    return { raw: { default: "", parseHTML: (el) => { try { return decodeURIComponent(el.getAttribute("data-imma-block") || ""); } catch (e) { return ""; } }, renderHTML: (a) => ({ "data-imma-block": encodeURIComponent(a.raw || "") }) } };
+  },
+  parseHTML() { return [{ tag: "div[data-imma-block]" }]; },
+  renderHTML({ HTMLAttributes }) { return ["div", HTMLAttributes, "IMMA block"]; },   // the text keeps the converter from treating it as empty
+  addNodeView() {
+    return ({ node, getPos, editor }) => {
+      const dom = document.createElement("div");
+      dom.className = "imma-block"; dom.contentEditable = "false";
+      const draw = (n) => {
+        const raw = n.attrs.raw || "";
+        const label = (BLOCK_KINDS[kindOf(raw)] || ["Block"])[0];
+        dom.innerHTML = `<div class="imma-block-bar"><span>${esc(label)}</span><button type="button" class="btn btn-sm" data-edit>Edit</button><button type="button" class="btn btn-sm btn-ghost" data-del aria-label="Remove this ${esc(label)}">Remove</button></div><div class="imma-block-body">${R.render(raw, { allowHtml: false })}</div>`;
+        dom.querySelector("[data-edit]").onclick = async () => { const v = await blockDialog(raw, "Edit " + label); if (v != null) editor.view.dispatch(editor.state.tr.setNodeMarkup(getPos(), undefined, { raw: v })); };
+        dom.querySelector("[data-del]").onclick = () => { const pos = getPos(); editor.view.dispatch(editor.state.tr.delete(pos, pos + node.nodeSize)); };
+      };
+      draw(node);
+      return { dom, update: (n) => { if (n.type.name !== "immaBlock") return false; node = n; draw(n); return true; }, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest("button")), ignoreMutation: () => true };
+    };
+  },
+});
+
 export function createEditor(el, { html, onChange, pickImage }) {
   const editor = new Editor({
     element: el,
@@ -95,8 +211,9 @@ export function createEditor(el, { html, onChange, pickImage }) {
       StarterKit.configure({ heading: { levels: [2, 3] }, codeBlock: false }),
       Underline,
       Link.configure({ openOnClick: false, autolink: true, protocols: ["https", "http", "mailto"], HTMLAttributes: { rel: "noopener", target: null } }),
-      Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
+      Table.configure({ resizable: false }), TableRow, AlignedHeader, AlignedCell,
       MediaImage.configure({ inline: false, allowBase64: false }),
+      ImmaBlock,
       Placeholder.configure({ placeholder: "Start writing, or paste your article here…" }),
     ],
     content: html || "",
@@ -136,6 +253,7 @@ export function createEditor(el, { html, onChange, pickImage }) {
     B("image", "Photo from the Media Library", () => pickImage && pickImage((m) => editor.chain().focus().setImage({ src: m.url, alt: m.alt, title: [m.caption, m.credit].filter(Boolean).join(" || "), "data-media-id": m.id }).run())),
     B("video", "YouTube video", () => videoDialog(editor)),
     B("table", "Table", () => tableMenu(editor)),
+    B("box", "Box: key takeaways, explainer, timeline, FAQ, note, recipe, key facts, checklist or official-site button", async () => { const v = await blockDialog(BLOCK_KINDS.takeaways[1], "Insert a box"); if (v) editor.chain().focus().insertContent({ type: "immaBlock", attrs: { raw: v } }).run(); }),
     B("omega", "Special characters", () => charDialog(editor)),
     "sep",
     B("search", "Find and replace (Ctrl+H)", () => findDialog(editor)),

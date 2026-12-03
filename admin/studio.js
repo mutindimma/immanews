@@ -258,7 +258,7 @@ let flushLocal = () => {};
 async function newFromImport(f) {
   const slug = slugify(f.title || "imported-article-" + Date.now().toString(36));
   const fields = {
-    slug: await freeSlug(slug), title: f.title, category: f.category, subcategory: "", pillar: f.pillar || (f.category ? T.pillarOf(f.category).key : ""),
+    slug: await freeSlug(slug), title: f.title, category: f.category, subcategory: f.subcategory || "", pillar: f.pillar || (f.category ? T.pillarOf(f.category).key : ""),
     author_id: f.author_id, desk: "", tags: f.tags, featured_media: null, scheduled_at: null,
     doc: { subtitle: f.subtitle, excerpt: f.excerpt, body_md: f.body_md, sources: f.sources, sensitive: f.sensitive,
       seo: { title: f.seo_title, description: f.meta_description }, import_note: [f.byline && !f.author_id ? `Byline in the import: ${f.byline}` : "", f.image_credit_note ? `Image credit in the import: ${f.image_credit_note}` : ""].filter(Boolean).join(" · ") },

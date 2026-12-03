@@ -149,6 +149,7 @@ async function paste(p, sel, html, plain) {
   const ph = fs.existsSync(page) ? fs.readFileSync(page, "utf8") : "";
   ok("page carries the approved revision", /<meta name="imma-revision" content="[0-9a-f-]{36}:\d+">/.test(ph));
   ok("page has no unsafe code from the paste", !/__pwned/.test(ph));
+  ok("list and table survive editing and publishing intact", ph.includes("<ul><li>First point</li><li>Second point</li></ul>") && ph.includes('<th scope="col">Item</th><th scope="col">Value</th>'));
   ok("photo credit and licence on the page", /Photo: IMMA News/.test(ph) && /Original IMMA News photograph/.test(ph));
   ok("article appears on the Kenya section page", fs.readFileSync(path.join(testSite, "news/kenya/index.html"), "utf8").includes("/news/kenya/imma-editorial-studio-test-not-a-news-story/"));
   ok("article is in the sitemap and RSS feed", fs.readFileSync(path.join(testSite, "sitemap.xml"), "utf8").includes("imma-editorial-studio-test-not-a-news-story") && fs.readFileSync(path.join(testSite, "feed.xml"), "utf8").includes("imma-editorial-studio-test-not-a-news-story"));
