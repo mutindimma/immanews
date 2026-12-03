@@ -8,8 +8,8 @@
 --   and duplicate requests. Only the server (the ai-writer Edge Function) can record the result.
 -- * AI output only ever becomes a DRAFT, through the normal cms_save_article. Nothing is published
 --   automatically: publication still needs the editorial checklist and an editor's approval.
--- * Costs are ESTIMATES (tokens x the prices set here). Google's bill is the authority, and Google does
---   not offer a hard spending cap: set a budget alert in Google Cloud as well.
+-- * Costs are ESTIMATES (tokens x the prices set here). Google's bill is the authority. Also set a spend
+--   cap in Google Cloud (Billing → Budgets & caps, one project + the Gemini API); its enforcement can lag.
 -- Requires supabase/cms.sql. Safe to run more than once.
 -- =============================================================
 
