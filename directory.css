@@ -289,3 +289,6 @@ a.bd-btn.bd-btn-gold { color: var(--on-accent, var(--navy)); }
 .bd-hero-ctas a.bd-btn.bd-btn-ghost, .bd-band a.bd-btn.bd-btn-ghost { color: #fff; }
 /* 2027 redesign: the selected billing option stays readable in dark mode */
 .bd-billing button.on { background: var(--royal, #003B99); color: #fff; }
+/* Dark mode: the brand colour turns pale, so solid brand buttons take navy text (WCAG AA) */
+:root[data-theme="dark"] .bd-btn:not(.bd-btn-gold):not(.bd-btn-ghost):not(.bd-btn-wa), :root[data-theme="dark"] a.bd-btn:not(.bd-btn-gold):not(.bd-btn-ghost):not(.bd-btn-wa) { color: #071C46; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bd-btn:not(.bd-btn-gold):not(.bd-btn-ghost):not(.bd-btn-wa), :root:not([data-theme="light"]) a.bd-btn:not(.bd-btn-gold):not(.bd-btn-ghost):not(.bd-btn-wa) { color: #071C46; } }

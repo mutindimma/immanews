@@ -123,7 +123,7 @@ p { margin: 0 0 1em; }
   --sun: var(--yellow); --sun-soft: var(--yellow-soft);
   --navy: #071C46; --navy-2: #0B2A63;
   /* earlier champagne-gold accents now follow the brand: yellow on dark, royal blue as text on light */
-  --gold: var(--yellow); --gold-text: var(--royal); --accent: var(--yellow); --on-accent: var(--navy-ink); --link: var(--royal); --brand: var(--navy-deep);
+  --gold: var(--yellow); --gold-text: var(--royal); --accent: var(--yellow); --accent-2: #FFE14D; --on-accent: var(--navy-ink); --link: var(--royal); --brand: var(--navy-deep);
 }
 :root[data-theme="dark"] { --gold-text: var(--yellow); --link: #9DB8F5; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --gold-text: var(--yellow); --link: #9DB8F5; } }
@@ -275,7 +275,7 @@ html.dw-lock, html.dw-lock body { overflow: hidden; }
 .dw-wx[hidden] { display: none; }
 .wx-ico { display: grid; place-items: center; color: var(--yellow); flex: none; }
 .wx-main { display: grid; gap: 2px; font: 500 .88rem/1.35 var(--font-ui); }
-.wx-main b { font: 700 1.15rem var(--font-ui); }
+.wx-main b { font: 700 1.15rem var(--font-ui); } .wx-hl { white-space: nowrap; }
 
 /* Bottom bar (phones): five destinations; the current one in signature yellow */
 .bnav { display: none; }

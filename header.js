@@ -468,7 +468,7 @@
     const showWx = (w) => {
       if (mini) { mini.innerHTML = `${wxIcon(w.c)}<span><span class="ut-wx-city">Nairobi </span>${Math.round(w.t)}°C</span>${w.d ? `<span class="sr-only">, ${esc(w.d)}</span>` : ""}`; mini.title = w.d ? `Nairobi: ${w.d}` : ""; mini.hidden = false; }
       cards.forEach((c) => {
-        c.innerHTML = `<span class="wx-ico">${wxIcon(w.c).replace('width="16" height="16"', 'width="40" height="40"')}</span><span class="wx-main"><b>Nairobi <span class="wx-t">${Math.round(w.t)}°C</span></b><span>${esc(w.d || "")}${w.hi != null ? ` · H: ${Math.round(w.hi)}°C L: ${Math.round(w.lo)}°C` : ""}</span></span><span class="sr-only"> (forecast by Open-Meteo)</span>`;
+        c.innerHTML = `<span class="wx-ico">${wxIcon(w.c).replace('width="16" height="16"', 'width="40" height="40"')}</span><span class="wx-main"><b>Nairobi <span class="wx-t">${Math.round(w.t)}°C</span></b><span>${esc(w.d || "")}${w.hi != null ? ` · <span class="wx-hl">H ${Math.round(w.hi)}° · L ${Math.round(w.lo)}°</span>` : ""}</span></span><span class="sr-only"> (forecast by Open-Meteo)</span>`;
         c.hidden = false;
       });
     };

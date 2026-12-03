@@ -4,7 +4,7 @@
 .vd-hero h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.08 var(--font-head); color: #fff; margin: 8px 0 12px; }
 .vd-hero p { max-width: 680px; margin: 0; font: 400 1.04rem/1.7 var(--font-body); color: rgba(244, 241, 234, .9); }
 .vd-crumbs { font: 500 .82rem var(--font-ui); color: rgba(244, 241, 234, .75); margin-bottom: 20px; }
-.vd-crumbs a { color: rgba(244, 241, 234, .9); }
+.vd-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .vd-body { padding: 28px 0 56px; }
 .vd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .vd-chips[hidden] { display: none; }

@@ -88,7 +88,7 @@
     const shape = h >= w * 1.5 ? "tall" : h >= w * 0.6 ? "box" : h > 150 ? "wide-big" : "wide";
     return `
       <a class="ad-house ad-house--${shape}" href="${advertiseUrl}">
-        <img class="ad-house__emblem" src="/images/imma-news-emblem.png" alt="" width="200" height="192">
+        <img class="ad-house__emblem" src="/images/imma-news-emblem-160.webp" alt="" width="160" height="154" loading="lazy">
         <span class="ad-house__text">
           <b>YOUR BRAND BELONGS HERE</b>
           <span>Reach Kenyan readers with IMMA News. Advertise with us today.</span>

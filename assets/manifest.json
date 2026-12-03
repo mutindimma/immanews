@@ -1,0 +1,186 @@
+{
+  "generated": "2026-12-03",
+  "palette": {
+    "navy": "#071C46",
+    "royal": "#003B99",
+    "vibrant": "#0755D9",
+    "yellow": "#FFD600",
+    "ink": "#101828",
+    "red": "#D71920",
+    "ivory": "#FAFAF7",
+    "slate": "#526070",
+    "green": "#16A34A"
+  },
+  "fonts": {
+    "headlines": "Source Serif 4 (SIL Open Font License 1.1, self-hosted in /fonts)",
+    "interface": "Inter (SIL Open Font License 1.1, self-hosted in /fonts)"
+  },
+  "files": [
+    {
+      "file": "assets/placeholders/kenya.svg",
+      "purpose": "Placeholder picture for Kenya stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/africa.svg",
+      "purpose": "Placeholder picture for Africa stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/world.svg",
+      "purpose": "Placeholder picture for World stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/business.svg",
+      "purpose": "Placeholder picture for Business stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/sports.svg",
+      "purpose": "Placeholder picture for Sports stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/lifestyle.svg",
+      "purpose": "Placeholder picture for Lifestyle stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/education.svg",
+      "purpose": "Placeholder picture for Education stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/history.svg",
+      "purpose": "Placeholder picture for History & Heritage stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/technology.svg",
+      "purpose": "Placeholder picture for Technology stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/placeholders/health.svg",
+      "purpose": "Placeholder picture for Health & Wellness stories without a photograph",
+      "size": "1600x900"
+    },
+    {
+      "file": "assets/social/og-card-1200x630.svg",
+      "purpose": "Link preview card (Facebook, X, WhatsApp, LinkedIn)",
+      "size": "1200x630",
+      "note": "Template: replace {{SECTION}} and {{HEADLINE}} with real, verified story text"
+    },
+    {
+      "file": "assets/social/post-square-1080.svg",
+      "purpose": "Square social post (Instagram, Facebook)",
+      "size": "1080x1080",
+      "note": "Template: replace {{SECTION}} and {{HEADLINE}} with real, verified story text"
+    },
+    {
+      "file": "assets/social/post-portrait-1080x1350.svg",
+      "purpose": "Portrait social post (Instagram feed)",
+      "size": "1080x1350",
+      "note": "Template: replace {{SECTION}} and {{HEADLINE}} with real, verified story text"
+    },
+    {
+      "file": "assets/social/story-1080x1920.svg",
+      "purpose": "Vertical story (Instagram, WhatsApp Status, TikTok cover)",
+      "size": "1080x1920",
+      "note": "Template: replace {{SECTION}} and {{HEADLINE}} with real, verified story text"
+    },
+    {
+      "file": "assets/ads/patricia-bakes/patricia-bakes-970x250.svg",
+      "purpose": "Patricia Bakes advert — Homepage premium banner (desktop)",
+      "size": "970x250",
+      "link": "/business-directory/patricia-bakes/",
+      "status": "draft: needs Patricia Bakes' approval and a booking in Ads admin before it runs"
+    },
+    {
+      "file": "assets/ads/house/imma-house-970x250.svg",
+      "purpose": "House advert — Homepage premium banner (desktop)",
+      "size": "970x250",
+      "link": "/advertise.html"
+    },
+    {
+      "file": "assets/ads/patricia-bakes/patricia-bakes-970x90.svg",
+      "purpose": "Patricia Bakes advert — Top leaderboard (desktop)",
+      "size": "970x90",
+      "link": "/business-directory/patricia-bakes/",
+      "status": "draft: needs Patricia Bakes' approval and a booking in Ads admin before it runs"
+    },
+    {
+      "file": "assets/ads/house/imma-house-970x90.svg",
+      "purpose": "House advert — Top leaderboard (desktop)",
+      "size": "970x90",
+      "link": "/advertise.html"
+    },
+    {
+      "file": "assets/ads/patricia-bakes/patricia-bakes-728x90.svg",
+      "purpose": "Patricia Bakes advert — In-article, category and footer banners",
+      "size": "728x90",
+      "link": "/business-directory/patricia-bakes/",
+      "status": "draft: needs Patricia Bakes' approval and a booking in Ads admin before it runs"
+    },
+    {
+      "file": "assets/ads/house/imma-house-728x90.svg",
+      "purpose": "House advert — In-article, category and footer banners",
+      "size": "728x90",
+      "link": "/advertise.html"
+    },
+    {
+      "file": "assets/ads/patricia-bakes/patricia-bakes-300x250.svg",
+      "purpose": "Patricia Bakes advert — Sidebar advertisement",
+      "size": "300x250",
+      "link": "/business-directory/patricia-bakes/",
+      "status": "draft: needs Patricia Bakes' approval and a booking in Ads admin before it runs"
+    },
+    {
+      "file": "assets/ads/house/imma-house-300x250.svg",
+      "purpose": "House advert — Sidebar advertisement",
+      "size": "300x250",
+      "link": "/advertise.html"
+    },
+    {
+      "file": "assets/ads/patricia-bakes/patricia-bakes-300x600.svg",
+      "purpose": "Patricia Bakes advert — Large sidebar advertisement",
+      "size": "300x600",
+      "link": "/business-directory/patricia-bakes/",
+      "status": "draft: needs Patricia Bakes' approval and a booking in Ads admin before it runs"
+    },
+    {
+      "file": "assets/ads/house/imma-house-300x600.svg",
+      "purpose": "House advert — Large sidebar advertisement",
+      "size": "300x600",
+      "link": "/advertise.html"
+    },
+    {
+      "file": "assets/ads/patricia-bakes/patricia-bakes-320x100.svg",
+      "purpose": "Patricia Bakes advert — Mobile banner and the mobile version of every wide banner",
+      "size": "320x100",
+      "link": "/business-directory/patricia-bakes/",
+      "status": "draft: needs Patricia Bakes' approval and a booking in Ads admin before it runs"
+    },
+    {
+      "file": "assets/ads/house/imma-house-320x100.svg",
+      "purpose": "House advert — Mobile banner and the mobile version of every wide banner",
+      "size": "320x100",
+      "link": "/advertise.html"
+    },
+    {
+      "file": "assets/icons/",
+      "purpose": "Favicon, Apple touch and app icons; made by tools/render_assets.cjs from images/imma-news-emblem.png",
+      "sizes": [
+        "16",
+        "32",
+        "48",
+        "180 (Apple)",
+        "192",
+        "512",
+        "512 maskable"
+      ],
+      "note": "The largest supplied emblem is about 200 px, so the 512 px icons are enlarged. Supply a larger or vector original for crisper app icons."
+    }
+  ]
+}
