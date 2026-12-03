@@ -106,3 +106,46 @@ The steps run in this order so the live site is never in a mixed state.
 1. **Approve the production procedure** above, steps 0–5.
 2. **The two own graphics** (Chameleone, Real Cost of Christmas) are treated as recorded. Should the Chameleone graphic be flagged until you confirm it contains no third-party photo?
 3. After the migration, the remaining Studio live acceptance test (edit, republish, unpublish, unauthorised access) runs as planned. It can include one earlier article.
+
+## Production log
+
+### Backups (3 December 2026, approved)
+
+- **Git:** tag `backup/pre-migration-2026-12-03-1849Z` points to production commit `09d085f` (pushed). There is also an offline copy (`backups/immanews-production-pre-migration-2026-12-03-1849Z.bundle`, outside the repository, checked).
+- **Inventory:** `backups/pre-migration-inventory-2026-12-03-1849Z.json`. It lists 24 articles (21 earlier + 3 Studio), with 24 unique addresses. All 24 pages load and declare the right canonical address. RSS lists 24, the sitemap lists 24, the homepage links 24, and 6 articles have special features.
+- **Rollbacks checked on copies:**
+  - merging the branch and then reverting the merge gives exactly the backup tag (0 files differ);
+  - the database rollback removes only the 21 migrated ids. All 3 Studio articles survived, even one deliberately marked "migrated".
+
+### Stage 1: Supabase backup (completed 3 December 2026)
+
+Script: `supabase/migration-2026-12/1-backup.sql`, run on project `gbajbqczpwdxghgpgsoo` (immanews, main). Supabase warned about tables without row security. We chose "Run without RLS" because the script switches row security on itself, in the same transaction, and the check confirmed it is on for all 14 tables.
+
+| Item | Live | Backup |
+|---|---|---|
+| Articles (all, including drafts and Trash) | 5 | 5 |
+| Published Studio articles | 3 | 3 |
+| Media library records | 5 | 5 |
+| Revisions | 10 | 10 |
+| Publish jobs | 9 | 9 |
+| Activity log | 30 | 30 |
+| Stored image records (cms-media) | 5 | 5 |
+| Functions saved | | 19 |
+| Policies saved | | 21 |
+| Triggers saved | | 1 |
+
+**Read-only check afterwards:**
+- the backup schema `cms_backup_20261203` holds 14 tables, all with row security on;
+- `anon` and `authenticated` have no use of the schema and 0 table permissions.
+
+The 3 published articles are intact, and each backup copy is identical to the live record:
+
+| Article | Version |
+|---|---|
+| Turkana oil | v2, live v2 |
+| Nairobi manholes | v5, live v5 |
+| Kalonzo/IEBC | v4, live v4 |
+
+**Not included:** the image files themselves. Only their records were backed up. The published web sizes are in the git backup; the originals stay in private storage, which no stage of the migration touches.
+
+**Reverse:** `drop schema cms_backup_20261203 cascade;`. This removes only the backup.
