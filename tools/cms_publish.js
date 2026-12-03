@@ -66,7 +66,68 @@ async function makeImages(job, media) {
 }
 
 // ---------- the article as the site's build expects it (the same fields as news.js) ----------
+// An article published before the Studio: start from its original record (every special feature is
+// kept) and apply only what the editor changed. Its original photograph goes back on the site only
+// with a recorded licence; otherwise it must be replaced from the Media Library or removed.
+function legacyStoryFrom(job, images) {
+  const a = job.snapshot.article, d = a.doc || {}, seo = d.seo || {}, orig = d.legacy;
+  if (!orig || !orig.cms || !orig.cms.legacy) throw new Error("This earlier article has lost its original record; it cannot be republished safely.");
+  const media = Object.fromEntries((job.snapshot.media || []).map((m) => [m.id, m]));
+  const fm = media[a.featured_media], li = d.legacy_image || {};
+  const body = String(d.body_md || "");
+  if (/cms-media:/.test(body)) throw new Error("Pictures cannot be added inside the text of an earlier article. Use the featured photograph instead.");
+  // no picture may be added to the text that was not already there
+  const was = String(orig.body || "");
+  const newPics = [...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)|<img[^>]+src="([^"]+)"/g)].map((m) => m[1] || m[2]).filter((u) => !was.includes(u));
+  if (newPics.length) throw new Error(`The text contains a new picture (${newPics[0].slice(0, 80)}). Pictures cannot be added to the text of an earlier article.`);
+  const s = JSON.parse(JSON.stringify(orig));
+  const tidy = (list) => JSON.stringify((list || []).filter((x) => x && x.name).map((x) => [String(x.name).trim(), x.url || ""]));
+  const sourcesChanged = tidy(d.sources) !== tidy(orig.sources && orig.sources.length ? orig.sources : orig.source ? [{ name: orig.source, url: orig.sourceUrl }] : []);
+  Object.assign(s, {
+    cms: { id: a.id, revision: a.version, legacy: true, order: orig.cms.order },
+    title: a.title.trim(), category: a.category, author: !orig.author && (a.author_id || "desk") === "desk" ? undefined : a.author_id || orig.author,
+    subcategory: a.subcategory || undefined, keywords: a.tags && a.tags.length ? a.tags : undefined,
+    summary: (d.subtitle || "").trim() || orig.summary, body,
+    seoTitle: (seo.title || "").trim() || undefined,
+    description: (seo.description || "").trim() || orig.description,
+    editorialNote: (d.editorial_note || "").trim() || undefined,
+    updated: nairobiIso(job.snapshot.requested_at).slice(0, 10),
+  });
+  if (sourcesChanged) {
+    // the editor changed the sources: the Studio's list replaces the original source fields
+    s.sources = (d.sources || []).filter((x) => x && x.name).map((x) => ({ name: String(x.name).trim(), url: /^https?:\/\//.test(x.url || "") ? x.url : undefined }));
+    delete s.source; delete s.sourceUrl;
+  }
+  const caption = ((d.image && d.image.caption) || "").trim();
+  if (fm) {
+    // replaced with a licensed photograph from the Media Library
+    const credit = fm.photographer || fm.copyright_holder;
+    Object.assign(s, { image: images[fm.id].src, imageAlt: fm.alt, caption: caption || fm.caption || undefined,
+      imageCredit: { creditLabel: "Photo", credit: credit + (fm.attribution && fm.attribution !== credit ? `. ${fm.attribution}` : ""), source: fm.source_url || undefined,
+        licence: LICENCE[fm.licence_type] || undefined, licenceUrl: fm.licence_url || undefined } });
+  } else if (d.image_removed || li.status === "unverified") {
+    // removed (or an urgent correction): the unverified photograph is not republished
+    if (!d.image_removed) throw new Error("The original photograph has no verified licence. Record its licence, replace it or remove it first.");
+    for (const k of ["image", "imageAlt", "caption", "imageCredit", "socialImage"]) delete s[k];
+    // extra pictures without a recorded credit and licence are removed with it
+    if (Array.isArray(s.extraImages)) { s.extraImages = s.extraImages.filter((x) => x && x.credit && x.licence); if (!s.extraImages.length) delete s.extraImages; }
+  } else if (li.status === "recorded") {
+    const c = li.credit || {};
+    // a graphic made by IMMA News itself needs no outside licence; anything else needs one
+    const ownGraphic = c.creditLabel === "Graphic" && /^IMMA News\b/.test(c.credit || "");
+    if (!c.credit || (!c.licence && !ownGraphic)) throw new Error("The original photograph's licence record is incomplete.");
+    // the credit line changes only when the editor records it in the Studio (a licence found in the
+    // article's own gallery at migration is enough to republish, without altering the page)
+    Object.assign(s, { imageAlt: li.alt || s.imageAlt, caption: caption || s.caption });
+    if (li.recorded_at || li.credit_from === "article") s.imageCredit = Object.assign({}, s.imageCredit && typeof s.imageCredit === "object" ? s.imageCredit : {}, c);
+  }
+  const known = T.PILLARS.flatMap((p) => p.subs.flatMap((x) => x.cats));
+  if (!known.includes(s.category)) throw new Error(`Unknown category "${s.category}".`);
+  return JSON.parse(JSON.stringify(s));
+}
+
 function storyFrom(job, images) {
+  if (job.snapshot.article.doc && job.snapshot.article.doc.migrated) return legacyStoryFrom(job, images);
   const a = job.snapshot.article, d = a.doc || {}, seo = d.seo || {};
   const media = Object.fromEntries((job.snapshot.media || []).map((m) => [m.id, m]));
   const fm = media[a.featured_media], first = a.first_published_at || job.snapshot.requested_at;
@@ -195,7 +256,8 @@ async function run(job) {
   }
 }
 
-(async () => {
+module.exports = { storyFrom };   // for the tests
+if (require.main === module) (async () => {
   if (!KEY) throw new Error("CMS_PUBLISH_KEY is not set (GitHub → Settings → Secrets and variables → Actions).");
   const jobs = await rpc("cms_publisher_claim", { p_key: KEY, p_job: process.env.JOB || null });
   if (!jobs || !jobs.length) { console.log("No queued Editorial Studio jobs."); return; }

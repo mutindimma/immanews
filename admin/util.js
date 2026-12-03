@@ -124,7 +124,8 @@ export async function legacyStories() {
   // news.js declares a global "NEWS" list (a classic-script global, visible to modules but not on window)
   // eslint-disable-next-line no-undef
   const list = typeof NEWS !== "undefined" ? NEWS : [];
-  return list.filter((s) => s.title && s.date && !s.url);
+  // articles migrated into the Studio carry "cms" and are listed with the Studio's own articles
+  return list.filter((s) => s.title && s.date && !s.url && !s.cms);
 }
 export function categories() {
   const out = [];

@@ -279,3 +279,4 @@ dialog.modal::backdrop { background: rgba(7,28,70,.55); }
   table.list .hide-sm { display: none; }
   .src-row { grid-template-columns: 1fr; }
 }
+.legacy-body { width: 100%; min-height: 480px; font: 15px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper, #fff); color: inherit; resize: vertical; }

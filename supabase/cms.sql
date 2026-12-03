@@ -387,7 +387,22 @@ begin
     if a.author_id = '' then raise exception 'Choose an author or desk.' using errcode = '22023'; end if;
     if coalesce(trim(a.doc ->> 'excerpt'), '') = '' and coalesce(trim(a.doc ->> 'subtitle'), '') = '' then raise exception 'Add a subtitle or a short excerpt.' using errcode = '22023'; end if;
     if char_length(coalesce(a.doc ->> 'body_md', '')) < 200 then raise exception 'The article body is too short to publish.' using errcode = '22023'; end if;
-    if a.featured_media is null then raise exception 'Add a featured photograph.' using errcode = '22023'; end if;
+    if a.featured_media is null and coalesce(a.doc ->> 'migrated', '') = 'true' then
+      -- An article published before the Studio: its original photograph may only go back on the site
+      -- with a recorded licence and credit. Otherwise replace it (Media Library) or remove it.
+      if coalesce(a.doc ->> 'image_removed', '') = 'true' or coalesce(a.doc -> 'legacy_image' ->> 'status', 'none') = 'none' then
+        null;
+      elsif a.doc -> 'legacy_image' ->> 'status' = 'recorded' then
+        -- a graphic made by IMMA News itself (credit "IMMA News…", label "Graphic") needs no outside licence
+        if coalesce(trim(a.doc -> 'legacy_image' -> 'credit' ->> 'credit'), '') = ''
+           or (coalesce(trim(a.doc -> 'legacy_image' -> 'credit' ->> 'licence'), '') = ''
+               and not (a.doc -> 'legacy_image' -> 'credit' ->> 'creditLabel' = 'Graphic' and a.doc -> 'legacy_image' -> 'credit' ->> 'credit' ~ '^IMMA News\M')) then
+          raise exception 'The original photograph''s licence record is incomplete: it needs the photographer or copyright holder and the licence.' using errcode = '22023';
+        end if;
+      else
+        raise exception 'IMAGE LICENCE: the original photograph of this earlier article has no verified licence, so it cannot be republished. In the Photo tab: record its licence and credit, replace it with a licensed photograph, or remove it.' using errcode = '22023';
+      end if;
+    elsif a.featured_media is null then raise exception 'Add a featured photograph.' using errcode = '22023'; end if;
     ids := array(select distinct x from (select a.featured_media as x union all
             select (e)::uuid from jsonb_array_elements_text(coalesce(a.doc -> 'media_ids', '[]')) e) t where x is not null);
     select string_agg(coalesce(nullif(m.title, ''), m.file_name, m.id::text), ', ') into bad from public.cms_media m

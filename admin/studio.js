@@ -300,6 +300,11 @@ async function viewEditor(main, id) {
   let socialMedia = seo.social_media ? media[seo.social_media] || null : null;
   let version = a ? a.version : null;
   let row = a;
+  // an article published before the Studio: its text is kept exactly as written (raw HTML and [[...]] blocks
+  // included), so it is edited as plain text, and its original photograph needs a recorded licence
+  const isLegacy = !!doc.migrated;
+  let legacyImage = JSON.parse(JSON.stringify(doc.legacy_image || { status: "none" }));
+  let imageRemoved = !!doc.image_removed;
   let dirty = false, saving = false, lastSaved = a ? a.updated_at : null, ready = false;
   const locked = () => row && (row.status === "publishing" || row.deleted_at);
   const pillarOpts = (T.PILLARS || []).map((p) => `<optgroup label="${esc(p.name)}">${p.subs.flatMap((s) => s.cats.map((c) => `<option value="${esc(c)}"${a && a.category === c ? " selected" : ""}>${esc(s.name === c ? c : `${s.name}: ${c}`)}</option>`)).join("")}</optgroup>`).join("");
@@ -309,6 +314,7 @@ async function viewEditor(main, id) {
   main.innerHTML = `
     <div class="ed-actions" id="actions"></div>
     ${doc.import_note ? `<div class="notice">${esc(doc.import_note)}</div>` : ""}
+    ${isLegacy ? `<div class="notice"><b>Published before the Studio.</b> The text is shown exactly as stored, including any HTML and [[…]] blocks: change only the words, and keep the code and blocks as they are. Pictures cannot be added to the text.${legacyImage.status === "unverified" ? " <b>Its original photograph has no verified licence</b>: see the Photo tab before republishing." : ""}</div>` : ""}
     <div class="ed" id="ed">
       <div>
         <div class="ed-paper">
@@ -316,7 +322,7 @@ async function viewEditor(main, id) {
           <textarea id="f-title" class="ed-title" rows="1" maxlength="300" placeholder="Headline">${esc(a ? a.title : "")}</textarea>
           <label class="sr-only" for="f-sub">Subtitle</label>
           <textarea id="f-sub" class="ed-sub" rows="1" maxlength="400" placeholder="Subtitle (the line under the headline)">${esc(doc.subtitle || "")}</textarea>
-          <div class="prose" id="prose"></div>
+          ${isLegacy ? `<label class="sr-only" for="f-body">Article text</label><textarea id="f-body" class="legacy-body" rows="24" spellcheck="true">${esc(doc.body_md || "")}</textarea>` : `<div class="prose" id="prose"></div>`}
           <div class="ed-foot" aria-live="polite"><span id="wc"></span><span id="rt"></span><span id="cc"></span><span id="savestate"></span></div>
         </div>
       </div>
@@ -363,7 +369,7 @@ async function viewEditor(main, id) {
   tabs.forEach((t, i) => { t.onclick = () => showTab(t); t.onkeydown = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); showTab(n); } }; });
 
   // ---- editor
-  const editor = createEditor($("#prose"), { html: mdToHtml(doc.body_md || "", { stored: true, signed }), onChange: () => ready && changed(), pickImage: async (use) => {
+  const editor = isLegacy ? (() => { const ta = $("#f-body"); ta.addEventListener("input", () => ready && changed()); return { getHTML: () => ta.value, commands: { setContent: (v) => { ta.value = v; } } }; })() : createEditor($("#prose"), { html: mdToHtml(doc.body_md || "", { stored: true, signed }), onChange: () => ready && changed(), pickImage: async (use) => {
     const r = await pickMedia();
     if (!r) return;
     media[r.media.id] = r.media; signed[r.media.id] = r.url;
@@ -388,6 +394,7 @@ async function viewEditor(main, id) {
 
   // ---- photo panels
   const drawPhoto = () => {
+    if (isLegacy && !featured) return drawLegacyPhoto();
     $("#photo").innerHTML = featured
       ? `<img src="${esc(signed[featured.id] || "")}" alt=""><p><b>${esc(featured.title || featured.file_name)}</b><br><span class="hint">${esc(featured.alt || "No alternative text")}</span></p>
          ${licenceOk(featured) ? `<span class="badge published">Licence recorded</span>` : `<div class="notice bad">This picture cannot be published until its alternative text, photographer or copyright holder, and a verified licence are recorded.</div>`}
@@ -396,6 +403,47 @@ async function viewEditor(main, id) {
     $("#ph-change").onclick = async () => { const r = await pickMedia(); if (r) { featured = r.media; media[r.media.id] = r.media; signed[r.media.id] = r.url; drawPhoto(); changed(); } };
     if ($("#ph-edit")) $("#ph-edit").onclick = async () => { const r = await editMedia(featured); if (r && !r.deleted) { featured = r; media[r.id] = r; drawPhoto(); } };
     if ($("#ph-rm")) $("#ph-rm").onclick = () => { featured = null; drawPhoto(); changed(); };
+  };
+  // the original photograph of an earlier article: record its licence, replace it, or remove it
+  const drawLegacyPhoto = () => {
+    const li = legacyImage, c = li.credit || {};
+    let h;
+    if (li.status === "none" || !li.src) h = `<p>This article had no photograph.</p><button type="button" class="btn btn-primary" id="ph-change">Add a licensed photograph</button>`;
+    else if (imageRemoved) h = `<div class="notice warn">The original photograph will <b>not</b> be republished. The article goes back on the site without it (and without any extra pictures that have no recorded licence).</div>
+      <div class="quick" style="justify-content:center"><button type="button" class="btn btn-sm" id="ph-change">Use a licensed photograph instead</button><button type="button" class="btn btn-sm btn-ghost" id="lg-undo">Keep the original photograph</button></div>`;
+    else h = `<img src="${esc(li.src)}" alt=""><p><span class="hint">${esc(li.alt || "No alternative text")}</span></p>
+      ${li.status === "recorded" ? `<span class="badge published">Licence recorded</span><p class="hint">${esc(c.credit || "")}${c.licence ? " · " + esc(c.licence) : ""}</p>`
+        : `<div class="notice bad"><b>No verified licence.</b> This photograph was published before the Studio and its credit and licence were never recorded. It cannot be republished until you record its licence, replace it, or remove it. Nothing changes on the live site until you publish.</div>`}
+      <div class="quick" style="margin:10px 0 0;justify-content:center"><button type="button" class="btn btn-sm" id="lg-rec">${li.status === "recorded" ? "Edit licence record" : "Record its licence"}</button><button type="button" class="btn btn-sm" id="ph-change">Replace</button><button type="button" class="btn btn-sm btn-ghost" id="lg-rm">Remove</button></div>
+      ${li.status !== "recorded" ? `<p class="hint" style="margin-top:8px">Urgent correction? Choose <b>Remove</b>, then approve and publish: the corrected article goes back online without the unverified photograph.</p>` : ""}`;
+    $("#photo").innerHTML = h;
+    $("#ph-change").onclick = async () => { const r = await pickMedia(); if (r) { featured = r.media; media[r.media.id] = r.media; signed[r.media.id] = r.url; imageRemoved = false; drawPhoto(); changed(); } };
+    if ($("#lg-undo")) $("#lg-undo").onclick = () => { imageRemoved = false; drawPhoto(); changed(); };
+    if ($("#lg-rm")) $("#lg-rm").onclick = async () => {
+      if (!(await confirmBox("Remove the original photograph?", "When you next publish, the article goes back on the site without this photograph. The image file itself is not deleted, and you can change your mind before publishing.", "Remove"))) return;
+      imageRemoved = true; drawPhoto(); changed();
+    };
+    if ($("#lg-rec")) $("#lg-rec").onclick = () => recordLicence();
+  };
+  const recordLicence = () => {
+    const li = legacyImage, c = li.credit || {};
+    const F = (id, label, v, hint = "") => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="text" value="${esc(v || "")}">${hint ? `<span class="hint">${hint}</span>` : ""}</div>`;
+    const m = modal({ title: "Record the photograph's licence", body: `<p>Record only what you have checked: who owns the photograph and the licence that lets IMMA News use it. Never guess. If you cannot confirm it, replace or remove the photograph instead.</p>
+      ${F("lr-credit", "Photographer or copyright holder", c.credit)}${F("lr-licence", "Licence", c.licence, "For example: CC BY 4.0, Unsplash Licence, Used with permission, Original IMMA News photograph.")}
+      ${F("lr-licurl", "Licence address (optional)", c.licenceUrl)}${F("lr-source", "Where the photograph comes from (address)", c.source)}${F("lr-alt", "Alternative text", li.alt, "What the photograph shows, for readers who cannot see it.")}
+      <label class="check"><input type="checkbox" id="lr-ok"> I have checked this licence and attribution myself.</label>`,
+      foot: `<button type="button" class="btn" data-no>Cancel</button><button type="button" class="btn btn-primary" data-ok>Save the licence record</button>` });
+    const v = (id) => m.el.querySelector("#" + id).value.trim();
+    m.el.querySelector("[data-no]").onclick = () => m.close();
+    m.el.querySelector("[data-ok]").onclick = () => {
+      if (!v("lr-credit") || !v("lr-licence") || !v("lr-alt")) return toast("The photographer or copyright holder, the licence and the alternative text are all needed.", "bad");
+      if (!m.el.querySelector("#lr-ok").checked) return toast("Confirm that you have checked the licence yourself.", "bad");
+      const url = (x) => (/^https?:\/\//.test(x) ? x : undefined);
+      legacyImage = Object.assign({}, li, { status: "recorded", alt: v("lr-alt"), recorded_at: new Date().toISOString(),
+        credit: { creditLabel: c.creditLabel || "Photo", credit: v("lr-credit"), licence: v("lr-licence"), licenceUrl: url(v("lr-licurl")), source: url(v("lr-source")) } });
+      imageRemoved = false; m.close(); drawPhoto(); changed();
+      toast("Licence recorded. Save, approve and publish to put it on the site.", "good");
+    };
   };
   const drawSocial = () => {
     $("#social-pic").innerHTML = socialMedia ? `<p class="hint">${esc(socialMedia.title || socialMedia.file_name)} <button type="button" class="btn btn-sm btn-ghost" id="sp-rm">Use the featured photograph</button></p>` : `<p class="hint">The featured photograph is used. <button type="button" class="btn btn-sm" id="sp-ch">Choose a different one</button></p>`;
@@ -407,7 +455,7 @@ async function viewEditor(main, id) {
   // ---- collect fields
   const collect = () => {
     const html = editor.getHTML();
-    const body = htmlToMd(html);
+    const body = isLegacy ? html : htmlToMd(html);
     const title = $("#f-title").value.replace(/\s+/g, " ").trim();
     let slug = $("#f-slug").value.trim();
     if (!slug && title) slug = slugify(title);
@@ -425,6 +473,7 @@ async function viewEditor(main, id) {
                social_description: $("#s-sdesc").value.trim(), social_media: socialMedia ? socialMedia.id : null, canonical: $("#s-canon").value.trim(), noindex: $("#s-noindex").checked },
         image: { caption: $("#f-caption").value.trim() }, sensitive: $("#f-sens").checked, editorial_note: $("#f-note").value.trim(),
         media_ids: ids, import_note: doc.import_note || "",
+        ...(isLegacy ? { migrated: true, legacy: doc.legacy, format: doc.format, legacy_image: legacyImage, image_removed: imageRemoved && !featured } : {}),
       },
     };
   };
@@ -519,7 +568,7 @@ async function viewEditor(main, id) {
         $("#f-title").value = f.title; $("#f-sub").value = f.doc.subtitle; $("#f-excerpt").value = f.doc.excerpt; $("#f-tags").value = (f.tags || []).join(", ");
         if (!row || !row.live_path) $("#f-slug").value = f.slug;
         $("#f-cat").value = f.category; $("#f-author").value = f.author_id;
-        editor.commands.setContent(mdToHtml(f.doc.body_md, { stored: true, signed }));
+        editor.commands.setContent(isLegacy ? f.doc.body_md : mdToHtml(f.doc.body_md, { stored: true, signed }));
         m.close(); changed();
       };
     }
@@ -599,7 +648,8 @@ async function viewEditor(main, id) {
     if (!f.category) problems.push("Choose a category.");
     if (!f.author_id) problems.push("Choose an author.");
     if (!f.doc.subtitle && !f.doc.excerpt) problems.push("Add a subtitle or homepage excerpt.");
-    if (!featured) problems.push("Add a featured photograph.");
+    if (!featured && isLegacy) { if (legacyImage.status === "unverified" && !imageRemoved) problems.push("The original photograph has no verified licence: record its licence, replace it, or remove it (Photo tab)."); }
+    else if (!featured) problems.push("Add a featured photograph.");
     else if (!licenceOk(featured)) problems.push("Complete the featured photograph's licence details.");
     for (const id of mediaIdsIn(f.doc.body_md)) if (!licenceOk(media[id])) problems.push(`Complete the licence details for the picture “${(media[id] && media[id].title) || id.slice(0, 8)}” in the text.`);
     if (R.words(f.doc.body_md) < 40) problems.push("The article text is very short.");

@@ -24,3 +24,4 @@ node axe.cjs
 Start every `ui.cjs` run with a fresh copy of the site and a fresh `shim.mjs` (the stand-in keeps its database in memory).
 | `blocks.cjs` | Every body format and content block through import, editor, save and the site renderer (21 cases). |
 | `example.cjs` | The working example in ARTICLE-IMPORT-TEMPLATE.md: all fields recognised, body unchanged after editing. |
+| `legacy.mjs` | 24 checks of the migration of the earlier news.js articles and the image-licence rules: `node legacy.mjs <repo> <migrated copy or repo>`. |

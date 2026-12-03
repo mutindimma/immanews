@@ -1,0 +1,298 @@
+{
+ "migrated": 21,
+ "generated": "2026-12-03T18:42:38.586Z",
+ "articles": [
+  {
+   "order": 0,
+   "slug": "study-abroad-2027-scholarships-kenyan-students",
+   "title": "Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About",
+   "date": "2026-12-02",
+   "category": "Scholarships",
+   "author": "education-desk",
+   "path": "/education/scholarships/study-abroad-2027-scholarships-kenyan-students/",
+   "format": "markdown",
+   "image": "/images/stories/study-abroad-2027-cover-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": [
+    "deadlines"
+   ]
+  },
+  {
+   "order": 1,
+   "slug": "jose-chameleone-dies-voice-that-united-east-africa",
+   "title": "Jose Chameleone: The Voice That United East Africa",
+   "date": "2026-12-02",
+   "category": "Africa",
+   "author": "features-desk",
+   "path": "/news/africa/jose-chameleone-dies-voice-that-united-east-africa/",
+   "format": "markdown",
+   "image": "/images/stories/legends-chameleone-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": []
+  },
+  {
+   "order": 2,
+   "slug": "warren-buffett-dies-value-of-patience",
+   "title": "Warren Buffett: The Man Who Taught the World the Value of Patience",
+   "date": "2026-12-02",
+   "category": "Business",
+   "author": "business-desk",
+   "path": "/news/business/warren-buffett-dies-value-of-patience/",
+   "format": "markdown",
+   "image": "/images/stories/legends-buffett-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": []
+  },
+  {
+   "order": 3,
+   "slug": "michael-caine-dies-working-class-london-to-hollywood",
+   "title": "Sir Michael Caine: From Working-Class London to Hollywood Immortality",
+   "date": "2026-12-02",
+   "category": "International",
+   "author": "world-desk",
+   "path": "/news/world/michael-caine-dies-working-class-london-to-hollywood/",
+   "format": "markdown",
+   "image": "/images/stories/legends-caine-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": []
+  },
+  {
+   "order": 4,
+   "slug": "real-cost-of-christmas-kenya-2026-family-budgets",
+   "title": "The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?",
+   "date": "2026-12-02",
+   "category": "Business",
+   "author": "business-desk",
+   "path": "/news/business/real-cost-of-christmas-kenya-2026-family-budgets/",
+   "format": "markdown",
+   "image": "/images/stories/christmas-cost-kenya-banner-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": [
+    "photos",
+    "budgetCalc"
+   ]
+  },
+  {
+   "order": 5,
+   "slug": "quiet-luxury-wardrobe-kenya",
+   "title": "The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels",
+   "date": "2026-11-28",
+   "category": "IMMA Style",
+   "author": "style-desk",
+   "path": "/news/style/quiet-luxury-wardrobe-kenya/",
+   "format": "markdown",
+   "image": "/images/stories/style-tooled-leather-handbag-raddi-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": [
+    "photos",
+    "palettes",
+    "capsule",
+    "shapes",
+    "coverStyle",
+    "edition"
+   ]
+  },
+  {
+   "order": 6,
+   "slug": "christmas-kenya-2026-celebrating-on-a-budget",
+   "title": "The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices",
+   "date": "2026-11-28",
+   "category": "IMMA Living",
+   "author": "living-desk",
+   "path": "/news/living/christmas-kenya-2026-celebrating-on-a-budget/",
+   "format": "markdown",
+   "image": "/images/stories/christmas-tabletop-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": [
+    "photos"
+   ]
+  },
+  {
+   "order": 7,
+   "slug": "quiet-luxury-affordable-home-decor",
+   "title": "Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune",
+   "date": "2026-11-28",
+   "category": "IMMA Living",
+   "author": "living-desk",
+   "path": "/news/living/quiet-luxury-affordable-home-decor/",
+   "format": "markdown",
+   "image": "/images/stories/quiet-luxury-living-room-1600.webp",
+   "imageStatus": "recorded",
+   "specialFeatures": [
+    "photos",
+    "palettes"
+   ]
+  },
+  {
+   "order": 8,
+   "slug": "ecitizen-hacking-claim-change-passwords",
+   "title": "eCitizen Users Told to Change Passwords as Government Probes Hacking Claim",
+   "date": "2026-11-25",
+   "category": "Kenya",
+   "author": "desk",
+   "path": "/news/kenya/ecitizen-hacking-claim-change-passwords/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 9,
+   "slug": "kws-ol-pejeta-rhino-count-17-deaths",
+   "title": "KWS Begins Rhino-by-Rhino Count at Ol Pejeta After 17 Deaths",
+   "date": "2026-11-25",
+   "category": "Kenya",
+   "author": "desk",
+   "path": "/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1790866268427-52d90d386804?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 10,
+   "slug": "hustler-fund-ksh5-billion-loan-limit-ksh150000",
+   "title": "Ruto Adds Ksh5 Billion to Hustler Fund and Lifts Loans to Ksh150,000",
+   "date": "2026-11-25",
+   "category": "Kenya",
+   "author": "desk",
+   "path": "/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1637997840862-9aafaf835eed?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 11,
+   "slug": "huawei-guilty-trade-secrets-conspiracy",
+   "title": "US Jury Finds Huawei Guilty of Trade Secrets Conspiracy and Bank Fraud",
+   "date": "2026-11-25",
+   "category": "International",
+   "author": "desk",
+   "path": "/news/world/huawei-guilty-trade-secrets-conspiracy/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1779517670485-2976bc8e81b2?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 12,
+   "slug": "china-first-foreign-astronaut-pakistan-zeeshan-ali",
+   "title": "China Flies Its First Foreign Astronaut as Pakistan's Zeeshan Ali Heads to Tiangong",
+   "date": "2026-11-25",
+   "category": "International",
+   "author": "desk",
+   "path": "/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1541185934-01b600ea069c?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 13,
+   "slug": "mirriam-cherop-wins-atapuerca-cross-country",
+   "title": "Kenya's Mirriam Cherop Wins Thrilling Cross-Country Race in Spain",
+   "date": "2026-11-23",
+   "category": "Sports",
+   "author": "desk",
+   "path": "/news/sports/mirriam-cherop-wins-atapuerca-cross-country/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1760114852702-9c65fe257a52?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 14,
+   "slug": "kabras-sugar-beat-kcb-kenya-cup-opener",
+   "title": "Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener",
+   "date": "2026-11-23",
+   "category": "Sports",
+   "author": "desk",
+   "path": "/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1791714997655-bd35fd515db9?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 15,
+   "slug": "liverpool-beat-manchester-united-4-0",
+   "title": "Liverpool Thrash Manchester United 4-0 in Premier League Showdown",
+   "date": "2026-11-23",
+   "category": "Sports",
+   "author": "desk",
+   "path": "/news/sports/liverpool-beat-manchester-united-4-0/",
+   "format": "paragraphs",
+   "image": "/images/stories/football-stadium-aerial-1600.webp",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 16,
+   "slug": "medically-assisted-weight-loss-kenya",
+   "title": "Medically Assisted Weight Loss: Safe Options and Medical Support Explained",
+   "date": "2026-11-23",
+   "category": "Health",
+   "author": "desk",
+   "path": "/news/health/medically-assisted-weight-loss-kenya/",
+   "format": "paragraphs",
+   "image": "/images/stories/doctor-patient-consultation-1600.webp",
+   "imageStatus": "unverified",
+   "specialFeatures": [
+    "extraImages"
+   ]
+  },
+  {
+   "order": 17,
+   "slug": "high-protein-high-fibre-kenyan-meals",
+   "title": "7 High-Protein, High-Fibre Kenyan Meals for Healthy Weight Management",
+   "date": "2026-11-23",
+   "category": "Health",
+   "author": "desk",
+   "path": "/news/health/high-protein-high-fibre-kenyan-meals/",
+   "format": "markdown",
+   "image": "https://images.unsplash.com/photo-1666181551815-b9adecb24e46?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 18,
+   "slug": "kenyan-passport-application-guide-2026",
+   "title": "How to Apply for a Kenyan Passport in 2026: Fees, Requirements and Step-by-Step Guide",
+   "date": "2026-11-23",
+   "category": "Travel",
+   "author": "desk",
+   "path": "/news/travel/kenyan-passport-application-guide-2026/",
+   "format": "markdown",
+   "image": "https://images.unsplash.com/photo-1577345848762-8b7cab61de4d?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 19,
+   "slug": "opposition-quits-iebc-talks-2027-reforms",
+   "title": "Opposition Quits IEBC Talks, Saying 2027 Reform Concerns Were Ignored",
+   "date": "2026-11-19",
+   "category": "Politics",
+   "author": "desk",
+   "path": "/news/politics/opposition-quits-iebc-talks-2027-reforms/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1675855549790-20aabcde8db2?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  },
+  {
+   "order": 20,
+   "slug": "nairobi-building-collapses-nine-killed",
+   "title": "Nine Killed in Two Nairobi Construction Collapses in Two Days",
+   "date": "2026-11-14",
+   "category": "Nairobi",
+   "author": "desk",
+   "path": "/news/nairobi/nairobi-building-collapses-nine-killed/",
+   "format": "paragraphs",
+   "image": "https://images.unsplash.com/photo-1741916541913-7203d2be5e6e?auto=format&fit=crop&w=1600&q=75",
+   "imageStatus": "unverified",
+   "specialFeatures": []
+  }
+ ]
+}

@@ -29,7 +29,12 @@ for (const f of ["news.js", "series-feed.js"]) {
 const NEWS = sandbox.NEWS || [];
 // Articles published from the Editorial Studio (content/articles/*.json) count too: feeds and category links
 const CMS_DIR = path.join(ROOT, "content", "articles");
-if (fs.existsSync(CMS_DIR)) for (const f of fs.readdirSync(CMS_DIR).filter((x) => x.endsWith(".json")).sort()) NEWS.push(JSON.parse(fs.readFileSync(path.join(CMS_DIR, f), "utf8")));
+// (once the articles are migrated, news.js is generated and already contains them: never count one twice)
+const haveSlugs = new Set(NEWS.map((n) => n.slug).filter(Boolean));
+if (fs.existsSync(CMS_DIR)) for (const f of fs.readdirSync(CMS_DIR).filter((x) => x.endsWith(".json")).sort()) {
+  const st = JSON.parse(fs.readFileSync(path.join(CMS_DIR, f), "utf8"));
+  if (!haveSlugs.has(st.slug)) NEWS.push(st);
+}
 const SERIES = sandbox.window.SERIES_FEED || [];
 const cats = new Set([...NEWS, ...SERIES].map((n) => n.category).filter(Boolean));
 const year = new Date().getFullYear();
