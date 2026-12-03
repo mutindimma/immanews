@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [Scholarships](https://immanews.com/education/scholarships/)
@@ -17,11 +18,11 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Travel](https://immanews.com/news/travel/)
-- [Politics](https://immanews.com/news/politics/)
 - [Kenya at Your Fingertips](https://immanews.com/resources.html): guides to Kenyan public services, health and safety, transport and education
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Kalonzo Calls for Suspension of IEBC's KSh 1.125 Billion Electoral Technology Tender](https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/): Kalonzo Musyoka has called for the suspension of the IEBC's intended electoral technology award to Miru Systems pending an independent review.
 - [Nairobi Orders Citywide Manhole Inspections as Senate Faults City Hall Over Child's Death](https://immanews.com/news/nairobi/nairobi-orders-citywide-manhole-inspections-as-senate-faults/): Governor Johnson Sakaja has ordered citywide manhole inspections and weekly reviews after the Senate faulted Nairobi County over the death of a five-year-old boy.
 - [Kenya Begins Commercial Crude Oil Production as Ruto Flags Off First Turkana Consignment](https://immanews.com/news/kenya/kenya-begins-commercial-crude-oil-production-turkana-2026/): President William Ruto has switched on Kenya’s first commercial crude oil production at Amosing in Turkana County and flagged off the first shipment to Mombasa.
 - [Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About](https://immanews.com/education/scholarships/study-abroad-2027-scholarships-kenyan-students/): Ten major scholarships for Kenyan students in 2027, from Commonwealth and Chevening to DAAD and Erasmus Mundus, with deadlines and official links.
@@ -41,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener](https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/): Champions Kabras Sugar opened their 2026/27 Kenya Cup campaign with a 20-15 win over KCB Rugby in Kakamega, with Rayvone Ambale scoring twice.
 - [Liverpool Thrash Manchester United 4-0 in Premier League Showdown](https://immanews.com/news/sports/liverpool-beat-manchester-united-4-0/): Liverpool beat ten-man Manchester United 4-0 on Sunday, November 22, in a difficult first match in charge for United manager Mauricio Pochettino.
 - [Medically Assisted Weight Loss: Safe Options and Medical Support Explained](https://immanews.com/news/health/medically-assisted-weight-loss-kenya/): A guide to medically supervised weight-loss programmes, prescription treatments and procedures, their risks, and how to get care in Kenya.
-- [7 High-Protein, High-Fibre Kenyan Meals for Healthy Weight Management](https://immanews.com/news/health/high-protein-high-fibre-kenyan-meals/): Seven affordable Kenyan recipes rich in protein and fibre to keep you full, with ingredients, methods and estimated nutrition per serving.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
