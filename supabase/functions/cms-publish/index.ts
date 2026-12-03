@@ -100,9 +100,16 @@ async function dispatch(origin: string | null, admin: any, jobId: string): Promi
   if (upErr) throw new Error("could not save the picture links (" + upErr.message + ")");
 
   // Start the publisher on GitHub
-  const token = Deno.env.get("CMS_GITHUB_TOKEN");
+  // Pasting can add invisible characters (spaces, line breaks, zero-width marks): remove them
+  const raw = Deno.env.get("CMS_GITHUB_TOKEN") || "";
+  const token = raw.replace(/[\s​-‍⁠﻿]+/g, "");
   const repo = Deno.env.get("CMS_GITHUB_REPO") || "mutindimma/immanews";
   if (!token) throw new Error("the GitHub connection is not set up (CMS_GITHUB_TOKEN is missing in Supabase secrets)");
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(token)) {
+    const odd = [...new Set([...token].filter((c) => !/[A-Za-z0-9_]/.test(c)))].map((c) => "U+" + c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")).join(", ");
+    console.error("cms-publish: CMS_GITHUB_TOKEN has the wrong shape", { length: token.length, starts: token.slice(0, 11), unexpected: odd });
+    throw new Error(`the GitHub token saved in Supabase is incomplete or damaged (${token.length} characters${odd ? `, unexpected characters ${odd}` : ""}). Regenerate it on GitHub, copy it with GitHub's copy button, and save it again as CMS_GITHUB_TOKEN`);
+  }
   const gh = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW}/dispatches`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "imma-editorial-studio" },
