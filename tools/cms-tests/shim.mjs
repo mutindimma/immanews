@@ -117,7 +117,7 @@ async function aiFetch(url, opts = {}) {
     aiNext = "good";
     return new Response(JSON.stringify(r), { status: 200, headers: { "content-type": "application/json" } });
   }
-  if (/treasury\.go\.ke|health\.go\.ke/.test(url)) return new Response(AI_PAGE("The National Treasury said on 2 December 2026 that county allocations will be released by 15 December. "), { status: 200, headers: { "content-type": "text/html" } });
+  if (/treasury\.go\.ke|health\.go\.ke|nation\.africa|kbc\.co\.ke/.test(url)) return new Response(AI_PAGE("The National Treasury said on 2 December 2026 that county allocations will be released by 15 December. "), { status: 200, headers: { "content-type": "text/html" } });
   return new Response("not found", { status: 404, headers: { "content-type": "text/html" } });
 }
 async function aiFn(req, res) {

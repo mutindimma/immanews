@@ -60,6 +60,23 @@ async function fill(p, topic = "Treasury sets date for county allocations") {
   await p.reload(); await waitText(p, /AI draft: check before approval/);
   ok("the AI report is kept after saving", /AI draft: check before approval/.test(await text(p)));
 
+  console.log("Start from a news feed");
+  await p.goto(BASE + "/admin/#/"); await p.goto(BASE + "/admin/#/ai"); await waitText(p, /Use this story/);
+  let ft = await text(p);
+  ok("recent headlines from the approved feeds are listed", /Treasury sets 15 December/.test(ft) && /Ministry of Health announces/.test(ft) && /All approved feeds \(3\)/.test(ft));
+  ok("conflict, old and rejected stories are hidden", !/border war/.test(ft) && !/old story from last week/.test(ft) && !/editor rejected/.test(ft));
+  await p.type("#fd-q", "health"); await sleep(300);
+  ok("headlines can be searched", /Ministry of Health/.test(await p.$eval("#fd-list", (e) => e.innerText)) && !/Treasury sets/.test(await p.$eval("#fd-list", (e) => e.innerText)));
+  await p.$eval("#fd-q", (e) => { e.value = ""; e.dispatchEvent(new Event("input")); });
+  await p.click('[data-use="b0000000-0000-4000-8000-000000000001"]'); await sleep(500);
+  const form = await p.evaluate(() => ({ mode: document.querySelector("#ai-mode").value, topic: document.querySelector("#ai-topic").value, cat: document.querySelector("#ai-cat").value, urls: document.querySelector("#ai-urls").value.split("\n"), instr: document.querySelector("#ai-instr").value }));
+  ok("choosing a story fills the form: its link plus the other outlets' reports of the same event", form.mode === "multi_url" && /Treasury sets 15 December/.test(form.topic) && form.cat === "Kenya" && form.urls.length === 3 && form.urls[0] === "https://www.treasury.go.ke/press/budget-update", JSON.stringify(form));
+  ok("the instructions ask for IMMA's own words and credit the outlets", /own words/.test(form.instr) && /Nation Media Group/.test(form.instr) && /Kenya Broadcasting Corporation/.test(form.instr));
+  await p.screenshot({ path: path.join(shots, "ai-05-feeds-1440.png"), fullPage: true });
+  await p.click("#ai-go");
+  ok("a draft is written from the feed story", await waitText(p, /Draft created/, 30000), (await text(p)).slice(-300));
+  ok("the headline is then marked as already drafted", await waitText(p, /Already drafted/i));
+
   console.log("Errors and limits");
   await p.goto(BASE + "/admin/#/ai"); await fill(p); await p.click("#ai-go");
   ok("the same request twice is refused as a duplicate", await waitText(p, /No draft was created[\s\S]*DUPLICATE/, 30000));
