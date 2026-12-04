@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-03T16:16:05.268Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-04T09:32:21.621Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/</loc>
@@ -32,61 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-03T18:58:04+03:00</news:publication_date>
       <news:title>Kenya Begins Commercial Crude Oil Production as Ruto Flags Off First Turkana Consignment</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/education/scholarships/study-abroad-2027-scholarships-kenyan-students/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-02</news:publication_date>
-      <news:title>Study Abroad in 2027: 10 Major Scholarships Kenyan Students Should Know About</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/africa/jose-chameleone-dies-voice-that-united-east-africa/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-02</news:publication_date>
-      <news:title>Jose Chameleone: The Voice That United East Africa</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/business/warren-buffett-dies-value-of-patience/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-02</news:publication_date>
-      <news:title>Warren Buffett: The Man Who Taught the World the Value of Patience</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/world/michael-caine-dies-working-class-london-to-hollywood/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-02</news:publication_date>
-      <news:title>Sir Michael Caine: From Working-Class London to Hollywood Immortality</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/business/real-cost-of-christmas-kenya-2026-family-budgets/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-02</news:publication_date>
-      <news:title>The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?</news:title>
     </news:news>
   </url>
 </urlset>
