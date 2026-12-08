@@ -6,8 +6,8 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
-- [Africa](https://immanews.com/news/africa/)
 - [Kenya](https://immanews.com/news/kenya/)
+- [Africa](https://immanews.com/news/africa/)
 - [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Scholarships](https://immanews.com/education/scholarships/)
@@ -22,6 +22,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Kenya's Healthcare at a Crossroads: Who Should Control the Future of Our Health System?](https://immanews.com/news/kenya/kenya-us-health-funding-constitutional-ruling-2026/): Kenya's High Court strikes down the US health funding agreement. IMMA News examines the implications for patients, medical privacy and national healthcare.
 - [DR Congo Halts Cobalt Exports as Battle for Global Mineral Dominance Intensifies](https://immanews.com/news/africa/dr-congo-halts-cobalt-exports-as-battle-for-global-mineral/): DR Congo suspends cobalt exports amid falling prices, international competition for strategic minerals and growing concerns over mining livelihoods.
 - [City trader charged over Sh250m land fraud](https://immanews.com/news/kenya/city-trader-charged-over-sh250m-land-fraud/): Mohammed Dahir Maalim denies six counts of conspiracy, forgery and altering company records regarding a Sh250m land fraud case in Milimani Law Courts.
 - [Kalonzo Calls for Suspension of IEBC's KSh 1.125 Billion Electoral Technology Tender](https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/): Kalonzo Musyoka has called for the suspension of the IEBC's intended electoral technology award to Miru Systems pending an independent review.
@@ -41,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [US Jury Finds Huawei Guilty of Trade Secrets Conspiracy and Bank Fraud](https://immanews.com/news/world/huawei-guilty-trade-secrets-conspiracy/): A Brooklyn federal jury convicted Huawei on 10 of 12 counts but cleared it of racketeering, the most serious charge. Huawei says it will appeal.
 - [China Flies Its First Foreign Astronaut as Pakistan's Zeeshan Ali Heads to Tiangong](https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/): Shenzhou-24 has lifted off with two Chinese astronauts and Pakistan's Muhammad Zeeshan Ali, the first foreigner to visit China's space station.
 - [Kenya's Mirriam Cherop Wins Thrilling Cross-Country Race in Spain](https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/): Kenya's Mirriam Cherop sprinted past two Ethiopians to win the women's race at Spain's Cross Internacional de Atapuerca, a World Athletics Gold event.
-- [Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener](https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/): Champions Kabras Sugar opened their 2026/27 Kenya Cup campaign with a 20-15 win over KCB Rugby in Kakamega, with Rayvone Ambale scoring twice.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
