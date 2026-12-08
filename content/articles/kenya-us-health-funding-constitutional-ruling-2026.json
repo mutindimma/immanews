@@ -1,7 +1,7 @@
 {
   "cms": {
     "id": "0aa71dda-a756-4ccd-9a4f-2004f0a75357",
-    "revision": 7
+    "revision": 8
   },
   "title": "Kenya's Healthcare at a Crossroads: Who Should Control the Future of Our Health System?",
   "slug": "kenya-us-health-funding-constitutional-ruling-2026",
@@ -10,6 +10,7 @@
   "author": "features-desk",
   "date": "2026-12-08",
   "published": "2026-12-08T12:29:29+03:00",
+  "updated": "2026-12-08",
   "seoTitle": "Kenya-US Health Deal Struck Down: What It Means for Kenyans",
   "description": "Kenya's High Court strikes down the US health funding agreement. IMMA News examines the implications for patients, medical privacy and national healthcare.",
   "keywords": [
@@ -27,7 +28,7 @@
   "caption": "Kenyatta National Hospital in Nairobi, the country's largest public referral hospital.",
   "imageCredit": {
     "creditLabel": "Photo",
-    "credit": "Rotsee. Photo: Rotsee / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+    "credit": "Rotsee. Via Wikimedia Commons, CC BY-SA 4.0, cropped by IMMA News",
     "source": "https://commons.wikimedia.org/wiki/File:Kenyatta_National_Hospital.jpg",
     "licence": "CC BY-SA",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
