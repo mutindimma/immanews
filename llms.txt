@@ -6,9 +6,9 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Kenya](https://immanews.com/news/kenya/)
 - [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)
-- [Kenya](https://immanews.com/news/kenya/)
 - [Scholarships](https://immanews.com/education/scholarships/)
 - [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
@@ -22,6 +22,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [City trader charged over Sh250m land fraud](https://immanews.com/news/kenya/city-trader-charged-over-sh250m-land-fraud/): Mohammed Dahir Maalim denies six counts of conspiracy, forgery and altering company records regarding a Sh250m land fraud case in Milimani Law Courts.
 - [Kalonzo Calls for Suspension of IEBC's KSh 1.125 Billion Electoral Technology Tender](https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/): Kalonzo Musyoka has called for the suspension of the IEBC's intended electoral technology award to Miru Systems pending an independent review.
 - [Nairobi Orders Citywide Manhole Inspections as Senate Faults City Hall Over Child's Death](https://immanews.com/news/nairobi/nairobi-orders-citywide-manhole-inspections-as-senate-faults/): Governor Johnson Sakaja has ordered citywide manhole inspections and weekly reviews after the Senate faulted Nairobi County over the death of a five-year-old boy.
 - [Kenya Begins Commercial Crude Oil Production as Ruto Flags Off First Turkana Consignment](https://immanews.com/news/kenya/kenya-begins-commercial-crude-oil-production-turkana-2026/): President William Ruto has switched on Kenya’s first commercial crude oil production at Amosing in Turkana County and flagged off the first shipment to Mombasa.
@@ -41,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Kenya's Mirriam Cherop Wins Thrilling Cross-Country Race in Spain](https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/): Kenya's Mirriam Cherop sprinted past two Ethiopians to win the women's race at Spain's Cross Internacional de Atapuerca, a World Athletics Gold event.
 - [Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener](https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/): Champions Kabras Sugar opened their 2026/27 Kenya Cup campaign with a 20-15 win over KCB Rugby in Kakamega, with Rayvone Ambale scoring twice.
 - [Liverpool Thrash Manchester United 4-0 in Premier League Showdown](https://immanews.com/news/sports/liverpool-beat-manchester-united-4-0/): Liverpool beat ten-man Manchester United 4-0 on Sunday, November 22, in a difficult first match in charge for United manager Mauricio Pochettino.
-- [Medically Assisted Weight Loss: Safe Options and Medical Support Explained](https://immanews.com/news/health/medically-assisted-weight-loss-kenya/): A guide to medically supervised weight-loss programmes, prescription treatments and procedures, their risks, and how to get care in Kenya.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
