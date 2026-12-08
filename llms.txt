@@ -6,11 +6,11 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Africa](https://immanews.com/news/africa/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Scholarships](https://immanews.com/education/scholarships/)
-- [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
 - [World](https://immanews.com/news/world/)
 - [IMMA Style](https://immanews.com/news/style/)
@@ -22,6 +22,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [DR Congo Halts Cobalt Exports as Battle for Global Mineral Dominance Intensifies](https://immanews.com/news/africa/dr-congo-halts-cobalt-exports-as-battle-for-global-mineral/): DR Congo suspends cobalt exports amid falling prices, international competition for strategic minerals and growing concerns over mining livelihoods.
 - [City trader charged over Sh250m land fraud](https://immanews.com/news/kenya/city-trader-charged-over-sh250m-land-fraud/): Mohammed Dahir Maalim denies six counts of conspiracy, forgery and altering company records regarding a Sh250m land fraud case in Milimani Law Courts.
 - [Kalonzo Calls for Suspension of IEBC's KSh 1.125 Billion Electoral Technology Tender](https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/): Kalonzo Musyoka has called for the suspension of the IEBC's intended electoral technology award to Miru Systems pending an independent review.
 - [Nairobi Orders Citywide Manhole Inspections as Senate Faults City Hall Over Child's Death](https://immanews.com/news/nairobi/nairobi-orders-citywide-manhole-inspections-as-senate-faults/): Governor Johnson Sakaja has ordered citywide manhole inspections and weekly reviews after the Senate faulted Nairobi County over the death of a five-year-old boy.
@@ -41,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [China Flies Its First Foreign Astronaut as Pakistan's Zeeshan Ali Heads to Tiangong](https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/): Shenzhou-24 has lifted off with two Chinese astronauts and Pakistan's Muhammad Zeeshan Ali, the first foreigner to visit China's space station.
 - [Kenya's Mirriam Cherop Wins Thrilling Cross-Country Race in Spain](https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/): Kenya's Mirriam Cherop sprinted past two Ethiopians to win the women's race at Spain's Cross Internacional de Atapuerca, a World Athletics Gold event.
 - [Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener](https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/): Champions Kabras Sugar opened their 2026/27 Kenya Cup campaign with a 20-15 win over KCB Rugby in Kakamega, with Rayvone Ambale scoring twice.
-- [Liverpool Thrash Manchester United 4-0 in Premier League Showdown](https://immanews.com/news/sports/liverpool-beat-manchester-united-4-0/): Liverpool beat ten-man Manchester United 4-0 on Sunday, November 22, in a difficult first match in charge for United manager Mauricio Pochettino.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
