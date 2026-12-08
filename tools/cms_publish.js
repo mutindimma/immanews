@@ -122,7 +122,10 @@ function checkBuilt(story, unpublish) {
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   if (!html.includes(`<h1>${esc(story.title)}</h1>`)) throw new Error("The built page does not show the headline.");
   const a = html.indexOf("data-story-body");
-  const bodyHtml = html.slice(a, html.indexOf('<section class="bf-sources"') > a ? html.indexOf('<section class="bf-sources"') : a + 400000);
+  // the body ends at the sources section; an article without sources ends at the author box or the end of the
+  // article (scanning further would reach the page's own scripts and stop a safe article)
+  const ends = ['<section class="bf-sources"', '<aside class="author-box"', "</article>"].map((m) => html.indexOf(m, a)).filter((i) => i > a);
+  const bodyHtml = html.slice(a, ends.length ? Math.min(...ends) : a + 400000);
   if (/<script|<iframe|<object|<embed|\son[a-z]+=|javascript:/i.test(bodyHtml.replace(/<script type="application\/json">[\s\S]*?<\/script>/g, ""))) throw new Error("Unsafe code was found in the article body; publication stopped.");
   const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   if (!story.noindex && !sm.includes(SITE + U.storyPath(story))) throw new Error("The article is missing from the sitemap.");

@@ -285,3 +285,9 @@ dialog.modal::backdrop { background: rgba(7,28,70,.55); }
 .ai-report .table-wrap { margin: 6px 0 10px; }
 /* the main column may shrink below its content (long page titles in the top bar truncate instead of widening the page) */
 .work { min-width: 0; }
+/* free photo search (Wikimedia Commons) */
+.fp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.fp-item { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.fp-item:hover, .fp-item:focus-visible { border-color: var(--royal); }
+.fp-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--soft); }
+.fp-item span { font-size: .8rem; line-height: 1.35; }

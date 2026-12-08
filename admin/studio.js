@@ -4,6 +4,7 @@ import { createEditor, htmlToMd, mdToHtml, mediaIdsIn } from "./editor.js";
 import { openImport } from "./import.js";
 import { openPreview } from "./preview.js";
 import { viewAI, aiReport } from "./ai.js";
+import { findFreePhoto } from "./freephotos.js";
 import { renderLibrary, pickMedia, editMedia, signedUrls, mediaByIds, licenceOk, creditOf, LICENCES, licenceCsv } from "./media.js";
 
 const app = document.getElementById("app");
@@ -394,9 +395,18 @@ async function viewEditor(main, id) {
     $("#photo").innerHTML = featured
       ? `<img src="${esc(signed[featured.id] || "")}" alt=""><p><b>${esc(featured.title || featured.file_name)}</b><br><span class="hint">${esc(featured.alt || "No alternative text")}</span></p>
          ${licenceOk(featured) ? `<span class="badge published">Licence recorded</span>` : `<div class="notice bad">This picture cannot be published until its alternative text, photographer or copyright holder, and a verified licence are recorded.</div>`}
-         <div class="quick" style="margin:10px 0 0;justify-content:center"><button type="button" class="btn btn-sm" id="ph-edit">Licence &amp; details</button><button type="button" class="btn btn-sm" id="ph-change">Change</button><button type="button" class="btn btn-sm btn-ghost" id="ph-rm">Remove</button></div>`
-      : `<p>No featured photograph.</p><button type="button" class="btn btn-primary" id="ph-change">Choose or upload a photograph</button>`;
+         <div class="quick" style="margin:10px 0 0;justify-content:center"><button type="button" class="btn btn-sm" id="ph-edit">Licence &amp; details</button><button type="button" class="btn btn-sm" id="ph-change">Change</button><button type="button" class="btn btn-sm" id="ph-free">Find a free photo</button><button type="button" class="btn btn-sm btn-ghost" id="ph-rm">Remove</button></div>`
+      : `<p>No featured photograph.</p><div class="quick" style="justify-content:center"><button type="button" class="btn btn-primary" id="ph-free">Find a free photo</button><button type="button" class="btn" id="ph-change">Choose or upload a photograph</button></div>`;
     $("#ph-change").onclick = async () => { const r = await pickMedia(); if (r) { featured = r.media; media[r.media.id] = r.media; signed[r.media.id] = r.url; drawPhoto(); changed(); } };
+    $("#ph-free").onclick = async () => {
+      // search words: the AI's image idea if there is one, otherwise the headline (short: Commons searches words, not sentences)
+      const idea = (doc.ai && doc.ai.image_suggestions && doc.ai.image_suggestions[0] && doc.ai.image_suggestions[0].description) || $("#f-title").value;
+      const words = idea.replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/).filter((w) => w.length > 2 && !/^(the|and|for|with|from|that|this|its|are|was|has|have|will|into|over|of|in|on|at|a|an|to|by|as|or|photograph|photo|image|picture|showing|shows)$/i.test(w)).slice(0, 5).join(" ");
+      const r = await findFreePhoto(words);
+      if (!r) return;
+      const urls = await signedUrls([r.path]);
+      featured = r; media[r.id] = r; signed[r.id] = urls[r.path]; drawPhoto(); changed();
+    };
     if ($("#ph-edit")) $("#ph-edit").onclick = async () => { const r = await editMedia(featured); if (r && !r.deleted) { featured = r; media[r.id] = r; drawPhoto(); } };
     if ($("#ph-rm")) $("#ph-rm").onclick = () => { featured = null; drawPhoto(); changed(); };
   };
