@@ -38,8 +38,15 @@ export async function viewAI(main, crumb, result = "") {
       ${stat(ksh(u.remaining_ksh), "Budget remaining")}
       ${stat(ksh(u.projected_ksh), "Projected by month end", "At the current rate")}
     </div>
+    <section class="card" style="margin-bottom:16px"><h2>Start from a news feed</h2>
+      <p class="hint" style="margin-top:-6px">Recent headlines from your approved feeds (News Intelligence Centre). War and armed-conflict stories are hidden. Choosing a story fills in the form below with its link, plus up to four other outlets' reports of the same event; the draft is written in IMMA's own words and credits the outlets.</p>
+      <div class="grid two"><div class="field"><label for="fd-src">Feed</label><select id="fd-src"><option value="">All approved feeds</option></select></div>
+        <div class="field"><label for="fd-q">Search headlines</label><input id="fd-q" type="search" placeholder="For example: Treasury"></div></div>
+      <div id="fd-list" aria-live="polite"><p class="hint">Loading headlines…</p></div>
+    </section>
     <section class="card"><h2>New draft</h2>
       <form id="ai-form" novalidate>
+        <input type="hidden" id="ai-feed-item" value="">
         <div class="grid two">
           <div class="field"><label for="ai-mode">Kind of article</label><select id="ai-mode">${MODES.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select><span class="hint" id="ai-mode-note"></span></div>
           <div class="field"><label for="ai-cat">Category</label><select id="ai-cat">${catOpts}</select></div>
@@ -86,6 +93,7 @@ export async function viewAI(main, crumb, result = "") {
     $("#ai-art-row").hidden = !["rewrite_draft", "update_story"].includes(m[0]);
   };
   $("#ai-mode").onchange = modeNote; modeNote();
+  feedPanel(cats);
 
   $("#ai-form").onsubmit = async (e) => {
     e.preventDefault();
@@ -104,6 +112,9 @@ export async function viewAI(main, crumb, result = "") {
     // show the outcome on a refreshed page (usage figures and recent requests updated)
     if (msg || !data || !data.article_id) return viewAI(main, crumb, `<div class="notice bad" style="margin-top:12px"><b>No draft was created.</b> ${esc(msg || "Unknown error.")}</div>`);
     const cost = data.cost && data.cost.cost_ksh != null ? ksh(data.cost.cost_ksh) : "";
+    // mark the headline as drafted in the News Intelligence Centre (so it is not written twice)
+    const fid = $("#ai-feed-item").value;
+    if (fid) await sb.rpc("intel_set_status", { p_ids: [fid], p_status: "drafted" }).then(() => {}, () => {});
     const done = `<div class="notice good" style="margin-top:12px"><b>Draft created.</b> ${data.tokens ? `${Number(data.tokens.input).toLocaleString()} input and ${Number(data.tokens.output).toLocaleString()} output tokens${cost ? `, about ${cost}` : ""}.` : ""}
       ${(data.flags || []).length ? `<br><b>Check before approval:</b><ul>${data.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <p style="margin:8px 0 0"><a class="btn btn-primary" href="#/edit/${esc(data.article_id)}">Open the draft</a></p></div>`;
@@ -119,6 +130,49 @@ export async function viewAI(main, crumb, result = "") {
     if (err) return toast(errText(err), "bad");
     toast("AI Writer settings saved.", "good");
     viewAI(main, crumb);
+  };
+}
+
+// Recent headlines from the approved feeds of the News Intelligence Centre (intel_sources / intel_items).
+// Choosing one fills in the form; nothing is generated until the editor presses "Write draft".
+async function feedPanel(cats) {
+  const box = $("#fd-list");
+  const since = new Date(Date.now() - 48 * 3600e3).toISOString();
+  const [{ data: srcs, error: e1 }, { data: items, error: e2 }] = await Promise.all([
+    sb.from("intel_sources").select("id,name,publisher").eq("enabled", true).order("name", { ascending: true }),
+    sb.from("intel_items").select("id,source_id,title,url,published_at,category,cluster_id,is_breaking,status").eq("conflict_flag", false).gt("published_at", since).order("published_at", { ascending: false }).limit(300),
+  ]);
+  if (e1 || e2) { box.innerHTML = `<p class="hint">The news feeds could not be loaded (${esc(errText(e1 || e2))}). You can still enter source addresses by hand below.</p>`; return; }
+  const src = Object.fromEntries((srcs || []).map((s) => [s.id, s]));
+  $("#fd-src").innerHTML = `<option value="">All approved feeds (${(srcs || []).length})</option>` + (srcs || []).map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+  const usable = (items || []).filter((i) => src[i.source_id] && !["duplicate", "rejected", "archived"].includes(i.status) && /^https:\/\//.test(i.url || ""));
+  const known = new Set(cats.map((c) => c.cat));
+  const catOf = (c) => (c === "World" ? "International" : known.has(c) ? c : "");
+  const ago = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+  const draw = () => {
+    const f = $("#fd-src").value, q = $("#fd-q").value.trim().toLowerCase();
+    const list = usable.filter((i) => (!f || i.source_id === f) && (!q || i.title.toLowerCase().includes(q))).slice(0, 25);
+    box.innerHTML = list.length ? `<div class="table-wrap"><table class="list"><tbody>${list.map((i) => `<tr><td><a class="title" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>
+        <br><small class="hint">${esc(src[i.source_id].name)} · ${esc(ago(i.published_at))}${i.category ? ` · ${esc(i.category)}` : ""}${i.is_breaking ? ' · <b>breaking</b>' : ""}</small>${i.status === "drafted" ? ' <span class="badge review">Already drafted</span>' : ""}</td>
+        <td style="width:1%;white-space:nowrap"><button type="button" class="btn btn-sm" data-use="${esc(i.id)}">Use this story</button></td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="hint">No matching headlines from the last 48 hours.</p>`;
+  };
+  $("#fd-src").onchange = draw; $("#fd-q").oninput = draw; draw();
+  box.onclick = (e) => {
+    const b = e.target.closest("[data-use]"); if (!b) return;
+    const it = usable.find((x) => x.id === b.dataset.use); if (!it) return;
+    // other outlets' reports of the same event (same cluster), one per outlet, at most 4
+    const seen = new Set([it.source_id]);
+    const others = it.cluster_id ? usable.filter((x) => x.cluster_id === it.cluster_id && x.id !== it.id && !seen.has(x.source_id) && seen.add(x.source_id)).slice(0, 4) : [];
+    const outlets = [...new Set([it, ...others].map((x) => src[x.source_id].publisher || src[x.source_id].name))];
+    $("#ai-mode").value = others.length ? "multi_url" : "topic_sources"; $("#ai-mode").dispatchEvent(new Event("change"));
+    $("#ai-topic").value = it.title.slice(0, 300);
+    if (catOf(it.category)) $("#ai-cat").value = catOf(it.category);
+    $("#ai-urls").value = [it, ...others].map((x) => x.url).join("\n");
+    $("#ai-instr").value = `Write entirely in IMMA News's own words and credit the reporting of ${outlets.join(", ")}. Prefer facts they attribute to official sources.`;
+    $("#ai-feed-item").value = it.id;
+    $("#ai-form").scrollIntoView({ behavior: "smooth", block: "start" }); $("#ai-topic").focus({ preventScroll: true });
+    toast(others.length ? `Story chosen, with ${others.length} other report${others.length > 1 ? "s" : ""} of the same event. Check the form, then press Write draft.` : "Story chosen. Check the form, then press Write draft.", "good");
   };
 }
 

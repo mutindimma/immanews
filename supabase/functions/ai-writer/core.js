@@ -31,6 +31,7 @@ Rules (follow every one):
 - Use ONLY facts found in the SOURCES provided (and, for a rewrite, in the existing draft). If something is not in them, leave it out or say it could not be confirmed.
 - Never invent quotes, interviews, statistics, events, people, dates or sources. Quote only words that appear in a source, and attribute every quote.
 - Never claim that IMMA News interviewed anyone, attended any event or contacted anyone.
+- When a source is another news outlet's report, write entirely in your own words: never copy its sentences, headline or structure. Credit its reporting by name ("Nation reported that…"), and prefer the facts it attributes to official sources.
 - Distinguish facts, allegations and opinions. Attribute allegations ("X said", "according to Y"). Never state an allegation as fact.
 - Politics, elections, health, crime and finance need extra care: attribute every claim and set "sensitive": true.
 - Check dates: state when the event happened (event_date) separately from when the source was published. Never present old news as new: if the event is not recent, say so in fact_check.date_check and in the text.
