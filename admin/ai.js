@@ -117,7 +117,8 @@ export async function viewAI(main, crumb, result = "") {
     if (fid) await sb.rpc("intel_set_status", { p_ids: [fid], p_status: "drafted" }).then(() => {}, () => {});
     const done = `<div class="notice good" style="margin-top:12px"><b>Draft created.</b> ${data.tokens ? `${Number(data.tokens.input).toLocaleString()} input and ${Number(data.tokens.output).toLocaleString()} output tokens${cost ? `, about ${cost}` : ""}.` : ""}
       ${(data.flags || []).length ? `<br><b>Check before approval:</b><ul>${data.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-      <p style="margin:8px 0 0"><a class="btn btn-primary" href="#/edit/${esc(data.article_id)}">Open the draft</a></p></div>`;
+      <p style="margin:8px 0 0"><a class="btn btn-primary" href="#/edit/${esc(data.article_id)}">Open the draft</a></p>
+      <p class="hint" style="margin:8px 0 0">Next: in the draft's <b>Photo</b> tab, choose <b>Find a free photo</b> to add a free-to-use photograph with its licence and credit filled in.</p></div>`;
     await viewAI(main, crumb, done);
     toast("AI draft created. It is private until you approve and publish it.", "good");
   };
