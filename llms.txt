@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [IMMA Style](https://immanews.com/news/style/)
 - [Schools & Universities](https://immanews.com/education/schools-and-universities/)
 - [World](https://immanews.com/news/world/)
 - [Kenya](https://immanews.com/news/kenya/)
@@ -14,7 +15,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Scholarships](https://immanews.com/education/scholarships/)
 - [Business](https://immanews.com/news/business/)
-- [IMMA Style](https://immanews.com/news/style/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [The Art of Effortless Elegance: Building a December Holiday Wardrobe Without Overspending](https://immanews.com/news/style/effortless-elegance-december-holiday-wardrobe/): Dress elegantly this December without overspending: seven timeless pieces, outfit ideas for every festive occasion and how to shop your own wardrobe.
 - [The Holiday Learning Advantage: How Children Can Stay Academically Sharp Without Sacrificing Their Break](https://immanews.com/education/schools-and-universities/holiday-learning-advantage-children-academic-success/): Six research-backed ways to keep children learning during the school holidays, from spaced and retrieval practice to reading, projects and free resources.
 - [Ukraine Seeks International Support to Protect Civilians as Finland Hosts Civil Defence Summit](https://immanews.com/news/world/ukraine-finland-civilian-protection-summit-december-2026/): Ukraine and Finland host an international summit seeking additional investment in civilian shelters and protection infrastructure.
 - [Indonesia Evacuates Thousands Following Deadly Unrest in Papua](https://immanews.com/news/world/indonesia-papua-wamena-evacuations-december-2026/): Thousands of civilians are evacuated from Indonesia's Papua region as authorities respond to deadly unrest and mounting humanitarian needs.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [The Christmas We Can Afford: Finding Joy in Kenya's Season of Rising Prices](https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/): As living costs rise in Kenya, discover how families can celebrate a meaningful Christmas without entering January in financial distress.
 - [Quiet Luxury: 10 Ways to Make Your Home Look Expensive Without Spending a Fortune](https://immanews.com/news/living/quiet-luxury-affordable-home-decor/): Discover 10 affordable ways to create an elegant, luxurious Kenyan home through thoughtful decorating, organisation and timeless interior design.
 - [eCitizen Users Told to Change Passwords as Government Probes Hacking Claim](https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/): Kenya's government is probing claims that hackers took eCitizen data. No breach is confirmed, but users are urged to set strong, unique passwords.
-- [KWS Begins Rhino-by-Rhino Count at Ol Pejeta After 17 Deaths](https://immanews.com/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/): Wildlife officials are auditing the black rhinos at Ol Pejeta Conservancy in Laikipia after 17 died this year. The conservancy says none was poached.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
