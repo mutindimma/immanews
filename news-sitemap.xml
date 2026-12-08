@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-08T09:41:20.775Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-08T09:58:50.012Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/world/china-trade-surplus-1-16-trillion-december-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T12:58:36+03:00</news:publication_date>
+      <news:title>China&apos;s Trade Surplus Reaches $1.16 Trillion Ahead of Crucial US Talks</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/kenya/kenya-us-health-funding-constitutional-ruling-2026/</loc>
     <news:news>

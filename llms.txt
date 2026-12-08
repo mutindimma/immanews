@@ -6,13 +6,13 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [World](https://immanews.com/news/world/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [Africa](https://immanews.com/news/africa/)
 - [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Scholarships](https://immanews.com/education/scholarships/)
 - [Business](https://immanews.com/news/business/)
-- [World](https://immanews.com/news/world/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Sports](https://immanews.com/news/sports/)
@@ -22,6 +22,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [China's Trade Surplus Reaches $1.16 Trillion Ahead of Crucial US Talks](https://immanews.com/news/world/china-trade-surplus-1-16-trillion-december-2026/): China's trade surplus reaches $1.16 trillion as November exports surge, raising important questions for global trade and upcoming US-China talks.
 - [Kenya's Healthcare at a Crossroads: Who Should Control the Future of Our Health System?](https://immanews.com/news/kenya/kenya-us-health-funding-constitutional-ruling-2026/): Kenya's High Court strikes down the US health funding agreement. IMMA News examines the implications for patients, medical privacy and national healthcare.
 - [DR Congo Halts Cobalt Exports as Battle for Global Mineral Dominance Intensifies](https://immanews.com/news/africa/dr-congo-halts-cobalt-exports-as-battle-for-global-mineral/): DR Congo suspends cobalt exports amid falling prices, international competition for strategic minerals and growing concerns over mining livelihoods.
 - [City trader charged over Sh250m land fraud](https://immanews.com/news/kenya/city-trader-charged-over-sh250m-land-fraud/): Mohammed Dahir Maalim denies six counts of conspiracy, forgery and altering company records regarding a Sh250m land fraud case in Milimani Law Courts.
@@ -41,7 +42,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Ruto Adds Ksh5 Billion to Hustler Fund and Lifts Loans to Ksh150,000](https://immanews.com/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/): President Ruto is adding Ksh5 billion to the Hustler Fund and moving about 4.5 million regular borrowers to loans of up to Ksh150,000.
 - [US Jury Finds Huawei Guilty of Trade Secrets Conspiracy and Bank Fraud](https://immanews.com/news/world/huawei-guilty-trade-secrets-conspiracy/): A Brooklyn federal jury convicted Huawei on 10 of 12 counts but cleared it of racketeering, the most serious charge. Huawei says it will appeal.
 - [China Flies Its First Foreign Astronaut as Pakistan's Zeeshan Ali Heads to Tiangong](https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/): Shenzhou-24 has lifted off with two Chinese astronauts and Pakistan's Muhammad Zeeshan Ali, the first foreigner to visit China's space station.
-- [Kenya's Mirriam Cherop Wins Thrilling Cross-Country Race in Spain](https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/): Kenya's Mirriam Cherop sprinted past two Ethiopians to win the women's race at Spain's Cross Internacional de Atapuerca, a World Athletics Gold event.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
