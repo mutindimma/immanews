@@ -216,3 +216,18 @@ What the newsroom tests cover:
 - pg_net and the vault are present;
 - the feed tables have every column the newsroom uses;
 - `ai_finish` exists.
+
+**Step 2: newsroom database part.** Completed 9 December 2026 and verified.
+- Ran `supabase/newsroom.sql` (commit 6bcd3e4, exactly as tested) on production. Result: "Success. No rows returned", after the expected "destructive operations" warning.
+- Installed:
+  - 3 tables (`newsroom_settings`, `newsroom_jobs`, `newsroom_events`), all locked;
+  - 18 functions.
+- State: **Manual, paused**, target 5 a day, KSh 100 daily budget, conflict stories excluded.
+  - Automatic publication allowed for: Business, Sports, Technology, Health, Kenya, Nairobi, Africa, International. Health, Kenya, Nairobi, Africa and International need an official source.
+  - Held: Politics.
+  - Not scheduled; no stories.
+- Permissions:
+  - worker-only functions are refused to visitors and editors, and allowed to the server;
+  - from outside, a visitor got 403 "Please sign in." on status, settings and actions, and 401 on the schedule, the publish request and all three tables.
+- The 12 published articles are unchanged.
+- Undo: `supabase/newsroom-rollback.sql`.
