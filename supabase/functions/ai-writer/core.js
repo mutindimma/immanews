@@ -92,7 +92,7 @@ export function pageText(html) {
     .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
   return { title: stripTags(title).trim().slice(0, 300), published: clip(pub, 40), text: body };
 }
-async function fetchSource(url, fetchFn) {
+export async function fetchSource(url, fetchFn) {
   let current = url;
   for (let hop = 0; hop < 4; hop++) {
     const bad = checkUrl(current);
@@ -201,10 +201,10 @@ export function checkOutput(raw, c, fetched) {
 }
 
 // ---------- Gemini ----------
-async function callGemini({ model, key, prompt, maxOut, retries, fetchFn, sleep }) {
+export async function callGemini({ model, key, prompt, maxOut, retries, fetchFn, sleep, system = SYSTEM }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: SYSTEM }] },
+    systemInstruction: { parts: [{ text: system }] },
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: "application/json", maxOutputTokens: maxOut, temperature: 0.3 },
   });
@@ -236,7 +236,7 @@ async function callGemini({ model, key, prompt, maxOut, retries, fetchFn, sleep 
     return { attempts, usage, error: "Gemini refused the request: " + (safe || last) };
   }
 }
-const tokensOf = (u) => {
+export const tokensOf = (u) => {
   if (!u) return { tin: 0, tout: 0, tthink: 0 };
   const tin = Number(u.promptTokenCount || 0), total = Number(u.totalTokenCount || 0);
   const tthink = Number(u.thoughtsTokenCount || 0);
