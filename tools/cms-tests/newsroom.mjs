@@ -276,5 +276,22 @@ ok("a story about a named child is a HOLD", v({ body: base.body + " A 12-year-ol
 ok("an unknown category is a RETRY", v({ category: "Gossip" }).problems.some((p) => p.code === "category"));
 ok("a too-short article is a RETRY", v({ body: "The ministry said 120 schools will reopen." }).problems.some((p) => p.code === "length"));
 
+console.log("Daily target");
+await q("update newsroom_jobs set stage = 'skipped'");
+await q("update newsroom_settings set daily_target = 5, mode = 'autonomous', paused = false");
+await q("insert into newsroom_jobs (cluster_id, title, category, stage, hold_reason) select gen_random_uuid(), 'Held story ' || g, 'Business', 'held', 'test' from generate_series(1, 6) g");
+const addCluster = async (cl, t1, t2) => q(`insert into intel_items (source_id, url, title, published_at, category, cluster_id, conflict_flag, priority_score) values
+  ('a0000000-0000-4000-8000-000000000002', 'https://nation.africa/kenya/' || $2, $3, now() - interval '1 hour', 'Business', $1, false, 70),
+  ('a0000000-0000-4000-8000-000000000003', 'https://www.kbc.co.ke/' || $2, $4, now() - interval '1 hour', 'Business', $1, false, 68)`, [cl, cl.slice(0, 8), t1, t2]);
+await addCluster("cb000000-0000-4000-8000-00000000000b", "Tea farmers receive second payment from factories", "Factories pay tea growers a second bonus");
+ok("held stories do not use up the daily target: selection keeps picking", (await call("service", "newsroom_select", {})).data === 1);
+await q("insert into newsroom_jobs (cluster_id, title, category, stage, hold_reason) select gen_random_uuid(), 'More held ' || g, 'Business', 'held', 'test' from generate_series(1, 14) g");
+await addCluster("cc000000-0000-4000-8000-00000000000c", "Avocado exports to China reach record volumes", "Kenya ships record avocado volumes to China");
+ok("a cap on picks a day (at least 20) still bounds the AI spend", (await call("service", "newsroom_select", {})).data === 0);
+await q("delete from newsroom_jobs where stage = 'held' and hold_reason = 'test'");
+await q("update newsroom_jobs set stage = 'published', updated_at = now() where cluster_id = 'cb000000-0000-4000-8000-00000000000b'");
+await q("insert into newsroom_jobs (cluster_id, title, category, stage, updated_at) select gen_random_uuid(), 'Published today ' || g, 'Business', 'published', now() from generate_series(1, 4) g");
+ok("stories published today count towards the target of 5", (await call("service", "newsroom_select", {})).data === 0);
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

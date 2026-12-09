@@ -24,7 +24,7 @@ create table if not exists public.newsroom_settings (
   daily_target         int not null default 5 check (daily_target between 0 and 60),
   category_limits      jsonb not null default '{}',          -- {"Sports": 2, ...}: most articles a day per category
   autonomous_categories text[] not null default array['Business', 'Sports', 'Technology', 'Health', 'Kenya', 'Nairobi', 'Africa', 'International'],
-  official_only_categories text[] not null default array['Health', 'Kenya', 'Nairobi', 'Africa', 'International'],  -- publish on their own only with a primary official source
+  official_only_categories text[] not null default array['Health'],  -- publish on their own only with a primary official source (others need two readable outlets)
   held_categories      text[] not null default array['Politics'],   -- always written for review, never published on their own
   min_priority         int not null default 45 check (min_priority between 0 and 100),
   max_story_age_hours  int not null default 24 check (max_story_age_hours between 2 and 96),
@@ -122,13 +122,19 @@ $$;
 -- target and category limits. Returns how many stories were selected.
 create or replace function public.newsroom_select()
 returns int language plpgsql security definer set search_path = public, extensions as $$
-declare s public.newsroom_settings; room int; n int := 0; c record; cat text; per jsonb := '{}'; lim int;
+declare s public.newsroom_settings; room int; n int := 0; c record; cat text; per jsonb := '{}'; lim int; picks int;
 begin
   select * into s from public.newsroom_settings where id = 1;
-  room := s.daily_target - (select count(*) from public.newsroom_jobs where created_at >= public.newsroom_today_start() and stage <> 'skipped');
+  -- the daily target counts stories published today or still on their way; held, failed and skipped ones do not use it up.
+  -- A cap on all picks a day (4 x target, at least 20) keeps the AI spend bounded; the daily budget applies as well.
+  room := s.daily_target - (select count(*) from public.newsroom_jobs
+                             where stage in ('selected', 'researched', 'written', 'illustrated', 'passed', 'ready', 'publishing')
+                                or (stage = 'published' and updated_at >= public.newsroom_today_start()));
+  picks := (select count(*) from public.newsroom_jobs where created_at >= public.newsroom_today_start() and stage <> 'skipped');
+  room := least(room, greatest(s.daily_target * 4, 20) - picks);
   if room <= 0 then return 0; end if;
   select coalesce(jsonb_object_agg(category, k), '{}') into per from
-    (select category, count(*) k from public.newsroom_jobs where created_at >= public.newsroom_today_start() and stage <> 'skipped' group by category) x;
+    (select category, count(*) k from public.newsroom_jobs where created_at >= public.newsroom_today_start() and stage not in ('skipped', 'held', 'failed') group by category) x;
   for c in
     with recent as (
       select i.*, src.reliability, src.publisher, src.name as source_name
