@@ -8,7 +8,7 @@ import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
 import { as } from "./db.mjs";
 const repo = process.argv[2];
 const W = (f) => pathToFileURL(`${repo}/supabase/functions/newsroom-worker/${f}`).href;
-const { step, CATEGORIES, cleanUrl } = await import(W("newsroom.js"));
+const { step, CATEGORIES, cleanUrl, fallbackPhotoTerms } = await import(W("newsroom.js"));
 const { validateDraft } = await import(W("validate.js"));
 const db = new PGlite({ extensions: { pg_trgm } });
 await db.exec("create extension if not exists pg_trgm;");
@@ -93,7 +93,8 @@ async function fetchMock(url, opts = {}) {
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: r.text }] }, finishReason: "STOP" }], usageMetadata: usage }), { status: 200 });
   }
   if (url.startsWith("https://commons.wikimedia.org/w/api.php")) {
-    const pages = !commonsResults ? {} : { 1: { index: 1, title: "File:National Treasury Building Nairobi.jpg", imageinfo: [{ width: 4000, height: 3000, mime: "image/jpeg", thumburl: "https://thumb.wikimedia.org/x/1600px-Treasury.jpg", thumbwidth: 1600, thumbheight: 1200,
+    const asked = decodeURIComponent((url.match(/gsrsearch=([^&]+)/) || [])[1] || "").replace(/ filetype:bitmap$/, "");
+    const pages = !commonsResults || (commonsResults === "broad" && !fallbackPhotoTerms("Sports").includes(asked)) ? {} : { 1: { index: 1, title: "File:National Treasury Building Nairobi.jpg", imageinfo: [{ width: 4000, height: 3000, mime: "image/jpeg", thumburl: "https://thumb.wikimedia.org/x/1600px-Treasury.jpg", thumbwidth: 1600, thumbheight: 1200,
       descriptionurl: "https://commons.wikimedia.org/wiki/File:National_Treasury_Building_Nairobi.jpg", extmetadata: { License: { value: "cc-by-sa-4.0" }, LicenseShortName: { value: "CC BY-SA 4.0" }, LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/4.0" },
         Artist: { value: "<a>Jane Photographer</a>" }, ImageDescription: { value: "The National Treasury building in Nairobi" }, ObjectName: { value: "National Treasury Building" } } }] },
       2: { index: 2, title: "File:Treasury NC.jpg", imageinfo: [{ width: 4000, height: 3000, mime: "image/jpeg", thumburl: "https://thumb.wikimedia.org/x/nc.jpg", extmetadata: { License: { value: "cc-by-nc-4.0" }, Artist: { value: "X" } } }] } };
@@ -198,12 +199,20 @@ ok("a site that refuses is respected: its page is asked for once, and the outlet
 ok("feed text never counts as an official primary source, and the refusal is recorded", capEv && capEv.primary === false && (j.checks.tried || []).some((t) => t.from_feed && /403/.test(t.error || "")));
 
 console.log("Photographs");
-commonsResults = false;
+commonsResults = "broad";   // nothing matches the story itself; only the broader section searches find a photograph
 geminiPlan = { "Harambee": [{ status: 200, text: sportsJson() }] };
 await run(C(7)); j = await job(C(7));
 const sm = (await q("select m.* from cms_media m join cms_articles a on a.featured_media = m.id where a.id = $1", [j.article_id]))[0];
-ok("no free photograph: the IMMA category graphic is used, labelled as a graphic", j.stage === "ready" && j.image.graphic === true && sm.licence_type === "original" && /IMMA News graphic/.test(sm.title));
-ok("the graphic is registered once and reused", (await q("select graphics from newsroom_settings"))[0].graphics.Sports === sm.id);
+ok("nothing for the story itself: a broader free photograph for its section is used, with its licence recorded", j.stage === "ready" && j.image.graphic === false && sm.licence_type === "cc-by-sa" && /Sports|stadium|Nairobi|athletics|football/i.test(j.events_note || sm.notes));
+commonsResults = false;
+const draftOf7 = (await q("select draft, evidence, checks from newsroom_jobs where cluster_id = $1", [C(7)]))[0];
+await q("insert into newsroom_jobs (cluster_id, title, category, stage, draft, evidence, checks) values ($1, 'Photo test', 'Sports', 'written', $2, $3, $4)",
+  ["c7000000-0000-4000-8000-0000000000f7", JSON.stringify({ ...draftOf7.draft, headline: "Photo test headline for the newsroom" }), JSON.stringify(draftOf7.evidence), JSON.stringify(draftOf7.checks)]);
+await run("c7000000-0000-4000-8000-0000000000f7", 1); const jp = await job("c7000000-0000-4000-8000-0000000000f7");
+ok("no free photograph at all: the story is held (never published with a graphic) and its draft kept for an editor",
+  jp.stage === "held" && /free-licence photograph/.test(jp.hold_reason) && (await q("select count(*)::int n from cms_articles where title = 'Photo test headline for the newsroom'"))[0].n === 1);
+await q("update newsroom_jobs set stage = 'skipped' where cluster_id = 'c7000000-0000-4000-8000-0000000000f7'");
+commonsResults = true;
 
 console.log("Autonomous publication");
 await q("update newsroom_jobs set stage = 'passed', next_run_at = now() where cluster_id = any($1)", [[C(1), C(7)]]);

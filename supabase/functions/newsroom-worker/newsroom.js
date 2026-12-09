@@ -175,28 +175,14 @@ async function upload(deps, bytes, mime) {
   if (up && up.error) throw new Error("Could not store the photograph: " + (up.error.message || up.error));
   return path;
 }
-async function graphicFor(category, ctx, deps) {
-  const g = ctx.settings.graphics || {};
-  if (g[category]) return g[category];
-  // register the IMMA News category graphic once (a file in the site's own images)
-  const slug = slugify(category);
-  const r = await deps.fetch(`${SITE}/images/newsroom/${slug}.jpg`);
-  if (!r.ok) throw new Error(`The IMMA graphic for ${category} is missing (HTTP ${r.status}).`);
-  const bytes = new Uint8Array(await r.arrayBuffer());
-  const path = await upload(deps, bytes, "image/jpeg");
-  const m = ok(await deps.rpc("newsroom_add_media", { p_row: { path, file_name: `imma-graphic-${slug}.jpg`, mime: "image/jpeg", size_bytes: bytes.length, width: 1600, height: 900,
-    title: `IMMA News graphic: ${category}`, alt: `IMMA News graphic for ${category} stories`, caption: "IMMA News graphic", photographer: "IMMA News", copyright_holder: "IMMA News",
-    source_url: SITE, licence_type: "original", attribution: "IMMA News graphic", commercial_use: "yes", verified_on: new Date().toISOString().slice(0, 10),
-    notes: "Category graphic made by IMMA News, used when no suitable free photograph is found." } }));
-  await deps.rpc("newsroom_set_graphic", { p_category: category, p_media: m.id });
-  return m.id;
-}
 async function illustrate(job, ctx, deps) {
   if (job.image && job.image.media_id) return ["illustrated", {}, "photograph kept"];
   const d = job.draft || {};
   const terms = [...(d.image_terms || []), d.headline.split(/\s+/).filter((w) => w.length > 3).slice(0, 4).join(" ")].filter(Boolean);
   let found = null;
   try { found = await findPhoto(terms, deps); } catch { found = null; }
+  // nothing for the story itself: try broader, illustrative searches for its section before giving up
+  if (!found) { try { found = await findPhoto(fallbackPhotoTerms(job.category), deps); } catch { found = null; } }
   if (found) {
     try {
       const r = await deps.fetch(found.url, { headers: { "User-Agent": UA } });
@@ -212,11 +198,29 @@ async function illustrate(job, ctx, deps) {
           verified_on: today, notes: `Chosen automatically by the AI newsroom (search: "${found.query}"). Licence, author and source taken from the ${found.from} record on ${today}.` } }));
         return ["illustrated", { image: { media_id: m.id, from: found.from, licence: L.short, author: L.author, page: found.page, graphic: false } }, `photograph: ${found.from}, ${L.short}`];
       }
-    } catch { /* fall back to the graphic */ }
+    } catch { /* no usable photograph */ }
   }
-  const gid = await graphicFor(job.category, ctx, deps);
-  return ["illustrated", { image: { media_id: gid, graphic: true, from: "IMMA News graphic" } }, "no suitable free photograph: IMMA category graphic"];
+  // Every published story carries a free-licence photograph (the founder's rule, 9 Dec 2026): without one the story is
+  // held, so an editor can add a photograph in the Studio. The IMMA category graphic is no longer used on its own.
+  const why = "No free-licence photograph could be found for this story. Add one in the Studio (Find free photo) and publish it.";
+  const checks = { ...(job.checks || {}), problems: [{ severity: "hold", code: "image", message: why }], verdict: "HOLD", at: new Date().toISOString() };
+  await saveDraft(job, d, checks, deps, "HOLD");    // keep the draft privately so the editor can add a photograph
+  return ["held", { verdict: "HOLD", checks, hold_reason: why }, "HOLD: no free photograph"];
 }
+// Broader searches used when nothing matches the story itself. The caption always comes from the photograph's own record,
+// so it describes what the picture really shows.
+const SECTION_PHOTO = {
+  Kenya: ["Nairobi skyline", "Kenya landscape"], Nairobi: ["Nairobi skyline", "Nairobi street"], Africa: ["African city skyline", "Africa landscape"],
+  International: ["United Nations flags", "world globe"], Business: ["Nairobi business district", "Nairobi Securities Exchange", "market trade Kenya"],
+  Technology: ["computer technology", "smartphone"], Sports: ["Nyayo National Stadium", "athletics track", "football stadium"],
+  Health: ["hospital Kenya", "medical clinic"], Travel: ["Kenya safari landscape", "Jomo Kenyatta International Airport"],
+  "Schools & Universities": ["University of Nairobi", "classroom Kenya"], "Careers & Skills": ["office work Nairobi", "classroom"],
+  Scholarships: ["University of Nairobi", "library students"], "Personal Finance": ["Kenyan shilling", "M-Pesa"],
+  "Food & Recipes": ["Kenyan food", "market vegetables Kenya"], "Family & Relationships": ["family Kenya", "Nairobi park"],
+  "IMMA Style": ["fashion Nairobi", "textile fabric Africa"], "History & Heritage": ["Nairobi National Museum", "Fort Jesus Mombasa"],
+  "Science & Discovery": ["laboratory science", "telescope"], "General Knowledge": ["library books", "Nairobi skyline"], Explainers: ["Nairobi skyline", "library books"],
+};
+export function fallbackPhotoTerms(category) { return [...(SECTION_PHOTO[category] || []), "Nairobi skyline", "Kenya landscape"].filter((t, i, a) => a.indexOf(t) === i); }
 
 // ---------------------------------------------------------------- validation and saving
 async function validate(job, ctx, deps) {
