@@ -433,7 +433,7 @@ begin
     'cost_today_ksh', (select round(coalesce(sum(case when status = 'reserved' then reserved_usd else coalesce(cost_usd, 0) end), 0) * a.usd_to_ksh, 2) from public.ai_runs where mode = 'newsroom' and created_at >= public.newsroom_today_start()),
     'cost_month_ksh', (select round(coalesce(sum(case when status = 'reserved' then reserved_usd else coalesce(cost_usd, 0) end), 0) * a.usd_to_ksh, 2) from public.ai_runs where mode = 'newsroom' and created_at >= date_trunc('month', now() at time zone 'Africa/Nairobi') at time zone 'Africa/Nairobi'),
     'tokens_month', (select jsonb_build_object('in', coalesce(sum(tokens_in), 0), 'out', coalesce(sum(tokens_out), 0)) from public.ai_runs where mode = 'newsroom' and created_at >= date_trunc('month', now() at time zone 'Africa/Nairobi') at time zone 'Africa/Nairobi'),
-    'ai_month_ksh', round(public.ai_month_spend_usd() * a.usd_to_ksh, 2), 'ai_budget_ksh', a.monthly_budget_ksh,
+    'ai_month_ksh', round(public.ai_month_spend_usd() * a.usd_to_ksh, 2), 'ai_budget_ksh', a.monthly_budget_ksh, 'usd_to_ksh', a.usd_to_ksh,
     'feeds', (select jsonb_build_object('enabled', count(*) filter (where enabled), 'failing', count(*) filter (where enabled and consecutive_failures >= 3),
                'stale', count(*) filter (where enabled and coalesce(last_success_at, 'epoch') < now() - interval '1 day'),
                'failing_names', coalesce(jsonb_agg(name) filter (where enabled and consecutive_failures >= 3), '[]')) from public.intel_sources),

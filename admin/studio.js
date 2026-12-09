@@ -4,6 +4,7 @@ import { createEditor, htmlToMd, mdToHtml, mediaIdsIn } from "./editor.js";
 import { openImport } from "./import.js";
 import { openPreview } from "./preview.js";
 import { viewAI, aiReport } from "./ai.js";
+import { viewNewsroom } from "./newsroom.js";
 import { findFreePhoto } from "./freephotos.js";
 import { renderLibrary, pickMedia, editMedia, signedUrls, mediaByIds, licenceOk, creditOf, LICENCES, licenceCsv } from "./media.js";
 
@@ -98,7 +99,7 @@ async function showChallenge() {
 // ====================================================================== shell
 const NAV = [
   ["Overview", [["#/", "dash", "Dashboard"]]],
-  ["Editorial", [["#/new", "plus", "Create Article"], ["#/import", "import", "Import Article"], ["#/ai", "draft", "AI Writer"], ["#/articles", "list", "All Articles"], ["#/articles?s=draft", "draft", "Drafts"], ["#/articles?s=review", "eye", "Awaiting approval"], ["#/articles?s=published", "globe", "Published"]]],
+  ["Editorial", [["#/new", "plus", "Create Article"], ["#/import", "import", "Import Article"], ["#/ai", "draft", "AI Writer"], ["#/newsroom", "dash", "AI Newsroom"], ["#/articles", "list", "All Articles"], ["#/articles?s=draft", "draft", "Drafts"], ["#/articles?s=review", "eye", "Awaiting approval"], ["#/articles?s=published", "globe", "Published"]]],
   ["Content", [["#/media", "image", "Media Library"]]],
   ["Website (existing tools)", [["/ads-admin.html", "home", "Homepage & Advertising", 1], ["/directory-admin.html", "dir", "Business Directory", 1], ["/history-admin.html", "clock", "Today in History", 1], ["/resources-admin.html", "list", "Resource Centre", 1]]],
   ["Administration", [["#/activity", "log", "Activity Log"], ["#/settings", "gear", "Settings & Backups"]]],
@@ -178,6 +179,7 @@ async function route() {
     else if (path.startsWith("/edit/")) await viewEditor(main, path.slice(6));
     else if (path === "/media") await viewMedia(main);
     else if (path === "/ai") await viewAI(main, crumb);
+    else if (path === "/newsroom") await viewNewsroom(main, crumb);
     else if (path === "/activity") await viewActivity(main);
     else if (path === "/settings") await viewSettings(main);
     else main.innerHTML = "<h1>Not found</h1>";
@@ -336,6 +338,7 @@ async function viewEditor(main, id) {
           <div class="field"><label for="f-slug">Web address</label><input id="f-slug" type="text" value="${esc(a ? a.slug : "")}" ${a && a.live_path ? "readonly" : ""}><span class="hint" id="url-note"></span></div>
           <label class="check"><input type="checkbox" id="f-sens"${doc.sensitive ? " checked" : ""}> <span><b>Sensitive story</b>: a death announcement, medical claim or allegation. Approval then needs an extra verification step.</span></label>
           <div class="field"><label for="f-note">Editorial note to readers <span class="hint" style="display:inline">(optional, shown with sources)</span></label><textarea id="f-note" rows="2">${esc(doc.editorial_note || "")}</textarea></div>
+          <div class="field"><label for="f-coll">Collection <span class="hint" style="display:inline">(optional)</span></label><select id="f-coll">${["", "Nairobi Watch", "Road to 2027"].map((c) => `<option value="${esc(c)}"${(doc.collection || "") === c ? " selected" : ""}>${c ? esc(c) : "None"}</option>`).join("")}</select><span class="hint">Collected articles get their own listing page, without changing the menus.</span></div>
         </div>
         <div class="tab-body" role="tabpanel" id="pane-photo" aria-labelledby="tab-photo" hidden>
           <div class="photo-box" id="photo"></div>
@@ -437,8 +440,10 @@ async function viewEditor(main, id) {
         seo: { title: $("#s-title").value.trim(), description: $("#s-desc").value.trim(), focus_keyword: $("#s-kw").value.trim(), social_title: $("#s-stitle").value.trim(),
                social_description: $("#s-sdesc").value.trim(), social_media: socialMedia ? socialMedia.id : null, canonical: $("#s-canon").value.trim(), noindex: $("#s-noindex").checked },
         image: { caption: $("#f-caption").value.trim() }, sensitive: $("#f-sens").checked, editorial_note: $("#f-note").value.trim(),
-        media_ids: ids, import_note: doc.import_note || "",
+        media_ids: ids, import_note: doc.import_note || "", collection: $("#f-coll").value,
         ...(doc.ai ? { ai: doc.ai } : {}),
+        ...(doc.newsroom ? { newsroom: doc.newsroom } : {}),
+        ...(doc.reading_minutes ? { reading_minutes: doc.reading_minutes } : {}),
       },
     };
   };

@@ -112,3 +112,76 @@ These assume about 10,000 input and 3,000 output tokens per article, including o
 | B. Dry run in production | AI-Assisted mode only: real feeds, real Gemini, private results with PASS or HOLD verdicts | You've reviewed the dry-run report |
 | C. Autonomous publishing | Server-side publication, locks, rollback, notifications, daily summary; switched on for the approved categories | Live checks of the first autonomous articles |
 | D. After publication, then scaling | Developing stories, corrections, link and image checks; gradual increase towards 18–30 a day | Monitored |
+
+## 8. Phase A results (9 December 2026, branch only, nothing in production)
+
+**Your decisions:**
+1. Low-risk categories publish on their own first.
+2. A 5-day dry run.
+3. War and conflict stories stay excluded.
+4. Nairobi Watch and Road to 2027 are created.
+
+**What was built:**
+
+| Part | Files |
+|---|---|
+| Database: modes, global pause, category controls, limits, job queue with leases, audit trail, fixed-rule story selection, daily and monthly budget, automated publication through the normal publisher, schedule, Control Centre status and controls | `supabase/newsroom.sql`, `supabase/newsroom-setup.sql` |
+| Worker: research, writing, free photo or IMMA graphic, checks, saving, publication and follow-up | `supabase/functions/newsroom-worker/` (index.ts, newsroom.js, validate.js, writer.js, taxonomy.js) |
+| 22 IMMA category graphics (navy and yellow, labelled "IMMA News graphic") | `images/newsroom/*.jpg`, `tools/make-newsroom-graphics.js` |
+| Collections Nairobi Watch and Road to 2027: listing pages (only once they have articles), "Part of …" on articles, sitemap entries, no menu changes | `tools/build_articles.js`, `tools/cms_publish.js`, Studio Details tab |
+| AI Newsroom Control Centre in the Studio | `admin/newsroom.js` |
+
+**Tests, all with outside services simulated (no real API, nothing spent):**
+
+| Suite | Result |
+|---|---|
+| `newsroom.mjs` | **56 of 56** |
+| `newsroom-ui.cjs` (Control Centre in a browser) | **16 of 16** |
+| Existing suites | database 42 of 42, AI Writer 60 of 60, Studio 76 of 78 (the 2 failures are older test-environment issues) |
+
+What the newsroom tests cover:
+- **The full chain:** feeds, selection, research, writing, photo, category, checks, publication.
+- **Selection:**
+  - a weak single outlet, conflict stories, stories already covered and old stories are all skipped;
+  - the same story can't be queued twice.
+- **Checks:**
+  - an invented figure triggers a RETRY and a fixed rewrite;
+  - unreadable sources hold the story before any AI cost;
+  - an election story is held;
+  - Politics is never published automatically.
+- **Photos:** a non-commercial photo is skipped; with no free photo, the IMMA graphic is used.
+- **Failures:**
+  - an AI outage is retried, then marked failed;
+  - when the budget runs out, no AI call is made;
+  - leases stop two workers taking the same step;
+  - an interrupted step is resumed.
+- **Publishing:**
+  - one publication at a time, with the interval respected;
+  - an editor can unpublish an automatic article (rollback).
+- **Security:** visitors and non-editors are refused, and the worker-only functions can't be called by editors.
+
+**Not built yet (later phases):**
+- email alerts;
+- the daily summary;
+- monitoring after publication (developing stories, corrections, link and image checks);
+- Unsplash and Pexels (they need API keys).
+
+**Not tested yet:** real feeds, real pages, real Gemini and real Commons, Openverse and GitHub. That is what the 5-day dry run (Phase B) is for.
+
+## 9. Phase B: installing for the dry run (each step needs your approval)
+
+| Step | What | Affects the live site? | Undo |
+|---|---|---|---|
+| 1 | Supabase backup of the Studio and newsroom tables (like migration Stage 1) | No | Drop the backup |
+| 2 | Run `supabase/newsroom.sql` (new tables and functions only) | No | Drop the new objects |
+| 3 | Deploy the `newsroom-worker` function (Verify JWT off) | No | Delete the function |
+| 4 | Merge the branch: Studio page, graphics, collections, publisher field | Studio only; public pages unchanged until a collection is used | Revert the merge |
+| 5 | Run `supabase/newsroom-setup.sql` (vault key, worker address, 5-minute schedule; stays Manual and paused) | No | Remove the schedule |
+| 6 | You switch the Control Centre to **AI-Assisted** and press **Resume**: real stories become private drafts or holds, and nothing is published | No | Pause or set Manual |
+| 7 | After 5 days: a dry-run report (quality, holds, costs). Then, with your approval, **Fully Autonomous** for the allowed categories | Yes, from then on | Pause or set Manual |
+
+**Credentials:** none new. The worker uses the existing `GEMINI_API_KEY` and `CMS_GITHUB_TOKEN`, and its own key is created inside the vault. Email alerts would later need the "Issues: write" permission added to the GitHub token.
+
+**Estimated monthly cost:**
+- at 5 articles a day: about KSh 300–450 for Gemini, plus nothing else;
+- the dry run itself: about KSh 60–100 in total.

@@ -100,6 +100,7 @@ function storyFrom(job, images) {
     socialDescription: (seo.social_description || "").trim() || undefined,
     socialImage: seo.social_media && images[seo.social_media] ? images[seo.social_media].src.replace("-1600.webp", "-1200.webp") : undefined,
     editorialNote: d.editorial_note || undefined,
+    collection: ["Nairobi Watch", "Road to 2027"].includes(d.collection) ? d.collection : undefined,
   };
   const known = T.PILLARS.flatMap((p) => p.subs.flatMap((x) => x.cats));
   if (!known.includes(story.category)) throw new Error(`Unknown category "${story.category}".`);

@@ -80,6 +80,13 @@ const plain = (md) => String(md).replace(/<[^>]+>/g, " ").replace(/[#*_`|>\[\]()
 const F_DEFAULTS = require(path.join(ROOT, "footer.js")).DEFAULTS;   // contact and social accounts
 const words = (s) => plain(s.body || "").split(" ").filter(Boolean).length;
 const sectionName = (cat) => T.label(cat);
+// Collections: tagged articles with their own listing page, not linked from the menus (a page is created
+// only once a collection has an article). The newsroom and the Studio set an article's "collection".
+const COLLECTIONS = [
+  ["Nairobi Watch", "nairobi-watch", "Nairobi city affairs from IMMA News: county government, services, infrastructure, transport and safety in the capital."],
+  ["Road to 2027", "road-to-2027", "IMMA News coverage of the preparations for Kenya's 2027 general election: institutions, rules, registration and timelines."],
+];
+const collectionPath = (name) => { const c = COLLECTIONS.find((x) => x[0] === name); return c ? `/collections/${c[1]}/` : ""; };
 
 // Image sizes from the photo libraries' own resizing; local files are used as they are.
 const img = U.imageUrl;
@@ -552,6 +559,7 @@ ${toc}
       ${body}
       </div>
 
+      ${s.collection && collectionPath(s.collection) ? `<p class="bf-collection">Part of <a href="${collectionPath(s.collection)}">${esc(s.collection)}</a></p>` : ""}
       ${shareBar(url, s.title)}
 ${sources.length || (isLiving && s.editorialNote) ? `
       <section class="bf-sources" aria-labelledby="src-title">
@@ -753,6 +761,12 @@ for (const c of sections) {
     crumbs: pillarCrumbs(c, name, secPath)
   }));
 }
+// Collections: listing pages of their tagged articles (COLLECTIONS is defined with the helpers above)
+const activeCollections = COLLECTIONS.filter(([name]) => stories.some((x) => x.collection === name));
+for (const [name, slug, intro] of activeCollections) {
+  const p = `/collections/${slug}/`;
+  write(p, listPage({ p, h1: name, intro, list: stories.filter((x) => x.collection === name), seo: [`${name} | IMMA News`, intro], crumbs: [["Home", "/"], [name, p]] }));
+}
 // /news/ is the News pillar landing page (written after the Today in History data is loaded)
 wanted.add(path.normalize(path.join(ROOT, "news", "index.html")));
 // Remove pages of stories that were deleted or renamed (news, and the newer lifestyle/education sections)
@@ -764,7 +778,7 @@ function prune(dir) {
     else if (e.name === "index.html" && !wanted.has(path.normalize(f))) { fs.unlinkSync(f); console.log("removed", path.relative(ROOT, f)); }
   }
 }
-[NEWS_DIR, path.join(ROOT, "lifestyle"), path.join(ROOT, "education")].forEach(prune);
+[NEWS_DIR, path.join(ROOT, "lifestyle"), path.join(ROOT, "education"), path.join(ROOT, "collections")].forEach(prune);
 console.log(`story pages: ${stories.length}; section pages: ${sections.length + 1}`);
 
 // ---------- Today in History (History & Heritage daily editions) ----------
@@ -923,14 +937,15 @@ console.log(`news-sitemap.xml: ${fresh.length} story(ies) from the last 48 hours
 
 // ---------- sitemap.xml: replace /news/ entries, keep everything else ----------
 const SM = path.join(ROOT, "sitemap.xml");
-let sm = fs.readFileSync(SM, "utf8").replace(/\s*<url><loc>https:\/\/immanews\.com\/(news|history\/today-in-history|lifestyle|education)\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "")
+let sm = fs.readFileSync(SM, "utf8").replace(/\s*<url><loc>https:\/\/immanews\.com\/(news|history\/today-in-history|lifestyle|education|collections)\/[^<]*<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "")
   .replace(/\s*<url><loc>https:\/\/immanews\.com\/history\/<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
 for (const extra of ["/editorial-policy.html", "/fact-checking.html", "/masthead.html"]) {
   if (fs.existsSync(path.join(ROOT, extra)) && !sm.includes(`<loc>${SITE}${extra}</loc>`)) sm = sm.replace("</urlset>", `  <url><loc>${SITE}${extra}</loc></url>\n</urlset>`);
 }
 const latest = (list) => list.reduce((m, s) => ((s.updated || s.date) > m ? (s.updated || s.date) : m), "");
 const entries = [...PILLAR_PATHS, ...sections.map((c) => [`${U.sectionPath(c)}`, latest(stories.filter((s) => s.category === c))]),
-  ...stories.map((s) => [U.storyPath(s), s.updated || s.date]), ...(TIH.editions.length ? TIH.sitemap : [])];
+  ...stories.map((s) => [U.storyPath(s), s.updated || s.date]), ...(TIH.editions.length ? TIH.sitemap : []),
+  ...activeCollections.map(([name, slug]) => [`/collections/${slug}/`, latest(stories.filter((x) => x.collection === name))])];
 sm = sm.replace(/\s*<\/urlset>\s*$/, "\n" + entries.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n");
 fs.writeFileSync(SM, sm);
 console.log(`sitemap.xml: ${entries.length} news address(es)`);
