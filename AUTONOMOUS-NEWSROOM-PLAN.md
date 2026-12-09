@@ -285,3 +285,27 @@ What the newsroom tests cover:
 - Published articles: still 12.
 
 **Watch in the report:** the source-readability hold rate. Many Kenyan outlet pages may block server fetches or be paywalled, which would limit how many drafts reach "ready". Group the held stories by outlet before deciding whether to add readable official or wire sources. Never bypass paywalls.
+
+## 12. Autonomous mode and the first improvement
+
+**10:30 UTC, 9 December 2026:** the user switched the Control Centre to **Autonomous** themselves, ending the dry run early. At 10:31 they approved and published the held extradition draft by hand.
+
+**Diagnosis of the first holds:**
+- Capital FM refuses server readers (HTTP 403).
+- kenyanews.go.ke and KBC timed out at 12 seconds.
+- The extradition draft was held for "convicted" before its fixable problems were rewritten:
+  - a quote that isn't word for word in the sources;
+  - names that aren't in the sources;
+  - 6% overlap with the Nation story.
+
+**Worker update, commit e9fae36,** deployed at about 10:47 UTC and verified.
+- **Source reading:**
+  - outlets are read in parallel;
+  - each gets 25 seconds and one more try on a timeout or 5xx error;
+  - tracking parameters are removed from links;
+  - a site that refuses is never fetched another way. Its own RSS text (400+ characters) may stand in, labelled for the writer and never counted as an official source.
+- **Rewrite before hold:** a draft with fixable (RETRY) problems is rewritten before it is held. The hold note lists anything still failing.
+- **Tests:** newsroom 61/61, AI Writer 60/60.
+- **After deploying:** Verify JWT is still off, and calls with no key or a wrong key get 403.
+- **Next selection:** about 11:10 UTC. The 5 already-held stories are not re-run automatically; the Control Centre's Retry button re-runs them.
+- **Undo:** redeploy the worker files from commit dc663b5.
