@@ -325,3 +325,6 @@ Applied in production at about 19:20 UTC with `supabase/newsroom-2-autonomy.sql`
    - KNA pages were readable at the time of the test; KBC article pages still time out.
 5. Tests: newsroom.mjs 64/64 (3 new "Daily target" tests).
 6. First result: selection run at 19:30 UTC picked 4 stories (90 eligible clusters waiting).
+7. 19:35 UTC: 3 of the 4 picks were held. Each was a Capital FM story plus an AllAfrica reprint of it (one real outlet), and Capital answers HTTP 403. With the user's approval, the 3 Capital FM feeds were turned off and their 67 unused items from the last 48 hours archived. Enabled feeds: 37. Undo:
+   `update public.intel_sources set enabled = true where publisher = 'Capital Group';`
+   `update public.intel_items set status = 'new' where status = 'archived' and source_id in (select id from public.intel_sources where publisher = 'Capital Group') and published_at > timestamptz '2026-12-07 19:00+00';`
