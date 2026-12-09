@@ -185,3 +185,34 @@ What the newsroom tests cover:
 **Estimated monthly cost:**
 - at 5 articles a day: about KSh 300–450 for Gemini, plus nothing else;
 - the dry run itself: about KSh 60–100 in total.
+
+## 10. Phase B log
+
+**Step 1: Supabase backup.** Completed 9 December 2026 and verified.
+- Ran `supabase/newsroom-0-backup.sql` on the production project, creating schema `cms_backup_20261209`.
+
+  | Item | Live | Backup |
+  |---|---|---|
+  | Articles | 16 | 16 |
+  | Published | 12 | 12 |
+  | Media | 18 | 18 |
+  | Revisions | 34 | 34 |
+  | Publish jobs | 19 | 19 |
+  | Activity | 95 | 95 |
+  | AI requests | 5 | 5 |
+  | Feeds | 40 | 40 |
+  | Stored images | 18 | 18 |
+  | Scheduled jobs | 1 | 1 |
+
+- 49 function definitions and 28 access rules saved.
+- All 17 backup tables are locked (RLS on). Visitors and signed-in users have no access to the schema.
+- The 12 published articles are unchanged.
+- Supabase's "tables without RLS" warning appeared; we chose "Run without RLS" because the script locks its own tables, which the check confirmed.
+- Undo: `drop schema cms_backup_20261209 cascade;`
+
+**Pre-check for step 2 (read-only):**
+- no newsroom objects yet;
+- pg_trgm and pgcrypto are installed (in the `extensions` schema);
+- pg_net and the vault are present;
+- the feed tables have every column the newsroom uses;
+- `ai_finish` exists.
