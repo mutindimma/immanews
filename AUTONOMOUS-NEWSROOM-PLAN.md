@@ -266,3 +266,22 @@ What the newsroom tests cover:
 - Undo: `select cron.unschedule('newsroom-tick');`
 
 **Next (the user's step):** in the Studio, open AI Newsroom, choose AI-Assisted and press Resume. That starts the 5-day dry run, in which nothing is published. After the 5 days: the dry-run report, then a decision on autonomous mode.
+
+## 11. Dry run (AI-Assisted, nothing published)
+
+**Started 9 December 2026, about 10:07 UTC**, by the user in the Control Centre. It ends 14 December 2026.
+
+**First 15 minutes:**
+- 10:10: selection picked 5 stories (priorities 82–91; Business and Kenya). The worker authenticated with the vault key, and every reply was HTTP 200.
+- **4 of 5 were held at research**, all because the sources couldn't be read (0–1 readable, where 2 outlets or 1 official source are needed):
+  - 34 motorists arrested in traffic crackdown;
+  - KPC first crude oil offloading at KPRL;
+  - Government spends Sh72 of every Sh100 on debt;
+  - CJ advocates criminal justice law reforms.
+
+  That is the correct, safe behaviour.
+- 10:15: "Kenya signs extradition treaty with India" was researched (2 readable sources).
+- 10:20: the same story was written on attempt 1 with gemini-3.5-flash-lite: 4,314 input and 1,623 output tokens, about $0.0054 (about KSh 0.70).
+- Published articles: still 12.
+
+**Watch in the report:** the source-readability hold rate. Many Kenyan outlet pages may block server fetches or be paywalled, which would limit how many drafts reach "ready". Group the held stories by outlet before deciding whether to add readable official or wire sources. Never bypass paywalls.
