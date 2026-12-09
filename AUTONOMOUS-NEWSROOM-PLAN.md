@@ -254,3 +254,15 @@ What the newsroom tests cover:
   - no collection pages yet (no article is assigned to a collection);
   - a visitor opening `/admin/#/newsroom` sees only the sign-in page.
 - Undo: revert `15bc31e` on main.
+
+**Step 5: schedule connected.** Completed 9 December 2026 and verified.
+- Ran `supabase/newsroom-setup.sql` (commit dc663b5, checksum matched). Result: "worker key in vault: true | worker address set: true | scheduled: true | mode: manual (paused)".
+- First `newsroom-tick` run at 10:05 UTC succeeded and did nothing, as expected while paused:
+  - 0 jobs and 0 events;
+  - 0 web calls to the worker;
+  - AI requests still 5;
+  - published articles still 12.
+- A wrong key is still refused by the worker (403).
+- Undo: `select cron.unschedule('newsroom-tick');`
+
+**Next (the user's step):** in the Studio, open AI Newsroom, choose AI-Assisted and press Resume. That starts the 5-day dry run, in which nothing is published. After the 5 days: the dry-run report, then a decision on autonomous mode.
