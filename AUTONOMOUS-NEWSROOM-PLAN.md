@@ -231,3 +231,15 @@ What the newsroom tests cover:
   - from outside, a visitor got 403 "Please sign in." on status, settings and actions, and 401 on the schedule, the publish request and all three tables.
 - The 12 published articles are unchanged.
 - Undo: `supabase/newsroom-rollback.sql`.
+
+**Step 3: newsroom worker.** Deployed 9 December 2026 and verified.
+- Edge Function `newsroom-worker` was deployed from the dashboard editor. Its 5 files (`index.ts`, `newsroom.js`, `validate.js`, `writer.js`, `taxonomy.js`) were loaded from commit d45b079, and each was checked by length and hash before deploying.
+- "Verify JWT with legacy secret" is turned **off**, and it is still off after a reload. The worker authorises callers itself with the vault key.
+- Checks from outside:
+  - GET: 405;
+  - no or malformed job: 400 "Bad request";
+  - valid job with no key, a wrong key or a login token: 403 "Not authorised".
+
+  All of these are refused before any database work or AI call.
+- The vault key doesn't exist until step 5, so nothing can drive the worker yet.
+- Undo: delete `newsroom-worker` under Supabase → Edge Functions.
