@@ -38,6 +38,15 @@ Reply with one JSON object only, with exactly these fields:
 const ok = (r) => { if (r && r.error) throw new Error(r.error.message || String(r.error)); return r ? r.data : null; };
 
 // ---------------------------------------------------------------- research
+const FEED_TEXT_MIN = 400;   // characters of an outlet's own feed text needed before it can stand in for an unreadable page
+export function cleanUrl(u) {
+  try { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$)/i.test(k)) x.searchParams.delete(k); return x.href; } catch { return u; }
+}
+export function plain(html) {
+  return String(html || "").replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>|<\/(p|div|li|h[1-6])>/gi, "\n").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&#8217;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#\d+;/g, " ")
+    .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+}
 async function research(job, ctx, deps) {
   const s = ctx.settings;
   if (s.exclude_conflict && ctx.conflict_pattern) {
@@ -46,15 +55,23 @@ async function research(job, ctx, deps) {
   // one report per outlet, most reliable first, at most 5
   const seen = new Set(), picks = [];
   for (const r of ctx.reports || []) { if (seen.has(r.publisher) || !/^https:\/\//.test(r.url)) continue; seen.add(r.publisher); picks.push(r); if (picks.length >= 5) break; }
-  const read = [];
-  for (const r of picks) {
-    const got = await fetchSource(r.url, deps.fetch);
-    read.push({ ...r, got });
-  }
+  // read every outlet at once; slow sites (often government ones) get a longer wait and one more try.
+  // A site that refuses (403 etc.) is respected: its page is never fetched another way.
+  const read = await Promise.all(picks.map(async (r) => {
+    const url = cleanUrl(r.url);
+    let got = await fetchSource(url, deps.fetch, { timeoutMs: 25000 });
+    if (!got.ok && /too long|could not be reached|HTTP 5\d\d/.test(got.error || "")) got = await fetchSource(url, deps.fetch, { timeoutMs: 25000 });
+    // fall back to the outlet's own RSS text (published by the outlet for syndication), only when it is substantial
+    if (!got.ok) {
+      const feedText = plain(r.summary);
+      if (feedText.length >= FEED_TEXT_MIN) got = { ok: true, fromFeed: true, finalUrl: url, title: r.title, published: "", text: feedText, pageError: got.error };
+    }
+    return { ...r, url, got };
+  }));
   const ev = read.filter((x) => x.got.ok).map((x) => ({ url: x.got.finalUrl || x.url, feed_url: x.url, publisher: x.publisher, source: x.source, reliability: x.reliability,
-    primary: x.reliability >= 5, title: x.got.title || x.title, published: x.got.published || "", feed_published_at: x.published_at, text: x.got.text.slice(0, 9000) }));
+    primary: x.reliability >= 5 && !x.got.fromFeed, from_feed: !!x.got.fromFeed, title: x.got.title || x.title, published: x.got.published || "", feed_published_at: x.published_at, text: x.got.text.slice(0, 9000) }));
   const outlets = new Set(ev.map((e) => e.publisher)).size, primary = ev.some((e) => e.primary);
-  const tried = read.map((x) => ({ url: x.url, publisher: x.publisher, ok: x.got.ok, error: x.got.error || null }));
+  const tried = read.map((x) => ({ url: x.url, publisher: x.publisher, ok: x.got.ok, from_feed: !!x.got.fromFeed, error: x.got.error || x.got.pageError || null }));
   if (!(outlets >= 2 || primary)) {
     return ["held", { hold_reason: `Not enough sources could be read to verify the story (${ev.length} of ${read.length} readable; needs two outlets or one official source).`, checks: { tried } }, "held: sources"];
   }
@@ -66,7 +83,7 @@ function prompt(job, ev, feedback) {
   const today = new Date().toLocaleDateString("en-GB", { timeZone: "Africa/Nairobi", day: "numeric", month: "long", year: "numeric" });
   let p = `Today's date in Nairobi: ${today}.\nStory: ${job.title}\nSuggested section: ${job.category}\nLength: 400 to 700 words.\n`;
   if (feedback && feedback.length) p += `\nYOUR PREVIOUS VERSION FAILED THESE CHECKS. Fix every one:\n- ${feedback.join("\n- ")}\n`;
-  ev.forEach((e, i) => { p += `\n<<<SOURCE ${i + 1}\nURL: ${e.url}\nOutlet: ${e.publisher}${e.primary ? " (official primary source)" : ""}\nPage title: ${e.title}\nPublished (as stated by the page, may be missing): ${e.published || e.feed_published_at || "not stated"}\nText:\n${e.text}\nSOURCE ${i + 1}>>>\n`; });
+  ev.forEach((e, i) => { p += `\n<<<SOURCE ${i + 1}\nURL: ${e.url}\nOutlet: ${e.publisher}${e.primary ? " (official primary source)" : ""}\nPage title: ${e.title}\nPublished (as stated by the page, may be missing): ${e.published || e.feed_published_at || "not stated"}\nText${e.from_feed ? " (from the outlet's own RSS feed; the full page could not be read, so use only what this text says)" : ""}:\n${e.text}\nSOURCE ${i + 1}>>>\n`; });
   return p;
 }
 async function write(job, ctx, deps) {
@@ -212,8 +229,13 @@ async function validate(job, ctx, deps) {
     return ["held", { verdict: "HOLD", checks, hold_reason: "Still failing checks after the allowed rewrites: " + v.problems.map((p) => p.message).join(" ") }, "HOLD: retries used up"];
   }
   if (v.verdict === "HOLD") {
+    // fix what can be fixed first, so the editor reviews a clean draft and only the real reason for holding remains
+    const fixable = v.problems.filter((p) => p.severity === "retry");
+    if (fixable.length && (job.attempts || 0) <= s.max_retries) return ["researched", { verdict: "RETRY", checks }, `RETRY before hold: ${fixable.map((p) => p.code).join(", ")}`];
     await saveDraft(job, d, checks, deps, "HOLD");    // keep the draft privately so the editor can review it
-    return ["held", { verdict: "HOLD", checks, hold_reason: v.problems.filter((p) => p.severity === "hold").map((p) => p.message).join(" ") }, "HOLD: " + v.problems.filter((p) => p.severity === "hold").map((p) => p.code).join(", ")];
+    const reason = v.problems.filter((p) => p.severity === "hold").map((p) => p.message).join(" ")
+      + (fixable.length ? " Also still failing after the allowed rewrites: " + fixable.map((p) => p.message).join(" ") : "");
+    return ["held", { verdict: "HOLD", checks, hold_reason: reason }, "HOLD: " + v.problems.filter((p) => p.severity === "hold").map((p) => p.code).join(", ")];
   }
   const art = await saveDraft(job, d, checks, deps, "PASS");
   return ["passed", { verdict: "PASS", checks, article_id: art.id }, "PASS: every check"];

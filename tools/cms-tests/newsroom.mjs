@@ -8,7 +8,7 @@ import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
 import { as } from "./db.mjs";
 const repo = process.argv[2];
 const W = (f) => pathToFileURL(`${repo}/supabase/functions/newsroom-worker/${f}`).href;
-const { step, CATEGORIES } = await import(W("newsroom.js"));
+const { step, CATEGORIES, cleanUrl } = await import(W("newsroom.js"));
 const { validateDraft } = await import(W("validate.js"));
 const db = new PGlite({ extensions: { pg_trgm } });
 await db.exec("create extension if not exists pg_trgm;");
@@ -37,9 +37,11 @@ const PAGES = {
   "https://www.kbc.co.ke/harambee-stars": page("Harambee Stars name squad", "Harambee Stars head coach Benni McCarthy has named a 26-man squad for the regional tournament in Kampala, the Kenya Broadcasting Corporation reports. The team will hold a training camp in Nairobi before travelling. The tournament begins on 20 December 2026 and the squad includes 11 home-based players."),
   "https://capitalfm.africa/sports/harambee-squad": page("Harambee Stars coach unveils squad", "Capital Group reports that coach Benni McCarthy unveiled a 26-man Harambee Stars squad, with 11 players drawn from the local league, ahead of the regional cup in Kampala starting on 20 December 2026. The squad will train in Nairobi first."),
   "https://nation.africa/kenya/iebc-registration": page("IEBC opens voter registration", "The Independent Electoral and Boundaries Commission (IEBC) has opened mass voter registration ahead of the 2027 general election, Nation Media Group reports. The exercise runs for 30 days in all 47 counties."),
+  "https://www.kbc.co.ke/coffee-slow": page("Coffee prices climb at Nairobi auction", "Coffee prices at the Nairobi Coffee Exchange rose this week, the Kenya Broadcasting Corporation reports. Buyers paid more for the top grades as supplies from the main harvest arrived later than usual, and traders said demand from Europe stayed strong through the sale."),
   "https://www.kbc.co.ke/iebc-registration": page("IEBC begins registration drive", "The IEBC began a 30-day voter registration drive across 47 counties, the Kenya Broadcasting Corporation reports, ahead of the 2027 general election. Registration clerks will be stationed at ward offices and the commission has asked eligible citizens who turned 18 since the last election to register."),
 };
-const BLOCKED = { "https://nation.africa/kenya/paywalled": 403, "https://capitalfm.africa/business/tea-blocked": 451 };
+const BLOCKED = { "https://nation.africa/kenya/paywalled": 403, "https://capitalfm.africa/business/tea-blocked": 451, "https://capitalfm.africa/business/coffee-blocked": 403 };
+const FLAKY = { "https://www.kbc.co.ke/coffee-slow": 1 };   // fails once (slow government-style site), then answers
 const para = (s) => s.trim().replace(/\n\s+/g, " ");
 const treasuryBody = (extra = "") => [
   para(`County governments will receive KSh 385 billion from the National Treasury by 15 December, according to a statement from the [Kenya News Agency](https://www.kenyanews.go.ke/treasury-county-funds) on 2 December 2026.${extra}`),
@@ -100,6 +102,7 @@ async function fetchMock(url, opts = {}) {
   if (url.startsWith("https://api.openverse.org/")) return new Response(JSON.stringify({ results: [] }), { status: 200, headers: { "content-type": "application/json" } });
   if (url.startsWith("https://thumb.wikimedia.org/") || url.startsWith("https://immanews.com/images/newsroom/")) return new Response(JPEG, { status: 200, headers: { "content-type": "image/jpeg" } });
   if (url.startsWith("https://api.github.com/")) { calls.github++; return new Response(null, { status: 204 }); }
+  if (FLAKY[url] > 0) { FLAKY[url]--; throw new TypeError("network timeout"); }
   if (BLOCKED[url]) return new Response("blocked", { status: BLOCKED[url], headers: { "content-type": "text/html" } });
   if (PAGES[url]) return new Response(PAGES[url], { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
   throw new Error("unreachable " + url);
@@ -173,11 +176,26 @@ ok("both writing calls were costed under the AI budget", runs.length === 2 && ru
 ok("every step is in the audit trail", (await q("select count(*)::int n from newsroom_events where job_id = $1", [j.id]))[0].n >= 9);
 
 console.log("Held stories");
-geminiPlan = { "IEBC": [{ status: 200, text: electionJson() }] };
+geminiPlan = { "IEBC": [1, 2, 3, 4].map(() => ({ status: 200, text: electionJson() })) };
 await run(C(5)); j = await job(C(5));
 ok("an election story is held for a person, with the reason, and kept as a private draft", j.stage === "held" && /elections/.test(j.hold_reason) && j.article_id && (await q("select status from cms_articles where id = $1", [j.article_id]))[0].status === "draft");
 await run(C(8)); j = await job(C(8));
 ok("a story whose pages cannot be read is held before any AI cost", j.stage === "held" && /Not enough sources/.test(j.hold_reason) && (await q("select count(*)::int n from ai_runs where input ->> 'job' = $1", [j.id]))[0].n === 0);
+
+console.log("Reading sources and rewriting before a hold");
+ok("tracking tags are removed from links before they are read", cleanUrl("https://capitalfm.africa/x/?utm_source=rss&utm_medium=feed&id=7") === "https://capitalfm.africa/x/?id=7");
+const ej = await job(C(5));
+ok("a draft with fixable problems is rewritten before it is held, and the hold note lists what still fails", ej.attempts >= 2 && /elections/.test(ej.hold_reason) && /Also still failing/.test(ej.hold_reason));
+const CA = "ca000000-0000-4000-8000-00000000000a";
+const longSummary = "<p>Coffee prices at the Nairobi Coffee Exchange rose this week as buyers competed for the top grades.</p><p>Capital Group reports that a 50-kilogram bag of AA grade sold for more than at the previous sale, and that brokers expect firm prices while the main harvest arrives later than usual. Smallholder co-operatives in Nyeri and Kirinyaga said the higher prices would help them pay farmers before the end of the year, and the exchange said trading volumes were steady.</p>";
+await q("insert into intel_items (source_id, url, title, summary, published_at, category, cluster_id, conflict_flag, priority_score) values ('a0000000-0000-4000-8000-000000000005', 'https://capitalfm.africa/business/coffee-blocked?utm_source=rss&utm_medium=feed', 'Coffee prices rise at Nairobi auction', $2, now(), 'Business', $1, false, 50), ('a0000000-0000-4000-8000-000000000003', 'https://www.kbc.co.ke/coffee-slow', 'Coffee prices climb at auction', null, now(), 'Business', $1, false, 50)", [CA, longSummary]);
+await q("insert into newsroom_jobs (cluster_id, title, category) values ($1, 'Coffee prices rise at Nairobi auction', 'Business')", [CA]);
+const f0 = calls.fetched.length; await run(CA, 1); j = await job(CA);
+const fetchedNow = calls.fetched.slice(f0);
+const capEv = (j.evidence || []).find((e) => e.publisher === "Capital Group"), kbcEv = (j.evidence || []).find((e) => /Kenya Broadcasting/.test(e.publisher));
+ok("a slow site gets a second try", j.stage === "researched" && !!kbcEv && fetchedNow.filter((u) => u === "https://www.kbc.co.ke/coffee-slow").length === 2, j.stage);
+ok("a site that refuses is respected: its page is asked for once, and the outlet's own substantial feed text stands in", !!capEv && capEv.from_feed === true && !/<p>/.test(capEv.text) && fetchedNow.filter((u) => u.startsWith("https://capitalfm.africa/business/coffee-blocked")).length === 1 && !fetchedNow.some((u) => /utm_/.test(u)));
+ok("feed text never counts as an official primary source, and the refusal is recorded", capEv && capEv.primary === false && (j.checks.tried || []).some((t) => t.from_feed && /403/.test(t.error || "")));
 
 console.log("Photographs");
 commonsResults = false;

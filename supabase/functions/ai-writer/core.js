@@ -92,12 +92,13 @@ export function pageText(html) {
     .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
   return { title: stripTags(title).trim().slice(0, 300), published: clip(pub, 40), text: body };
 }
-export async function fetchSource(url, fetchFn) {
+export async function fetchSource(url, fetchFn, opts = {}) {
   let current = url;
+  const timeoutMs = opts.timeoutMs || 12000;
   for (let hop = 0; hop < 4; hop++) {
     const bad = checkUrl(current);
     if (bad) return { url, ok: false, error: bad };
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
     let r;
     try { r = await fetchFn(current, { redirect: "manual", signal: ctl.signal, headers: { "User-Agent": "IMMA-News-Studio/1.0 (source reader)", Accept: "text/html,text/plain" } }); }
     catch (e) { clearTimeout(t); return { url, ok: false, error: e && e.name === "AbortError" ? "the site took too long to respond" : "the site could not be reached" }; }
