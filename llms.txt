@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Health & Wellness](https://immanews.com/news/health/)
 - [World](https://immanews.com/news/world/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [IMMA Style](https://immanews.com/news/style/)
@@ -17,12 +18,12 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Business](https://immanews.com/news/business/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Sports](https://immanews.com/news/sports/)
-- [Health & Wellness](https://immanews.com/news/health/)
 - [Travel](https://immanews.com/news/travel/)
 - [Kenya at Your Fingertips](https://immanews.com/resources.html): guides to Kenyan public services, health and safety, transport and education
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Global water and sanitation enhancements prevent millions of fatalities](https://immanews.com/news/health/global-water-and-sanitation-enhancements-prevent-millions-of-fatalitie/): A new WHO report reveals that improved water, sanitation, and hygiene services have saved 3.8 million lives globally since 2000.
 - [UN Water Conference Opens in Abu Dhabi With a Call to Turn Pledges Into Action](https://immanews.com/news/world/un-water-conference-opens-in-abu-dhabi-with-a-call-to-turn/): The 2026 UN Water Conference opened in Abu Dhabi, co-hosted by the UAE and Senegal, with a call to turn pledges on water and sanitation into action.
 - [Kenya Pipeline Company Completes Offloading of First Crude Oil Batch in Changamwe](https://immanews.com/news/kenya/kenya-pipeline-company-completes-offloading-of-first-crude-oil-batch-i/): Kenya Pipeline Company receives the first batch of commercial crude oil from Turkana County at KPRL Changamwe for storage and export.
 - [Kenya and India Sign Extradition Treaty to Strengthen Transnational Crime Cooperation](https://immanews.com/news/kenya/kenya-and-india-sign-extradition-treaty-to-strengthen-transnational-cr/): Kenya has signed an extradition treaty with India to fight transnational crime, alongside agreements on solar energy and wildlife conservation.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Warren Buffett: The Man Who Taught the World the Value of Patience](https://immanews.com/news/business/warren-buffett-dies-value-of-patience/): Warren Buffett, who built Berkshire Hathaway on patience and long-term thinking, has died aged 96. His life, legacy and lessons for entrepreneurs.
 - [Sir Michael Caine: From Working-Class London to Hollywood Immortality](https://immanews.com/news/world/michael-caine-dies-working-class-london-to-hollywood/): Sir Michael Caine, two-time Oscar winner and star of Zulu, Alfie, The Italian Job and the Batman films, has died aged 93. We look back on his career.
 - [The Real Cost of Christmas in Kenya: How Much Should Families Budget in 2026?](https://immanews.com/news/business/real-cost-of-christmas-kenya-2026-family-budgets/): Plan Christmas in Kenya with practical KSh 10,000, 30,000 and 60,000 festive budgets, food costs and travel tips.
-- [The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels](https://immanews.com/news/style/quiet-luxury-wardrobe-kenya/): Discover how to build an elegant wardrobe without designer prices, with timeless fashion, flattering silhouettes and practical styling advice for Kenyan women.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
