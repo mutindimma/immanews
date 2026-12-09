@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-09T21:30:21.374Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-09T22:25:19.396Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/africa/blind-football-team-from-the-worlds-youngest-nation-sets-sights-on-los/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T01:25:02+03:00</news:publication_date>
+      <news:title>Blind football team from the world&apos;s youngest nation sets sights on Los Angeles 2028 Paralympics</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/health/global-water-and-sanitation-enhancements-prevent-millions-of-fatalitie/</loc>
     <news:news>
