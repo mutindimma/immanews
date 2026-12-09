@@ -243,3 +243,14 @@ What the newsroom tests cover:
   All of these are refused before any database work or AI call.
 - The vault key doesn't exist until step 5, so nothing can drive the worker yet.
 - Undo: delete `newsroom-worker` under Supabase → Edge Functions.
+
+**Step 4: merge into main.** Completed 9 December 2026 and verified.
+- Merge commit `15bc31e` (main had been at `95d652c`; there were no conflicts). GitHub "pages build and deployment" finished with success.
+- Live checks:
+  - all 22 `/images/newsroom/*.jpg` graphics return 200 image/jpeg;
+  - `/admin/newsroom.js` is identical to the branch;
+  - `studio.js` has the "AI Newsroom" menu entry;
+  - the homepage, the admin page, the sitemap and an existing article return 200;
+  - no collection pages yet (no article is assigned to a collection);
+  - a visitor opening `/admin/#/newsroom` sees only the sign-in page.
+- Undo: revert `15bc31e` on main.
