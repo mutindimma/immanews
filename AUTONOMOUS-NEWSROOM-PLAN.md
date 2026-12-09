@@ -309,3 +309,19 @@ What the newsroom tests cover:
 - **After deploying:** Verify JWT is still off, and calls with no key or a wrong key get 403.
 - **Next selection:** about 11:10 UTC. The 5 already-held stories are not re-run automatically; the Control Centre's Retry button re-runs them.
 - **Undo:** redeploy the worker files from commit dc663b5.
+
+## 13. Full autonomy (9 Dec 2026, approved: "Use recommendations")
+
+Applied in production at about 19:20 UTC with `supabase/newsroom-2-autonomy.sql` (commit 340e10c). Undo: `supabase/newsroom-2-autonomy-rollback.sql` (tested locally: apply, undo, re-apply).
+
+1. **Daily target counts real stories.** The target of 5 counts stories published today plus those still on their way. Held, failed and skipped stories no longer use it up. All picks are capped at max(4 x target, 20) a day, and the KSh 100 daily AI budget still applies.
+2. **Two readable outlets are enough outside Health.** `official_only_categories` is now `{Health}`. Kenya, Nairobi, Africa and International publish when two independent outlets were read. Every other check is unchanged.
+3. **Legal holds unchanged:** Politics, elections, crime/courts/accusations, sensitive personal details, war.
+4. **Feeds.** Candidates were tested from Supabase's servers (net.http_get), and article pages were tested with the worker's own reader. Added (enabled, licence fields copied from the same publisher's existing feed):
+   - The Standard — Business
+   - The Standard — Sports
+   - The EastAfrican (feed readable; its article pages return HTTP 403, so its own RSS text is used as feed-only evidence)
+   - Not usable (404): The Star, Citizen Digital, Kenyans.co.ke Business, Treasury, Ministry of Health. People Daily's feed was empty.
+   - KNA pages were readable at the time of the test; KBC article pages still time out.
+5. Tests: newsroom.mjs 64/64 (3 new "Daily target" tests).
+6. First result: selection run at 19:30 UTC picked 4 stories (90 eligible clusters waiting).
