@@ -365,11 +365,10 @@ An international education begins not with an airline ticket, but with a careful
   date: "2026-12-02",
   format: "markdown",
   image: "/images/stories/legends-chameleone-1600.webp",
-  imageFit: "contain",
   imageSize: [1200, 630],
-  imageAlt: "Remembering the Legends cover reading 'Jose Chameleone, 1979 to 2026: the voice that united East Africa'",
-  caption: "Jose Chameleone, 1979–2026.",
-  imageCredit: {"creditLabel":"Graphic","credit":"IMMA News"},
+  imageAlt: "A cheering audience with raised fists at a live music concert at the National Theatre in Kampala, Uganda",
+  caption: "Illustrative image: concert-goers at the National Theatre, Kampala, in 2012. It is not a Jose Chameleone performance.",
+  imageCredit: { credit: "U.S. Embassy Uganda", source: "https://www.flickr.com/photos/54621517@N08/8102204474", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/" },
   summary: "From Kampala's music scene to Nairobi's recording studios, Joseph Mayanja built a remarkable career that transcended national borders, linguistic differences and generations.",
   body: `There are artists whose music defines a particular moment in history, and there are those whose voices become part of the collective memory of an entire generation.
 
@@ -509,7 +508,7 @@ His death marks the end of an extraordinary career, but the recordings he leaves
 
 **Rest in peace, Jose Chameleone.**`,
   sources: [{"name":"Ugandan Music Icon Jose Chameleone Dies at 47","publisher":"Uganda Broadcasting Corporation","date":"2026-12-02","url":"https://ubc.go.ug/2026/12/02/ugandan-music-icon-jose-chameleone-dies-at-47/"},{"name":"Ugandan music icon Jose Chameleone dies days before farewell concert","publisher":"Associated Press (via ABC News)","date":"2026-12-02","url":"https://abcnews.com/Entertainment/wireStory/ugandan-music-icon-jose-chameleone-dies-days-farewell-138591105"}],
-  editorialNote: "His death was confirmed by two independent reports: the Uganda Broadcasting Corporation and the Associated Press, which cited his family. No cause of death had been officially established at the time of publication. No photograph of Jose Chameleone with confirmed usage rights was available, so this tribute uses a typographic cover."
+  editorialNote: "His death was confirmed by two independent reports: the Uganda Broadcasting Corporation and the Associated Press, which cited his family. No cause of death had been officially established at the time of publication. No photograph of Jose Chameleone with confirmed usage rights was available, so this tribute uses an illustrative, freely licensed photograph of a Kampala concert audience, cropped and resized by IMMA News."
 },
   {
   title: "Warren Buffett: The Man Who Taught the World the Value of Patience",
@@ -909,11 +908,9 @@ The films remain, preserving the voice, intelligence and humanity that made Sir 
   format: "markdown",
   image: "/images/stories/christmas-cost-kenya-banner-1600.webp",
   imageSize: [1200, 630],
-  imageFit: "contain",
-  imageAi: true,
-  imageAlt: "Banner reading 'The Real Cost of Christmas in Kenya: three practical family budgets for 2026', beside wrapped gifts, a Christmas budget notebook and a cushion in the colours of the Kenyan flag",
-  caption: "AI-generated illustration. The Real Cost of Christmas in Kenya: three practical family budgets for 2026.",
-  imageCredit: { creditLabel: "Graphic", credit: "IMMA News (image generated with ChatGPT; designed in Canva)" },
+  imageAlt: "A Christmas nativity display with figures, hay bales, wreaths and decorated trees at Thika Road Mall in Nairobi",
+  caption: "Christmas decorations at Thika Road Mall, Nairobi, in December 2021. File photograph.",
+  imageCredit: { credit: "Kadi muson", source: "https://commons.wikimedia.org/wiki/File:Christmas_decoration_picture_taken_from_Thika_Road_mall_,Nairobi,_Kenya.jpg", licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   summary: "With rising food and transport costs, Kenyan households are preparing for a more expensive festive season. Here is how families can celebrate meaningfully while protecting their January finances.",
   photos: {
     comparison: {
@@ -1107,7 +1104,7 @@ A carefully planned festive budget can make room for those experiences while pro
     start: 1,
     note: "These are illustrative festive budgets. They exclude routine household expenses and January school fees."
   },
-  editorialNote: "Food prices are national averages published by KNBS, not individual shop prices. The three budgets are illustrative allocations prepared by IMMA News, not survey results. The featured image and budget graphics are AI-generated illustrations (created with ChatGPT and designed in Canva by IMMA News); they do not show real people, products or prices. The vendor photograph is a real photograph, resized and converted to WebP by IMMA News, and that version is shared under the same CC BY-SA 4.0 licence."
+  editorialNote: "Food prices are national averages published by KNBS, not individual shop prices. The three budgets are illustrative allocations prepared by IMMA News, not survey results. The featured image is a freely licensed (CC0) photograph of Christmas decorations at Thika Road Mall, Nairobi. The budget graphics are AI-generated illustrations (created with ChatGPT and designed in Canva by IMMA News); they do not show real people, products or prices. The vendor photograph is a real photograph, resized and converted to WebP by IMMA News, and that version is shared under the same CC BY-SA 4.0 licence."
 },
   {
   title: "The Quiet Luxury Wardrobe: The Art of Looking Expensive Without Wearing Designer Labels",
