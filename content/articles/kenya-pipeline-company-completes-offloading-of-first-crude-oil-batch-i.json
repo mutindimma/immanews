@@ -1,7 +1,7 @@
 {
   "cms": {
     "id": "cd6dcd05-a5fc-4f0f-8498-95b35f437c91",
-    "revision": 1
+    "revision": 4
   },
   "title": "Kenya Pipeline Company Completes Offloading of First Crude Oil Batch in Changamwe",
   "slug": "kenya-pipeline-company-completes-offloading-of-first-crude-oil-batch-i",
@@ -10,6 +10,7 @@
   "author": "desk",
   "date": "2026-12-09",
   "published": "2026-12-09T17:15:02+03:00",
+  "updated": "2026-12-10",
   "seoTitle": "KPC Completes First Crude Oil Offloading at KPRL Changamwe",
   "description": "Kenya Pipeline Company receives the first batch of commercial crude oil from Turkana County at KPRL Changamwe for storage and export.",
   "keywords": [
@@ -21,16 +22,17 @@
     "Turkana"
   ],
   "summary": "KPRL receives maiden commercial consignment from Turkana County ahead of planned international exports.",
-  "image": "/images/stories/cms-9c86db30-1600.webp",
-  "imageAlt": "IMMA News graphic for Kenya stories",
-  "caption": "IMMA News graphic",
+  "image": "/images/stories/cms-3c2b29c3-1600.webp",
+  "imageAlt": "Oil storage tanks behind a fence with a sign warning of a petroleum pipeline",
+  "caption": "Illustrative image: oil storage tanks and a pipeline warning sign at Ellwood, California. It does not show the KPRL facility in Changamwe.",
   "imageCredit": {
     "creditLabel": "Photo",
-    "credit": "IMMA News. IMMA News graphic",
-    "source": "https://immanews.com",
-    "licence": "Original IMMA News photograph"
+    "credit": "Dreamyshade. Wikimedia Commons, CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ellwood_oil_storage_tanks.jpg",
+    "licence": "CC BY-SA",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "body": "The Kenya Pipeline Company (KPC) has finalized the receipt process for the country's inaugural batch of commercial crude oil sourced from the Gulf Energy oil fields located in Turkana County, according to a report by the [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\nTransported via road, the consignment was delivered to the Kenya Petroleum Refineries Limited (KPRL) tank farm in Changamwe, Mombasa. The facility, which is a fully owned subsidiary of KPC, will handle storage and preparation ahead of export operations through the Kipevu Oil Terminal II scheduled for early next year.\n\nAccording to KPC Managing Director Pius Mwendwa, the company successfully verified its operational readiness to manage the incoming crude oil supplies. He noted that the initial consignment arrived on the evening of December 4, with offloading activities continuing through the weekend into Monday [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\n## Facility Testing and Future Targets\n\nThe operation involved safely offloading more than 3,442 barrels of crude oil, allowing engineers to test and refine modified infrastructure, including heating units and offloading systems [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/). \n\nGulf Energy plans to scale up production progressively toward a target of 20,000 barrels per day under the first phase of development. KPRL has instituted a round-the-clock operating model to accommodate the incoming petroleum as production increases [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\nThe long-term storage and handling agreement, signed on August 21, 2026, grants Gulf Energy access to roughly 619,000 barrels of storage capacity at the Changamwe facility. International shipments are expected to commence in March 2027 [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).",
+  "body": "The Kenya Pipeline Company (KPC) has finalized the receipt process for the country's inaugural batch of commercial crude oil sourced from the Gulf Energy oil fields located in Turkana County, according to a report by the [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\nTransported via road, the consignment was delivered to the Kenya Petroleum Refineries Limited (KPRL) tank farm in Changamwe, Mombasa. The facility, which is a fully owned subsidiary of KPC, will handle storage and preparation ahead of export operations through the Kipevu Oil Terminal II scheduled for early next year.\n\nAccording to KPC Managing Director Pius Mwendwa, the company successfully verified its operational readiness to manage the incoming crude oil supplies. He noted that the initial consignment arrived on the evening of December 4, with offloading activities continuing through the weekend into Monday [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\n## Facility Testing and Future Targets\n\nThe operation involved safely offloading more than 3,442 barrels of crude oil, allowing engineers to test and refine modified infrastructure, including heating units and offloading systems [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\nGulf Energy plans to scale up production progressively toward a target of 20,000 barrels per day under the first phase of development. KPRL has instituted a round-the-clock operating model to accommodate the incoming petroleum as production increases [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n\nThe long-term storage and handling agreement, signed on August 21, 2026, grants Gulf Energy access to roughly 619,000 barrels of storage capacity at the Changamwe facility. International shipments are expected to commence in March 2027 [Government of Kenya (MICDE)](https://www.kenyanews.go.ke/kpc-completes-kenyas-first-batch-crude-oil-offloading-at-kprlchangamwe/).\n",
   "sources": [
     {
       "name": "Government of Kenya (MICDE)",
