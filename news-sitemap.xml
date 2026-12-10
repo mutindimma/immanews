@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-10T01:20:15.621Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-10T03:10:17.650Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/health/busia-receives-3-4-million-iron-and-folic-acid-tablets-to-support-preg/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T06:10:03+03:00</news:publication_date>
+      <news:title>Busia Receives 3.4 Million Iron and Folic Acid Tablets to Support Pregnant Women</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/africa/un-security-council-warns-drug-trafficking-fuelling-violence-and-insta/</loc>
     <news:news>
