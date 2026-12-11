@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-10T04:23:25.404Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-11T03:30:21.896Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/kenya/egerton-university-plans-to-modernize-and-reopen-main-campus-abattoir/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T06:30:04+03:00</news:publication_date>
+      <news:title>Egerton University plans to modernize and reopen main campus abattoir</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/health/busia-receives-3-4-million-iron-and-folic-acid-tablets-to-support-preg/</loc>
     <news:news>
@@ -76,94 +87,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T13:31:41+03:00</news:publication_date>
       <news:title>Kenya and India Sign Extradition Treaty to Strengthen Transnational Crime Cooperation</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/kenya/roberto-martinez-poised-to-take-charge-of-algeria-national-football-te/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T17:53:26+03:00</news:publication_date>
-      <news:title>Roberto Martínez poised to take charge of Algeria national football team until 2030</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/style/effortless-elegance-december-holiday-wardrobe/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T13:34:37+03:00</news:publication_date>
-      <news:title>The Art of Effortless Elegance: Building a December Holiday Wardrobe Without Overspending</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/education/schools-and-universities/holiday-learning-advantage-children-academic-success/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T13:26:03+03:00</news:publication_date>
-      <news:title>The Holiday Learning Advantage: How Children Can Stay Academically Sharp Without Sacrificing Their Break</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/world/ukraine-finland-civilian-protection-summit-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T13:06:23+03:00</news:publication_date>
-      <news:title>Ukraine Seeks International Support to Protect Civilians as Finland Hosts Civil Defence Summit</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/world/indonesia-papua-wamena-evacuations-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T13:03:38+03:00</news:publication_date>
-      <news:title>Indonesia Evacuates Thousands Following Deadly Unrest in Papua</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/world/china-trade-surplus-1-16-trillion-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T12:58:36+03:00</news:publication_date>
-      <news:title>China&apos;s Trade Surplus Reaches $1.16 Trillion Ahead of Crucial US Talks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/africa/dr-congo-halts-cobalt-exports-as-battle-for-global-mineral/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T11:57:42+03:00</news:publication_date>
-      <news:title>DR Congo Halts Cobalt Exports as Battle for Global Mineral Dominance Intensifies</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/kenya/city-trader-charged-over-sh250m-land-fraud/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T11:18:06+03:00</news:publication_date>
-      <news:title>City trader charged over Sh250m land fraud</news:title>
     </news:news>
   </url>
 </urlset>
