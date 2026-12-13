@@ -6,8 +6,8 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
-- [World](https://immanews.com/news/world/)
 - [Kenya](https://immanews.com/news/kenya/)
+- [World](https://immanews.com/news/world/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Africa](https://immanews.com/news/africa/)
 - [IMMA Style](https://immanews.com/news/style/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Marsabit Highlights Development Gains and Relief Distribution as Infrastructure Projects Progress](https://immanews.com/news/kenya/marsabit-highlights-development-gains-and-relief-distribution-as-infra/): Marsabit County details infrastructure and development milestones during Jamhuri Day celebrations in North Horr.
 - [Serbia Explosion Survivors Describe Waking to Screams and Blasts](https://immanews.com/news/world/serbia-explosion-survivors-describe-waking-to-screams-and-blasts/): Explosions at an explosives factory in Barič, Serbia, leave 11 dead and over 1,700 injured as residents recount the horror.
 - [Top university graduate faces brutal job market in China amid economic slowdown](https://immanews.com/news/world/top-university-graduate-faces-brutal-job-market-in-china-amid-economic/): BBC report explores the challenges faced by young graduates in China as youth unemployment rates reach significant levels.
 - [Massive explosions at Serbian explosives factory kill 11 and injure over 1,700](https://immanews.com/news/world/massive-explosions-at-serbian-explosives-factory-kill-11-and-injure-ov/): Explosions at the Prva Iskra factory in Barič, Serbia, have left 11 dead and over 1,700 injured, prompting a state of emergency.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Indonesia Evacuates Thousands Following Deadly Unrest in Papua](https://immanews.com/news/world/indonesia-papua-wamena-evacuations-december-2026/): Thousands of civilians are evacuated from Indonesia's Papua region as authorities respond to deadly unrest and mounting humanitarian needs.
 - [China's Trade Surplus Reaches $1.16 Trillion Ahead of Crucial US Talks](https://immanews.com/news/world/china-trade-surplus-1-16-trillion-december-2026/): China's trade surplus reaches $1.16 trillion as November exports surge, raising important questions for global trade and upcoming US-China talks.
 - [DR Congo Halts Cobalt Exports as Battle for Global Mineral Dominance Intensifies](https://immanews.com/news/africa/dr-congo-halts-cobalt-exports-as-battle-for-global-mineral/): DR Congo suspends cobalt exports amid falling prices, international competition for strategic minerals and growing concerns over mining livelihoods.
-- [City trader charged over Sh250m land fraud](https://immanews.com/news/kenya/city-trader-charged-over-sh250m-land-fraud/): Mohammed Dahir Maalim denies six counts of conspiracy, forgery and altering company records regarding a Sh250m land fraud case in Milimani Law Courts.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
