@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-13T01:35:27.992Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-13T02:35:16.330Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/world/serbia-explosion-survivors-describe-waking-to-screams-and-blasts/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T05:35:03+03:00</news:publication_date>
+      <news:title>Serbia Explosion Survivors Describe Waking to Screams and Blasts</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/world/top-university-graduate-faces-brutal-job-market-in-china-amid-economic/</loc>
     <news:news>

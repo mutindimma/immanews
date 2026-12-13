@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Sun, 13 Dec 2026 01:35:03 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 02:35:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Serbia Explosion Survivors Describe Waking to Screams and Blasts</title>
+    <link>https://immanews.com/news/world/serbia-explosion-survivors-describe-waking-to-screams-and-blasts/</link>
+    <guid isPermaLink="true">https://immanews.com/news/world/serbia-explosion-survivors-describe-waking-to-screams-and-blasts/</guid>
+    <pubDate>Sun, 13 Dec 2026 02:35:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>International</category>
+    <description>A series of massive explosions at a chemical and defence factory in Barič has left at least 11 people dead and over 1,700 injured.</description>
+    <media:content url="https://immanews.com/images/stories/cms-94eae5e9-1600.webp" medium="image">
+      <media:credit role="photographer">Jorge Franganillo. Wikimedia Commons, CC BY 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by/4.0">CC BY</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Top university graduate faces brutal job market in China amid economic slowdown</title>
     <link>https://immanews.com/news/world/top-university-graduate-faces-brutal-job-market-in-china-amid-economic/</link>
@@ -612,18 +625,6 @@
     <description>Rigathi Gachagua and other opposition figures left a consultative session with the electoral commission, complaining that the issues they wanted discussed had been left off the programme. President William Ruto hit back hours later.</description>
     <media:content url="https://images.unsplash.com/photo-1675855549790-20aabcde8db2?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">engin akyurt / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>Nine Killed in Two Nairobi Construction Collapses in Two Days</title>
-    <link>https://immanews.com/news/nairobi/nairobi-building-collapses-nine-killed/</link>
-    <guid isPermaLink="true">https://immanews.com/news/nairobi/nairobi-building-collapses-nine-killed/</guid>
-    <pubDate>Sat, 14 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Nairobi</category>
-    <description>An unfinished eight-storey block near the SGR terminus came down on Friday, killing six. Less than a day later, a wall at a Riverside excavation site fell on workers, killing at least three.</description>
-    <media:content url="https://images.unsplash.com/photo-1741916541913-7203d2be5e6e?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Salvador Rios / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>
