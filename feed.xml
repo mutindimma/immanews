@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Sun, 13 Dec 2026 23:10:02 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 22:55:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Police launch manhunt after four patients escape from Mathari National Teaching and Referral Hospital</title>
+    <link>https://immanews.com/news/kenya/police-launch-manhunt-after-four-patients-escape-from-mathari-national/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/police-launch-manhunt-after-four-patients-escape-from-mathari-national/</guid>
+    <pubDate>Mon, 14 Dec 2026 22:55:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>The patients, who were undergoing antipsychotic treatment, reportedly escaped through a broken window in Ward 5.</description>
+    <media:content url="https://immanews.com/images/stories/cms-86846f1b-1600.webp" medium="image">
+      <media:credit role="photographer">EstherWikipedian. Openverse (wikimedia), CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Marsabit Highlights Development Gains and Relief Distribution as Infrastructure Projects Progress</title>
     <link>https://immanews.com/news/kenya/marsabit-highlights-development-gains-and-relief-distribution-as-infra/</link>
@@ -614,18 +627,6 @@
     <description>Balanced meals rich in protein and dietary fibre help promote fullness and steady energy. Here are seven affordable, flavourful Kenyan-inspired recipes with estimated nutrition and practical preparation tips.</description>
     <media:content url="https://images.unsplash.com/photo-1666181551815-b9adecb24e46?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">Keesha&apos;s Kitchen / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>How to Apply for a Kenyan Passport in 2026: Fees, Requirements and Step-by-Step Guide</title>
-    <link>https://immanews.com/news/travel/kenyan-passport-application-guide-2026/</link>
-    <guid isPermaLink="true">https://immanews.com/news/travel/kenyan-passport-application-guide-2026/</guid>
-    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Travel</category>
-    <description>Applying for a Kenyan passport is largely an online process, but applicants must attend an immigration centre in person for document verification and biometric capture. This guide explains the requirements, fees, eCitizen procedure and passport collection in 2026.</description>
-    <media:content url="https://images.unsplash.com/photo-1577345848762-8b7cab61de4d?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Clement Mwaura / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>
