@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Business](https://immanews.com/news/business/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Health & Wellness](https://immanews.com/news/health/)
@@ -15,7 +16,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Politics](https://immanews.com/news/politics/)
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Scholarships](https://immanews.com/education/scholarships/)
-- [Business](https://immanews.com/news/business/)
 - [IMMA Living](https://immanews.com/news/living/)
 - [Sports](https://immanews.com/news/sports/)
 - [Travel](https://immanews.com/news/travel/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Why data-driven logistics matters to Africa’s business growth](https://immanews.com/news/business/why-data-driven-logistics-matters-to-africas-business-growth/): Explore how data-driven logistics and connected supply chain information can enhance trade efficiency and business growth across Africa.
 - [Police launch manhunt after four patients escape from Mathari National Teaching and Referral Hospital](https://immanews.com/news/kenya/police-launch-manhunt-after-four-patients-escape-from-mathari-national/): Police investigate the escape of four patients undergoing antipsychotic treatment from Mathari National Teaching and Referral Hospital in Nairobi.
 - [Marsabit Highlights Development Gains and Relief Distribution as Infrastructure Projects Progress](https://immanews.com/news/kenya/marsabit-highlights-development-gains-and-relief-distribution-as-infra/): Marsabit County details infrastructure and development milestones during Jamhuri Day celebrations in North Horr.
 - [Serbia Explosion Survivors Describe Waking to Screams and Blasts](https://immanews.com/news/world/serbia-explosion-survivors-describe-waking-to-screams-and-blasts/): Explosions at an explosives factory in Barič, Serbia, leave 11 dead and over 1,700 injured as residents recount the horror.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [The Holiday Learning Advantage: How Children Can Stay Academically Sharp Without Sacrificing Their Break](https://immanews.com/education/schools-and-universities/holiday-learning-advantage-children-academic-success/): Six research-backed ways to keep children learning during the school holidays, from spaced and retrieval practice to reading, projects and free resources.
 - [Ukraine Seeks International Support to Protect Civilians as Finland Hosts Civil Defence Summit](https://immanews.com/news/world/ukraine-finland-civilian-protection-summit-december-2026/): Ukraine and Finland host an international summit seeking additional investment in civilian shelters and protection infrastructure.
 - [Indonesia Evacuates Thousands Following Deadly Unrest in Papua](https://immanews.com/news/world/indonesia-papua-wamena-evacuations-december-2026/): Thousands of civilians are evacuated from Indonesia's Papua region as authorities respond to deadly unrest and mounting humanitarian needs.
-- [China's Trade Surplus Reaches $1.16 Trillion Ahead of Crucial US Talks](https://immanews.com/news/world/china-trade-surplus-1-16-trillion-december-2026/): China's trade surplus reaches $1.16 trillion as November exports surge, raising important questions for global trade and upcoming US-China talks.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
