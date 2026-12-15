@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Tue, 15 Dec 2026 04:40:04 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 22:45:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Kenya Hosts United Nations Internet Governance Forum in Nairobi</title>
+    <link>https://immanews.com/news/kenya/kenya-hosts-united-nations-internet-governance-forum-in-nairobi/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/kenya-hosts-united-nations-internet-governance-forum-in-nairobi/</guid>
+    <pubDate>Tue, 15 Dec 2026 22:45:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>The 21st annual meeting at KICC brings together thousands of delegates to discuss digital opportunities and emerging challenges.</description>
+    <media:content url="https://immanews.com/images/stories/cms-229d3f90-1600.webp" medium="image">
+      <media:credit role="photographer">Jorge Láscar. Openverse (wikimedia), CC BY-SA 2.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>European Central Bank unveils first major overhaul of euro notes featuring nature theme</title>
     <link>https://immanews.com/news/world/european-central-bank-unveils-first-major-overhaul-of-euro-notes-featu/</link>
@@ -618,18 +631,6 @@
     <description>Kenyan distance runner Mirriam Cherop produced a powerful finishing sprint to win the women&apos;s race at the Cross Internacional de Atapuerca in Spain, defeating two Ethiopian challengers in a World Athletics Cross Country Tour Gold event.</description>
     <media:content url="https://images.unsplash.com/photo-1760114852702-9c65fe257a52?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">Sincerely Media / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>Kabras Sugar Defeat KCB 20-15 in Kenya Cup Season Opener</title>
-    <link>https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/</link>
-    <guid isPermaLink="true">https://immanews.com/news/sports/kabras-sugar-beat-kcb-kenya-cup-opener/</guid>
-    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Sports</category>
-    <description>Defending champions Kabras Sugar began their 2026/27 Kenya Cup campaign with a 20-15 victory over rivals KCB Rugby in Kakamega. Rayvone Ambale scored twice as the champions extended their remarkable unbeaten run.</description>
-    <media:content url="https://images.unsplash.com/photo-1791714997655-bd35fd515db9?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Xander Sauviller / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>
