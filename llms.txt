@@ -6,10 +6,10 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [World](https://immanews.com/news/world/)
 - [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
 - [Kenya](https://immanews.com/news/kenya/)
-- [World](https://immanews.com/news/world/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [Schools & Universities](https://immanews.com/education/schools-and-universities/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [European Central Bank unveils first major overhaul of euro notes featuring nature theme](https://immanews.com/news/world/european-central-bank-unveils-first-major-overhaul-of-euro-notes-featu/): The ECB has announced a major redesign of euro banknotes featuring rivers and birds, following an online public consultation.
 - [Lagos pet carnival misses Guinness record mark after low turnout](https://immanews.com/news/africa/lagos-pet-carnival-misses-guinness-record-mark-after-low-turnout/): Organisers of the annual Lagos pet carnival missed their 2,500 participant target in an attempt to set a Guinness World Record for Africa's largest pet…
 - [Why data-driven logistics matters to Africa’s business growth](https://immanews.com/news/business/why-data-driven-logistics-matters-to-africas-business-growth/): Explore how data-driven logistics and connected supply chain information can enhance trade efficiency and business growth across Africa.
 - [Police launch manhunt after four patients escape from Mathari National Teaching and Referral Hospital](https://immanews.com/news/kenya/police-launch-manhunt-after-four-patients-escape-from-mathari-national/): Police investigate the escape of four patients undergoing antipsychotic treatment from Mathari National Teaching and Referral Hospital in Nairobi.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Roberto Martínez poised to take charge of Algeria national football team until 2030](https://immanews.com/news/kenya/roberto-martinez-poised-to-take-charge-of-algeria-national-football-te/): Former Belgium and Portugal manager Roberto Martínez is reportedly set to take over as Algeria's head coach on a deal running until 2030.
 - [The Art of Effortless Elegance: Building a December Holiday Wardrobe Without Overspending](https://immanews.com/news/style/effortless-elegance-december-holiday-wardrobe/): Dress elegantly this December without overspending: seven timeless pieces, outfit ideas for every festive occasion and how to shop your own wardrobe.
 - [The Holiday Learning Advantage: How Children Can Stay Academically Sharp Without Sacrificing Their Break](https://immanews.com/education/schools-and-universities/holiday-learning-advantage-children-academic-success/): Six research-backed ways to keep children learning during the school holidays, from spaced and retrieval practice to reading, projects and free resources.
-- [Ukraine Seeks International Support to Protect Civilians as Finland Hosts Civil Defence Summit](https://immanews.com/news/world/ukraine-finland-civilian-protection-summit-december-2026/): Ukraine and Finland host an international summit seeking additional investment in civilian shelters and protection infrastructure.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
