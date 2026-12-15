@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Mon, 14 Dec 2026 23:50:02 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 01:50:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Lagos pet carnival misses Guinness record mark after low turnout</title>
+    <link>https://immanews.com/news/africa/lagos-pet-carnival-misses-guinness-record-mark-after-low-turnout/</link>
+    <guid isPermaLink="true">https://immanews.com/news/africa/lagos-pet-carnival-misses-guinness-record-mark-after-low-turnout/</guid>
+    <pubDate>Tue, 15 Dec 2026 01:50:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Africa</category>
+    <description>Organisers expanded the annual gathering to include cats, birds, horses and snakes, but total attendance fell short of the 2,500 goal.</description>
+    <media:content url="https://immanews.com/images/stories/cms-62e728c0-1600.webp" medium="image">
+      <media:credit role="photographer">Antony Trivet. Wikimedia Commons, CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Why data-driven logistics matters to Africa’s business growth</title>
     <link>https://immanews.com/news/business/why-data-driven-logistics-matters-to-africas-business-growth/</link>
@@ -616,18 +629,6 @@
     <description>Liverpool secured an emphatic 4-0 victory over ten-man Manchester United on Sunday, November 22, in a difficult first match for United manager Mauricio Pochettino.</description>
     <media:content url="https://immanews.com/images/stories/football-stadium-aerial-1600.webp" medium="image">
       <media:credit role="photographer">Antonio Ochoa / Pexels</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>Medically Assisted Weight Loss: Safe Options and Medical Support Explained</title>
-    <link>https://immanews.com/news/health/medically-assisted-weight-loss-kenya/</link>
-    <guid isPermaLink="true">https://immanews.com/news/health/medically-assisted-weight-loss-kenya/</guid>
-    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Health</category>
-    <description>Managing weight safely often involves more than willpower alone. This guide outlines medically supervised programmes, prescription treatments, procedures, safety risks, and how to access care in Kenya.</description>
-    <media:content url="https://immanews.com/images/stories/doctor-patient-consultation-1600.webp" medium="image">
-      <media:credit role="photographer">Thirdman / Pexels</media:credit>
     </media:content>
   </item>
 </channel>
