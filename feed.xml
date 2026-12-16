@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Tue, 15 Dec 2026 22:45:02 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 00:45:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Government urged to partner with stakeholders in setting up community libraries</title>
+    <link>https://immanews.com/news/kenya/government-urged-to-partner-with-stakeholders-in-setting-up-community/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/government-urged-to-partner-with-stakeholders-in-setting-up-community/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:45:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>Education advocates call for strategic alliances to build reading facilities across local communities to boost literacy levels.</description>
+    <media:content url="https://immanews.com/images/stories/cms-5b524e20-1600.webp" medium="image">
+      <media:credit role="photographer">Department of Foreign Affairs and Trade. Wikimedia Commons, CC BY 2.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by/2.0">CC BY</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Kenya Hosts United Nations Internet Governance Forum in Nairobi</title>
     <link>https://immanews.com/news/kenya/kenya-hosts-united-nations-internet-governance-forum-in-nairobi/</link>
@@ -619,18 +632,6 @@
     <media:content url="https://immanews.com/images/history/before-they-became-famous/jomo-kenyatta/jomo-kenyatta-nairobi-1949.jpg" medium="image">
       <media:credit role="photographer">Gopal Singh, Star Studio / Amarjit Chandan Archive</media:credit>
       <media:license>CC BY-SA 4.0</media:license>
-    </media:content>
-  </item>
-  <item>
-    <title>Kenya&apos;s Mirriam Cherop Wins Thrilling Cross-Country Race in Spain</title>
-    <link>https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/</link>
-    <guid isPermaLink="true">https://immanews.com/news/sports/mirriam-cherop-wins-atapuerca-cross-country/</guid>
-    <pubDate>Mon, 23 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Sports</category>
-    <description>Kenyan distance runner Mirriam Cherop produced a powerful finishing sprint to win the women&apos;s race at the Cross Internacional de Atapuerca in Spain, defeating two Ethiopian challengers in a World Athletics Cross Country Tour Gold event.</description>
-    <media:content url="https://images.unsplash.com/photo-1760114852702-9c65fe257a52?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Sincerely Media / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>
