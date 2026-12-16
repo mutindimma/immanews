@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Wed, 16 Dec 2026 03:20:03 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 03:25:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Drainage Works Begin on Maputo-Dam Avenue Road in Kiamumbi</title>
+    <link>https://immanews.com/news/kenya/drainage-works-begin-on-maputo-dam-avenue-road-in-kiamumbi/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/drainage-works-begin-on-maputo-dam-avenue-road-in-kiamumbi/</guid>
+    <pubDate>Wed, 16 Dec 2026 03:25:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>Kiambu Town MP Machua Waithaka says storm water installation is underway to prepare the route for eventual asphalt laying.</description>
+    <media:content url="https://immanews.com/images/stories/cms-a77b9989-1600.webp" medium="image">
+      <media:credit role="photographer">Trevor Bake. Wikimedia Commons, CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Murang’a Recycling Initiative Turns Organic Garbage into Commercial Fertilizer</title>
     <link>https://immanews.com/news/kenya/muranga-recycling-initiative-turns-organic-garbage-into-commercial-fer/</link>
@@ -620,18 +633,6 @@
     <description>A federal jury in Brooklyn has convicted the Chinese telecoms giant on 10 of 12 counts but cleared it of racketeering, the most serious charge. Huawei says it will appeal.</description>
     <media:content url="https://images.unsplash.com/photo-1779517670485-2976bc8e81b2?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">Vong Vathanak / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>China Flies Its First Foreign Astronaut as Pakistan&apos;s Zeeshan Ali Heads to Tiangong</title>
-    <link>https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/</link>
-    <guid isPermaLink="true">https://immanews.com/news/world/china-first-foreign-astronaut-pakistan-zeeshan-ali/</guid>
-    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>International</category>
-    <description>The Shenzhou-24 spacecraft has lifted off from northwest China carrying two Chinese astronauts and Muhammad Zeeshan Ali, the first non-Chinese astronaut to visit China&apos;s space station.</description>
-    <media:content url="https://images.unsplash.com/photo-1541185934-01b600ea069c?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">SpaceX / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>
