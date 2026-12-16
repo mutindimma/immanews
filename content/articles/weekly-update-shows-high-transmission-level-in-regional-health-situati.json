@@ -1,0 +1,40 @@
+{
+  "cms": {
+    "id": "281a8cc2-3f27-4a63-b175-0e08e397bf03",
+    "revision": 1
+  },
+  "title": "Weekly update shows high transmission level in regional health situation report",
+  "slug": "weekly-update-shows-high-transmission-level-in-regional-health-situati",
+  "category": "Health",
+  "subcategory": "Health & Wellness",
+  "author": "desk",
+  "date": "2026-12-17",
+  "published": "2026-12-17T01:50:02+03:00",
+  "seoTitle": "Weekly Health Situation Report Details Disease Data",
+  "description": "Latest epidemiological situation report details case counts and death statistics for Bundibugyo virus disease up to 6 December 2026.",
+  "keywords": [
+    "disease outbreak",
+    "epidemiology",
+    "health",
+    "situation report"
+  ],
+  "summary": "Data as of 6 December 2026 details epidemiological figures for ongoing disease outbreak.",
+  "image": "/images/stories/cms-476b9ab9-1600.webp",
+  "imageAlt": "Lockridge Medical Clinic (former), October 2011",
+  "caption": "Lockridge Medical Clinic (former), October 2011",
+  "imageCredit": {
+    "creditLabel": "Photo",
+    "credit": "User:Jaydec. Openverse (wikimedia), CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=17248996",
+    "licence": "CC BY-SA",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "body": "A weekly external situation report tracking external health situations with data up to 6 December 2026 outlines ongoing developments regarding the Bundibugyo virus disease outbreak ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). \n\nDuring epidemiological week 49, covering 30 November to 6 December 2026, the report documented 474 confirmed cases alongside 302 confirmed deaths ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). This compares with figures from week 48, which recorded 480 cases and 250 deaths, representing a 1.2% decrease in cases and a 20.8% increase in deaths ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). The publication noted that the weekly death toll reached its highest level since week 33, matching the figures recorded in week 34 ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). \n\nAccording to the published figures, the national seven-day average fluctuated between 59 and 68 cases per day ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). On 5 December, a total of 90 cases were logged, marking the highest daily count since 17 November when 109 cases were documented ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). \n\nComparing epidemiological weeks 47 through 49 with the preceding three-week period of weeks 44 through 46, reported cases climbed by 2.8% while deaths rose by 12.3% ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). The publication attributes this upward movement entirely to Nord-Kivu, which outpaced Ituri in case numbers for the third consecutive week with 271 cases against 187 ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). Nord-Kivu also accounted for 60% of all fatalities reported over the last three epidemiological weeks, with intensity noted in areas such as Beni, Mutwanga, Oicha, and Musienene, alongside rising figures in Rwampara and Mangala within Ituri, while Mandima, Mambasa, Haut-Uélé, and Tshopo showed easing trends ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)). \n\nAdditionally, the proportion of fatalities occurring within the community stood at 64%, equating to 194 out of 302 deaths, following a 63% community death rate recorded in week 48 ([Source 1](https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026)).",
+  "sources": [
+    {
+      "name": "World Health Organization, Regional Office for Africa",
+      "url": "https://www.afro.who.int/countries/nigeria/publication/democratic-republic-congo-kenya-nigeria-weekly-external-situation-report-30-data-6-december-2026"
+    }
+  ],
+  "socialDescription": "New weekly health data details case numbers and community death percentages up to 6 December 2026."
+}
