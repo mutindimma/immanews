@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Wed, 16 Dec 2026 22:50:02 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 23:50:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Boxer Imane Khelif wins first bout since Paris Olympic gold</title>
+    <link>https://immanews.com/news/africa/boxer-imane-khelif-wins-first-bout-since-paris-olympic-gold/</link>
+    <guid isPermaLink="true">https://immanews.com/news/africa/boxer-imane-khelif-wins-first-bout-since-paris-olympic-gold/</guid>
+    <pubDate>Wed, 16 Dec 2026 23:50:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Africa</category>
+    <description>The 27-year-old Algerian secured a technical knockout victory in the French capital following a major gender controversy at the 2024 Games.</description>
+    <media:content url="https://immanews.com/images/stories/cms-4c29b294-1600.webp" medium="image">
+      <media:credit role="photographer">IvanchukW. Openverse (wikimedia), CC0 1.0</media:credit>
+      <media:license href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Weekly update shows high transmission level in regional health situation report</title>
     <link>https://immanews.com/news/health/weekly-update-shows-high-transmission-level-in-regional-health-situati/</link>
@@ -622,18 +635,6 @@
     <description>Wildlife officials have started an audit of the black rhinos at Ol Pejeta Conservancy in Laikipia after 17 died this year. The conservancy says none of the deaths was caused by poaching.</description>
     <media:content url="https://images.unsplash.com/photo-1790866268427-52d90d386804?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">Dmitrii Zhodzishskii / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>Ruto Adds Ksh5 Billion to Hustler Fund and Lifts Loans to Ksh150,000</title>
-    <link>https://immanews.com/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/</link>
-    <guid isPermaLink="true">https://immanews.com/news/kenya/hustler-fund-ksh5-billion-loan-limit-ksh150000/</guid>
-    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Kenya</category>
-    <description>President Ruto says the government will add a further Ksh5 billion to the Hustler Fund and move about 4.5 million regular borrowers to a loan product offering up to Ksh150,000 each.</description>
-    <media:content url="https://images.unsplash.com/photo-1637997840862-9aafaf835eed?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Kevin Menya / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>

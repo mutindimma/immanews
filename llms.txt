@@ -6,10 +6,10 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Africa](https://immanews.com/news/africa/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
-- [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [Schools & Universities](https://immanews.com/education/schools-and-universities/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Boxer Imane Khelif wins first bout since Paris Olympic gold](https://immanews.com/news/africa/boxer-imane-khelif-wins-first-bout-since-paris-olympic-gold/): Algerian boxer Imane Khelif wins her first bout since the Paris 2024 Olympics, securing a technical knockout in Paris.
 - [Weekly update shows high transmission level in regional health situation report](https://immanews.com/news/health/weekly-update-shows-high-transmission-level-in-regional-health-situati/): Latest epidemiological situation report details case counts and death statistics for Bundibugyo virus disease up to 6 December 2026.
 - [Drainage Works Begin on Maputo-Dam Avenue Road in Kiamumbi](https://immanews.com/news/kenya/drainage-works-begin-on-maputo-dam-avenue-road-in-kiamumbi/): Construction on the Maputo-Dam Avenue Road in Kiamumbi advances to drainage installations ahead of tarmacking, according to local leaders.
 - [Murang’a Recycling Initiative Turns Organic Garbage into Commercial Fertilizer](https://immanews.com/news/kenya/muranga-recycling-initiative-turns-organic-garbage-into-commercial-fer/): Discover how a waste recycling initiative at the Gikono landfill in Murang’a County converts municipal and industrial garbage into organic agricultural…
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [UN Security Council Warns Drug Trafficking Fuelling Violence and Instability Across the Continent](https://immanews.com/news/africa/un-security-council-warns-drug-trafficking-fuelling-violence-and-insta/): The UN Security Council warns that drug trafficking is funding armed groups and driving violence across Africa, transforming the continent into a major…
 - [Blind football team from the world's youngest nation sets sights on Los Angeles 2028 Paralympics](https://immanews.com/news/africa/blind-football-team-from-the-worlds-youngest-nation-sets-sights-on-los/): Read about the journey of the blind football team from a modest beginning to targeting the Los Angeles 2028 Paralympic Games.
 - [Global water and sanitation enhancements prevent millions of fatalities](https://immanews.com/news/health/global-water-and-sanitation-enhancements-prevent-millions-of-fatalitie/): A new WHO report reveals that improved water, sanitation, and hygiene services have saved 3.8 million lives globally since 2000.
-- [UN Water Conference Opens in Abu Dhabi With a Call to Turn Pledges Into Action](https://immanews.com/news/world/un-water-conference-opens-in-abu-dhabi-with-a-call-to-turn/): The 2026 UN Water Conference opened in Abu Dhabi, co-hosted by the UAE and Senegal, with a call to turn pledges on water and sanitation into action.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
