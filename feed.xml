@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Wed, 16 Dec 2026 00:45:02 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 03:20:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Murang’a Recycling Initiative Turns Organic Garbage into Commercial Fertilizer</title>
+    <link>https://immanews.com/news/kenya/muranga-recycling-initiative-turns-organic-garbage-into-commercial-fer/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/muranga-recycling-initiative-turns-organic-garbage-into-commercial-fer/</guid>
+    <pubDate>Wed, 16 Dec 2026 03:20:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>An enterprise at the Gikono landfill is processing biodegradable waste into agricultural manure, easing waste management challenges while supporting farmers.</description>
+    <media:content url="https://immanews.com/images/stories/cms-ce8f9fe2-1600.webp" medium="image">
+      <media:credit role="photographer">afromusing. Openverse (wikimedia), CC BY 2.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by/2.0/">CC BY</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Government urged to partner with stakeholders in setting up community libraries</title>
     <link>https://immanews.com/news/kenya/government-urged-to-partner-with-stakeholders-in-setting-up-community/</link>
@@ -619,19 +632,6 @@
     <description>The Shenzhou-24 spacecraft has lifted off from northwest China carrying two Chinese astronauts and Muhammad Zeeshan Ali, the first non-Chinese astronaut to visit China&apos;s space station.</description>
     <media:content url="https://images.unsplash.com/photo-1541185934-01b600ea069c?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">SpaceX / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>Before He Became Mzee: The Fascinating Life of Jomo Kenyatta Before Politics</title>
-    <link>https://immanews.com/history/before-they-became-famous/jomo-kenyatta-before-politics.html</link>
-    <guid isPermaLink="true">https://immanews.com/history/before-they-became-famous/jomo-kenyatta-before-politics.html</guid>
-    <pubDate>Tue, 24 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News Editorial Desk</dc:creator>
-    <category>Before They Became Famous</category>
-    <description>An orphan, a livestock herder, a carpenter and a water-meter reader. Discover the man before the presidency.</description>
-    <media:content url="https://immanews.com/images/history/before-they-became-famous/jomo-kenyatta/jomo-kenyatta-nairobi-1949.jpg" medium="image">
-      <media:credit role="photographer">Gopal Singh, Star Studio / Amarjit Chandan Archive</media:credit>
-      <media:license>CC BY-SA 4.0</media:license>
     </media:content>
   </item>
 </channel>
