@@ -6,8 +6,8 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
-- [Africa](https://immanews.com/news/africa/)
 - [Health & Wellness](https://immanews.com/news/health/)
+- [Africa](https://immanews.com/news/africa/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Business](https://immanews.com/news/business/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Kenya’s Pharmacy and Poisons Board hits WHO Maturity Level 3 for drugs and vaccines](https://immanews.com/news/health/kenyas-pharmacy-and-poisons-board-hits-who-maturity-level-3-for-drugs/): Kenya's Pharmacy and Poisons Board achieves WHO Maturity Level 3, marking a milestone for local pharmaceutical manufacturing and health regulation.
 - [Boxer Imane Khelif wins first bout since Paris Olympic gold](https://immanews.com/news/africa/boxer-imane-khelif-wins-first-bout-since-paris-olympic-gold/): Algerian boxer Imane Khelif wins her first bout since the Paris 2024 Olympics, securing a technical knockout in Paris.
 - [Weekly update shows high transmission level in regional health situation report](https://immanews.com/news/health/weekly-update-shows-high-transmission-level-in-regional-health-situati/): Latest epidemiological situation report details case counts and death statistics for Bundibugyo virus disease up to 6 December 2026.
 - [Drainage Works Begin on Maputo-Dam Avenue Road in Kiamumbi](https://immanews.com/news/kenya/drainage-works-begin-on-maputo-dam-avenue-road-in-kiamumbi/): Construction on the Maputo-Dam Avenue Road in Kiamumbi advances to drainage installations ahead of tarmacking, according to local leaders.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Busia Receives 3.4 Million Iron and Folic Acid Tablets to Support Pregnant Women](https://immanews.com/news/health/busia-receives-3-4-million-iron-and-folic-acid-tablets-to-support-preg/): Busia County receives 3.4 million free iron and folic acid tablets from UNICEF Kenya to support pregnant women and lower malnutrition.
 - [UN Security Council Warns Drug Trafficking Fuelling Violence and Instability Across the Continent](https://immanews.com/news/africa/un-security-council-warns-drug-trafficking-fuelling-violence-and-insta/): The UN Security Council warns that drug trafficking is funding armed groups and driving violence across Africa, transforming the continent into a major…
 - [Blind football team from the world's youngest nation sets sights on Los Angeles 2028 Paralympics](https://immanews.com/news/africa/blind-football-team-from-the-worlds-youngest-nation-sets-sights-on-los/): Read about the journey of the blind football team from a modest beginning to targeting the Los Angeles 2028 Paralympic Games.
-- [Global water and sanitation enhancements prevent millions of fatalities](https://immanews.com/news/health/global-water-and-sanitation-enhancements-prevent-millions-of-fatalitie/): A new WHO report reveals that improved water, sanitation, and hygiene services have saved 3.8 million lives globally since 2000.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)

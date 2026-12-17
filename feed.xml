@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Wed, 16 Dec 2026 23:50:02 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 23:10:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Kenya’s Pharmacy and Poisons Board hits WHO Maturity Level 3 for drugs and vaccines</title>
+    <link>https://immanews.com/news/health/kenyas-pharmacy-and-poisons-board-hits-who-maturity-level-3-for-drugs/</link>
+    <guid isPermaLink="true">https://immanews.com/news/health/kenyas-pharmacy-and-poisons-board-hits-who-maturity-level-3-for-drugs/</guid>
+    <pubDate>Thu, 17 Dec 2026 23:10:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Health</category>
+    <description>The new status marks a significant milestone for local pharmaceutical production and positions the nation as the 11th in Africa to achieve the standard.</description>
+    <media:content url="https://immanews.com/images/stories/cms-e211e20e-1600.webp" medium="image">
+      <media:credit role="photographer">hyolee2. Wikimedia Commons, CC BY-SA 3.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Boxer Imane Khelif wins first bout since Paris Olympic gold</title>
     <link>https://immanews.com/news/africa/boxer-imane-khelif-wins-first-bout-since-paris-olympic-gold/</link>
@@ -623,18 +636,6 @@
     <description>The State Department for Immigration and Citizen Services says it is investigating online reports that hackers took data from eCitizen. It has not confirmed a breach, but is urging users to switch to strong, unique passwords.</description>
     <media:content url="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
       <media:credit role="photographer">Dan Nelson / Unsplash</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>KWS Begins Rhino-by-Rhino Count at Ol Pejeta After 17 Deaths</title>
-    <link>https://immanews.com/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/</link>
-    <guid isPermaLink="true">https://immanews.com/news/kenya/kws-ol-pejeta-rhino-count-17-deaths/</guid>
-    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Kenya</category>
-    <description>Wildlife officials have started an audit of the black rhinos at Ol Pejeta Conservancy in Laikipia after 17 died this year. The conservancy says none of the deaths was caused by poaching.</description>
-    <media:content url="https://images.unsplash.com/photo-1790866268427-52d90d386804?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Dmitrii Zhodzishskii / Unsplash</media:credit>
     </media:content>
   </item>
 </channel>
