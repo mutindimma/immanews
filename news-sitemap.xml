@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-18T02:00:23.038Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-18T02:50:17.859Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/sports/nortje-and-lower-order-collapse-derail-englands-first-day-against-sout/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T05:50:02+03:00</news:publication_date>
+      <news:title>Nortje and lower-order collapse derail England&apos;s first day against South Africa</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/health/mauritius-moves-to-strengthen-emergency-readiness-with-upcoming-2027-2/</loc>
     <news:news>

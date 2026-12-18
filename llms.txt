@@ -6,6 +6,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Africa](https://immanews.com/news/africa/)
 - [Kenya](https://immanews.com/news/kenya/)
@@ -17,12 +18,12 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Nairobi](https://immanews.com/news/nairobi/)
 - [Scholarships](https://immanews.com/education/scholarships/)
 - [IMMA Living](https://immanews.com/news/living/)
-- [Sports](https://immanews.com/news/sports/)
 - [Travel](https://immanews.com/news/travel/)
 - [Kenya at Your Fingertips](https://immanews.com/resources.html): guides to Kenyan public services, health and safety, transport and education
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Nortje and lower-order collapse derail England's first day against South Africa](https://immanews.com/news/sports/nortje-and-lower-order-collapse-derail-englands-first-day-against-sout/): Anrich Nortje takes six wickets to peg back England on day one of the first Test at The Wanderers.
 - [Mauritius moves to strengthen emergency readiness with upcoming 2027–2032 health security plan](https://immanews.com/news/health/mauritius-moves-to-strengthen-emergency-readiness-with-upcoming-2027-2/): Mauritius develops its National Action Plan for Health Security 2027–2032 following a national workshop, strengthening emergency readiness.
 - [Nigeria hit by nationwide blackouts following double grid collapse](https://immanews.com/news/africa/nigeria-hit-by-nationwide-blackouts-following-double-grid-collapse/): Nigeria suffers nationwide blackouts after its national power grid collapses twice in less than 24 hours, leaving millions without electricity.
 - [Kenya’s Pharmacy and Poisons Board hits WHO Maturity Level 3 for drugs and vaccines](https://immanews.com/news/health/kenyas-pharmacy-and-poisons-board-hits-who-maturity-level-3-for-drugs/): Kenya's Pharmacy and Poisons Board achieves WHO Maturity Level 3, marking a milestone for local pharmaceutical manufacturing and health regulation.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Massive explosions at Serbian explosives factory kill 11 and injure over 1,700](https://immanews.com/news/world/massive-explosions-at-serbian-explosives-factory-kill-11-and-injure-ov/): Explosions at the Prva Iskra factory in Barič, Serbia, have left 11 dead and over 1,700 injured, prompting a state of emergency.
 - [Raila Odinga International Stadium Reaches 95pc Completion Ahead of AFCON Preparations](https://immanews.com/news/kenya/raila-odinga-international-stadium-reaches-95pc-completion-ahead-of-af/): Discover the latest updates on the Raila Odinga International Stadium – Talanta as it nears completion for AFCON 2027 and prepares to test systems with…
 - [Egerton University plans to modernize and reopen main campus abattoir](https://immanews.com/news/kenya/egerton-university-plans-to-modernize-and-reopen-main-campus-abattoir/): Egerton University plans to modernize its Njoro campus abattoir into a mechanized meat processing and veterinary training facility.
-- [Busia Receives 3.4 Million Iron and Folic Acid Tablets to Support Pregnant Women](https://immanews.com/news/health/busia-receives-3-4-million-iron-and-folic-acid-tablets-to-support-preg/): Busia County receives 3.4 million free iron and folic acid tablets from UNICEF Kenya to support pregnant women and lower malnutrition.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
