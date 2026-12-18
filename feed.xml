@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Fri, 18 Dec 2026 00:35:02 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 02:00:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Mauritius moves to strengthen emergency readiness with upcoming 2027–2032 health security plan</title>
+    <link>https://immanews.com/news/health/mauritius-moves-to-strengthen-emergency-readiness-with-upcoming-2027-2/</link>
+    <guid isPermaLink="true">https://immanews.com/news/health/mauritius-moves-to-strengthen-emergency-readiness-with-upcoming-2027-2/</guid>
+    <pubDate>Fri, 18 Dec 2026 02:00:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Health</category>
+    <description>The island nation builds on its 2025 Joint External Evaluation findings to map out strategic interventions for public health resilience.</description>
+    <media:content url="https://immanews.com/images/stories/cms-9c6824ef-1600.webp" medium="image">
+      <media:credit role="photographer">Jefunky. Wikimedia Commons, CC0</media:credit>
+      <media:license href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Nigeria hit by nationwide blackouts following double grid collapse</title>
     <link>https://immanews.com/news/africa/nigeria-hit-by-nationwide-blackouts-following-double-grid-collapse/</link>
@@ -629,15 +642,6 @@
       <media:credit role="photographer">Jarosław Ceborski</media:credit>
       <media:license href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</media:license>
     </media:content>
-  </item>
-  <item>
-    <title>Today in History: November 28 — The Day a New African Nation Was Born</title>
-    <link>https://immanews.com/history/today-in-history/today-in-history-november-28-2026/</link>
-    <guid isPermaLink="true">https://immanews.com/history/today-in-history/today-in-history-november-28-2026/</guid>
-    <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News Editorial Desk</dc:creator>
-    <category>Today in History</category>
-    <description>From Mauritania&apos;s independence to a remarkable chapter in the history of aviation, November 28 reminds us how the decisions and discoveries of previous generations continue to shape our world.</description>
   </item>
 </channel>
 </rss>
