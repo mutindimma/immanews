@@ -6,10 +6,10 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Kenya](https://immanews.com/news/kenya/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [Africa](https://immanews.com/news/africa/)
-- [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Business](https://immanews.com/news/business/)
 - [IMMA Style](https://immanews.com/news/style/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Government Sensitizes Counties on Public Investment Management Framework](https://immanews.com/news/kenya/government-sensitizes-counties-on-public-investment-management-framewo/): National government trains county officials in Machakos on the Public Investment Management framework to curb stalled projects.
 - [Nortje and lower-order collapse derail England's first day against South Africa](https://immanews.com/news/sports/nortje-and-lower-order-collapse-derail-englands-first-day-against-sout/): Anrich Nortje takes six wickets to peg back England on day one of the first Test at The Wanderers.
 - [Mauritius moves to strengthen emergency readiness with upcoming 2027–2032 health security plan](https://immanews.com/news/health/mauritius-moves-to-strengthen-emergency-readiness-with-upcoming-2027-2/): Mauritius develops its National Action Plan for Health Security 2027–2032 following a national workshop, strengthening emergency readiness.
 - [Nigeria hit by nationwide blackouts following double grid collapse](https://immanews.com/news/africa/nigeria-hit-by-nationwide-blackouts-following-double-grid-collapse/): Nigeria suffers nationwide blackouts after its national power grid collapses twice in less than 24 hours, leaving millions without electricity.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Top university graduate faces brutal job market in China amid economic slowdown](https://immanews.com/news/world/top-university-graduate-faces-brutal-job-market-in-china-amid-economic/): BBC report explores the challenges faced by young graduates in China as youth unemployment rates reach significant levels.
 - [Massive explosions at Serbian explosives factory kill 11 and injure over 1,700](https://immanews.com/news/world/massive-explosions-at-serbian-explosives-factory-kill-11-and-injure-ov/): Explosions at the Prva Iskra factory in Barič, Serbia, have left 11 dead and over 1,700 injured, prompting a state of emergency.
 - [Raila Odinga International Stadium Reaches 95pc Completion Ahead of AFCON Preparations](https://immanews.com/news/kenya/raila-odinga-international-stadium-reaches-95pc-completion-ahead-of-af/): Discover the latest updates on the Raila Odinga International Stadium – Talanta as it nears completion for AFCON 2027 and prepares to test systems with…
-- [Egerton University plans to modernize and reopen main campus abattoir](https://immanews.com/news/kenya/egerton-university-plans-to-modernize-and-reopen-main-campus-abattoir/): Egerton University plans to modernize its Njoro campus abattoir into a mechanized meat processing and veterinary training facility.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)

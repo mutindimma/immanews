@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Fri, 18 Dec 2026 02:50:02 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 23:00:04 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Government Sensitizes Counties on Public Investment Management Framework</title>
+    <link>https://immanews.com/news/kenya/government-sensitizes-counties-on-public-investment-management-framewo/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/government-sensitizes-counties-on-public-investment-management-framewo/</guid>
+    <pubDate>Fri, 18 Dec 2026 23:00:04 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>National government initiatives target stalled county projects and cost overruns through improved screening systems.</description>
+    <media:content url="https://immanews.com/images/stories/cms-626b2906-1600.webp" medium="image">
+      <media:credit role="photographer">Daniel Case. Wikimedia Commons, CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Nortje and lower-order collapse derail England&apos;s first day against South Africa</title>
     <link>https://immanews.com/news/sports/nortje-and-lower-order-collapse-derail-englands-first-day-against-sout/</link>
@@ -629,19 +642,6 @@
     <dc:creator>IMMA Style Editorial Desk</dc:creator>
     <category>IMMA Style</category>
     <description>Forget conspicuous logos and extravagant shopping trips. The most compelling wardrobes are built on beautiful proportions, thoughtful details and the confidence to develop a style of one&apos;s own.</description>
-  </item>
-  <item>
-    <title>The Christmas We Can Afford: Finding Joy in Kenya&apos;s Season of Rising Prices</title>
-    <link>https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/</link>
-    <guid isPermaLink="true">https://immanews.com/news/living/christmas-kenya-2026-celebrating-on-a-budget/</guid>
-    <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA Living Editorial Desk</dc:creator>
-    <category>IMMA Living</category>
-    <description>With food and transport costs climbing as December approaches, Kenyan families face a difficult question: how do we preserve the magic of Christmas without sacrificing our financial peace in January?</description>
-    <media:content url="https://immanews.com/images/stories/christmas-tabletop-1600.webp" medium="image">
-      <media:credit role="photographer">Mira Bozhko</media:credit>
-      <media:license href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</media:license>
-    </media:content>
   </item>
 </channel>
 </rss>
