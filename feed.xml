@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Thu, 17 Dec 2026 23:10:03 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 00:35:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Nigeria hit by nationwide blackouts following double grid collapse</title>
+    <link>https://immanews.com/news/africa/nigeria-hit-by-nationwide-blackouts-following-double-grid-collapse/</link>
+    <guid isPermaLink="true">https://immanews.com/news/africa/nigeria-hit-by-nationwide-blackouts-following-double-grid-collapse/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:35:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Africa</category>
+    <description>Millions face power cuts after the national grid fails twice in less than 24 hours, compounding long-standing supply challenges.</description>
+    <media:content url="https://immanews.com/images/stories/cms-7d290912-1600.webp" medium="image">
+      <media:credit role="photographer">M Tracy Hunter. Openverse (wikimedia), CC BY-SA 3.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Kenya’s Pharmacy and Poisons Board hits WHO Maturity Level 3 for drugs and vaccines</title>
     <link>https://immanews.com/news/health/kenyas-pharmacy-and-poisons-board-hits-who-maturity-level-3-for-drugs/</link>
@@ -625,18 +638,6 @@
     <dc:creator>IMMA News Editorial Desk</dc:creator>
     <category>Today in History</category>
     <description>From Mauritania&apos;s independence to a remarkable chapter in the history of aviation, November 28 reminds us how the decisions and discoveries of previous generations continue to shape our world.</description>
-  </item>
-  <item>
-    <title>eCitizen Users Told to Change Passwords as Government Probes Hacking Claim</title>
-    <link>https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/</link>
-    <guid isPermaLink="true">https://immanews.com/news/kenya/ecitizen-hacking-claim-change-passwords/</guid>
-    <pubDate>Wed, 25 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News</dc:creator>
-    <category>Kenya</category>
-    <description>The State Department for Immigration and Citizen Services says it is investigating online reports that hackers took data from eCitizen. It has not confirmed a breach, but is urging users to switch to strong, unique passwords.</description>
-    <media:content url="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?auto=format&amp;fit=crop&amp;w=undefined&amp;q=75" medium="image">
-      <media:credit role="photographer">Dan Nelson / Unsplash</media:credit>
-    </media:content>
   </item>
 </channel>
 </rss>

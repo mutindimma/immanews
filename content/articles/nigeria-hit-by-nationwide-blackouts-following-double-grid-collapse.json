@@ -1,0 +1,45 @@
+{
+  "cms": {
+    "id": "9c0790d1-258e-4473-9a78-6e235416ee43",
+    "revision": 1
+  },
+  "title": "Nigeria hit by nationwide blackouts following double grid collapse",
+  "slug": "nigeria-hit-by-nationwide-blackouts-following-double-grid-collapse",
+  "category": "Africa",
+  "subcategory": "Energy",
+  "author": "desk",
+  "date": "2026-12-18",
+  "published": "2026-12-18T03:35:02+03:00",
+  "seoTitle": "Nigeria Grid Collapse Causes Nationwide Blackout",
+  "description": "Nigeria suffers nationwide blackouts after its national power grid collapses twice in less than 24 hours, leaving millions without electricity.",
+  "keywords": [
+    "Africa",
+    "blackout",
+    "energy",
+    "Nigeria",
+    "power grid"
+  ],
+  "summary": "Millions face power cuts after the national grid fails twice in less than 24 hours, compounding long-standing supply challenges.",
+  "image": "/images/stories/cms-7d290912-1600.webp",
+  "imageAlt": "File:2014 Poverty rate chart Chad Haiti Nigeria Bangladesh Kenya Indonesia India China Brazil based on World Bank new 2011 PPP benchmarks.png",
+  "caption": "File:2014 Poverty rate chart Chad Haiti Nigeria Bangladesh Kenya Indonesia India China Brazil based on World Bank new 2011 PPP benchmarks.png",
+  "imageCredit": {
+    "creditLabel": "Photo",
+    "credit": "M Tracy Hunter. Openverse (wikimedia), CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=33396671",
+    "licence": "CC BY-SA",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "body": "Nigeria has been struck by nationwide blackouts after its national electricity grid collapsed twice in less than 24 hours, as reported by the BBC and Al Jazeera.\n\nAccording to the Nigerian Independent System Operator (Niso), the initial outage began at 13:05 local time on Wednesday. The disruption was triggered when four transmission lines tripped simultaneously, removing more than 838MW of electricity generation and impacting the country's population of over 240 million people. Preliminary reports noted that two national transmission lines had tripped to remove 408.9MW from the Delta power complex, while a simultaneous failure affected two other major lines connected to the Okpai power plant.\n\nDespite efforts to stabilise the system, Niso reported a second collapse on Thursday, leading to widespread electricity disruptions nationwide. Niso stated that supplies had since been restored to parts of Abuja, Lagos and other cities, and added that an investigation is under way, noting that external interference or sabotage could not be ruled out.\n\n## Structural Weaknesses and Sector Challenges\n\nPower engineering consultant Idowu Oyebanjo told Nigerian broadcaster News Central TV, as reported by Al Jazeera, that the incident reflects the country's weak electricity infrastructure. \"A properly protected power system will never experience such a widespread failure from a similar incident,\" Oyebanjo said, warning that financial injections alone cannot fix the sector without structural improvements.\n\n\"If you inject money into a leaking basket, nothing will happen,\" Oyebanjo added.\n\nData from the Nigerian Electricity Regulatory Commission (Nerc) and previous reports show that the country's electricity sector struggles with ageing infrastructure, inadequate maintenance, gas supply constraints and funding challenges. Although Nigeria recorded an installed generation capacity of 13,625MW at the end of 2024, it averaged just 4,223MW during the year. Al Jazeera noted that installed capacity is about 13,000MW with actual delivery hovering around 5,000MW due to network constraints.\n\nThis week's incidents follow previous grid failures, including two major collapses within four days in January 2026.\n\n## Impact on Citizens and Businesses\n\nThe recurring outages have forced households and businesses to rely heavily on costly alternatives such as petrol and diesel generators, or solar power systems. Ikechukwu Anumudu, a solar installation expert in Lagos, told the BBC that demand for solar power systems has doubled over the past year as customers seek relief from an unreliable grid.\n\nSmall business owners, healthcare workers and residents have all felt the strain. Chinazo Okafor, who runs a yoghurt and parfait business in Enugu, explained that frequent power cuts and expensive fuel complicate operations, particularly with the festive season approaching. Meanwhile, a young doctor in Lagos and various health workers noted that unreliable power severely affects essential services, leaving many primary health centres without constant electricity.",
+  "sources": [
+    {
+      "name": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/17/nigeria-suffers-nationwide-blackout-after-grid-collapses-twice-in-24-hours?traffic_source=rss"
+    }
+  ],
+  "socialDescription": "Millions of Nigerians left without power after consecutive national grid collapses over 24 hours."
+}
