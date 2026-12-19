@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Sat, 19 Dec 2026 03:45:02 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 09:30:06 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Eight fatalities recorded as severe downpours submerge parts of Tanzania</title>
+    <link>https://immanews.com/news/africa/eight-fatalities-recorded-as-severe-downpours-submerge-parts-of-tanzan/</link>
+    <guid isPermaLink="true">https://immanews.com/news/africa/eight-fatalities-recorded-as-severe-downpours-submerge-parts-of-tanzan/</guid>
+    <pubDate>Sat, 19 Dec 2026 09:30:06 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Africa</category>
+    <description>Authorities confirm casualties and disruptions following extensive flooding in the capital and surrounding districts.</description>
+    <media:content url="https://immanews.com/images/stories/cms-68988b90-1600.webp" medium="image">
+      <media:credit role="photographer">Muddyb Blast Producer at Swahili Wikipedia. Wikimedia Commons, CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Naivasha Special Economic Zone attracts 24 investors</title>
     <link>https://immanews.com/news/business/naivasha-special-economic-zone-attracts-24-investors/</link>
@@ -641,15 +654,6 @@
     <dc:creator>IMMA News Editorial Desk</dc:creator>
     <category>Today in History</category>
     <description>Thirty-eight years after the first World AIDS Day, Kenya&apos;s experience illustrates how a medical emergency became a long-term struggle for treatment, dignity and equitable access to healthcare.</description>
-  </item>
-  <item>
-    <title>Today in History: The Day Barbados Chose a President Over a Crown</title>
-    <link>https://immanews.com/history/today-in-history/today-in-history-november-30-2026/</link>
-    <guid isPermaLink="true">https://immanews.com/history/today-in-history/today-in-history-november-30-2026/</guid>
-    <pubDate>Mon, 30 Nov 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News Editorial Desk</dc:creator>
-    <category>Today in History</category>
-    <description>Sixty years after independence and five years after becoming a republic, Barbados offers a Caribbean perspective on the constitutional choices that followed the end of empire.</description>
   </item>
 </channel>
 </rss>

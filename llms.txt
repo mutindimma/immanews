@@ -6,11 +6,11 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
-- [Africa](https://immanews.com/news/africa/)
 - [World](https://immanews.com/news/world/)
 - [IMMA Style](https://immanews.com/news/style/)
 - [Schools & Universities](https://immanews.com/education/schools-and-universities/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Eight fatalities recorded as severe downpours submerge parts of Tanzania](https://immanews.com/news/africa/eight-fatalities-recorded-as-severe-downpours-submerge-parts-of-tanzan/): Eight people die in Tanzania following severe floods and heavy downpours that disrupt transport and business in Dar es Salaam and Coast Region.
 - [Naivasha Special Economic Zone attracts 24 investors](https://immanews.com/news/business/naivasha-special-economic-zone-attracts-24-investors/): The Naivasha Special Economic Zone in Maai Mahiu has attracted 24 investors over two years, with infrastructure development and construction ongoing.
 - [Nakuru County rolls out integrated specimen referral system to boost healthcare diagnostics](https://immanews.com/news/kenya/nakuru-county-rolls-out-integrated-specimen-referral-system-to-boost-h/): Nakuru County strengthens healthcare diagnostics through an Integrated Specimen Referral System linking primary facilities to laboratories.
 - [IPOA opens new regional office in Lodwar to ease access to police oversight](https://immanews.com/news/kenya/ipoa-opens-new-regional-office-in-lodwar-to-ease-access-to-police-over/): The Independent Policing Oversight Authority has launched a new regional office in Lodwar, Turkana County, to make police complaint mechanisms more…
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Why data-driven logistics matters to Africa’s business growth](https://immanews.com/news/business/why-data-driven-logistics-matters-to-africas-business-growth/): Explore how data-driven logistics and connected supply chain information can enhance trade efficiency and business growth across Africa.
 - [Police launch manhunt after four patients escape from Mathari National Teaching and Referral Hospital](https://immanews.com/news/kenya/police-launch-manhunt-after-four-patients-escape-from-mathari-national/): Police investigate the escape of four patients undergoing antipsychotic treatment from Mathari National Teaching and Referral Hospital in Nairobi.
 - [Marsabit Highlights Development Gains and Relief Distribution as Infrastructure Projects Progress](https://immanews.com/news/kenya/marsabit-highlights-development-gains-and-relief-distribution-as-infra/): Marsabit County details infrastructure and development milestones during Jamhuri Day celebrations in North Horr.
-- [Serbia Explosion Survivors Describe Waking to Screams and Blasts](https://immanews.com/news/world/serbia-explosion-survivors-describe-waking-to-screams-and-blasts/): Explosions at an explosives factory in Barič, Serbia, leave 11 dead and over 1,700 injured as residents recount the horror.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
