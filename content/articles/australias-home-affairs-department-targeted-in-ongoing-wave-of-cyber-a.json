@@ -1,0 +1,45 @@
+{
+  "cms": {
+    "id": "b2dc27d5-97c6-447f-b03d-f9f034860f98",
+    "revision": 1
+  },
+  "title": "Australia's Home Affairs Department targeted in ongoing wave of cyber-attacks",
+  "slug": "australias-home-affairs-department-targeted-in-ongoing-wave-of-cyber-a",
+  "category": "International",
+  "subcategory": "Cybersecurity",
+  "author": "desk",
+  "date": "2026-12-21",
+  "published": "2026-12-21T06:55:03+03:00",
+  "seoTitle": "Australia Home Affairs Department Hit in Cyber-Attack Wave",
+  "description": "Australia's Department of Home Affairs takes online portals offline following a cyber-incident amid a widespread wave of attacks on Australian…",
+  "keywords": [
+    "Australia",
+    "Cybersecurity",
+    "Home Affairs",
+    "International News",
+    "Tony Burke"
+  ],
+  "summary": "Online forms and portals taken offline as precaution following incidents affecting organisations nationwide.",
+  "image": "/images/stories/cms-f1f6bc69-1600.webp",
+  "imageAlt": "United Nations Flags - cropped",
+  "caption": "United Nations Flags - cropped",
+  "imageCredit": {
+    "creditLabel": "Photo",
+    "credit": "Tom Page. Openverse (wikimedia), CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25912446",
+    "licence": "CC BY-SA",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "body": "Australia's Department of Home Affairs announced it is responding to a cyber-incident impacting a limited number of non-core online services, according to reports by the [BBC](https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss) and [Al Jazeera](https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss).\n\nThe department, which holds responsibility for national cybersecurity policy alongside immigration and border security, stated that it took certain online forms and portals offline as a precautionary measure while investigations proceed. Alternative arrangements have been established where feasible to maintain access to affected services.\n\n## Wider Wave of Incidents\n\nThe breach at Home Affairs follows a string of security incidents across Australia. According to [Al Jazeera](https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss), more than 90 organisations have encountered cyber-incidents during the month of December, based on data compiled by cybersecurity firm IronSights. \n\nMajor entities affected include retailers such as Woolworths, Kmart, Coles, and Aldi, alongside Australia Post, National Australia Bank (NAB), Monash IVF, and Bunnings. Government bodies have also been impacted, including the federal Attorney-General's Department, the Queensland state Department of Justice, and New South Wales Corrective Services.\n\n## Artificial Intelligence and Official Response\n\nHome Affairs and Cyber Security Minister Tony Burke noted that businesses and governments are confronting cyber-attacks at an unprecedented rate, linking artificial intelligence tools to recent hacks and stating that criminal gangs are supercharging cyber-crime globally. \n\nPrime Minister Anthony Albanese previously reassured the public regarding national cyber preparedness, stating that Australia maintains the necessary experts, infrastructure, and systems.\n\nMeanwhile, retail disruptions have affected supply chains ahead of the festive period. Woolworths indicated its online services would remain down until the new year, prompting Minister Burke to advise consumers to purchase only what they require to mitigate potential shortages.",
+  "sources": [
+    {
+      "name": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss"
+    }
+  ],
+  "socialDescription": "Australia's Home Affairs Department takes services offline following a cyber-incident amid a wave of recent attacks."
+}
