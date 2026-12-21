@@ -6,10 +6,10 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
-- [Kenya](https://immanews.com/news/kenya/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [IMMA Style](https://immanews.com/news/style/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [New canoe rowing event added to Baringo water sports](https://immanews.com/news/kenya/new-canoe-rowing-event-added-to-baringo-water-sports/): Lake Baringo water sports festival introduces canoe rowing alongside traditional Kaldich rafting and motorboat races, drawing crowds ahead of the Kimalel…
 - [Hiking boom draws more Kenyans to mountains despite safety concerns](https://immanews.com/news/world/hiking-boom-draws-more-kenyans-to-mountains-despite-safety-concerns/): An increase in hiking popularity across Kenya brings new challenges regarding trail safety, environmental impact, and mountain rescue operations.
 - [Eight fatalities recorded as severe downpours submerge parts of Tanzania](https://immanews.com/news/africa/eight-fatalities-recorded-as-severe-downpours-submerge-parts-of-tanzan/): Eight people die in Tanzania following severe floods and heavy downpours that disrupt transport and business in Dar es Salaam and Coast Region.
 - [Naivasha Special Economic Zone attracts 24 investors](https://immanews.com/news/business/naivasha-special-economic-zone-attracts-24-investors/): The Naivasha Special Economic Zone in Maai Mahiu has attracted 24 investors over two years, with infrastructure development and construction ongoing.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [European Central Bank unveils first major overhaul of euro notes featuring nature theme](https://immanews.com/news/world/european-central-bank-unveils-first-major-overhaul-of-euro-notes-featu/): The ECB has announced a major redesign of euro banknotes featuring rivers and birds, following an online public consultation.
 - [Lagos pet carnival misses Guinness record mark after low turnout](https://immanews.com/news/africa/lagos-pet-carnival-misses-guinness-record-mark-after-low-turnout/): Organisers of the annual Lagos pet carnival missed their 2,500 participant target in an attempt to set a Guinness World Record for Africa's largest pet…
 - [Why data-driven logistics matters to Africa’s business growth](https://immanews.com/news/business/why-data-driven-logistics-matters-to-africas-business-growth/): Explore how data-driven logistics and connected supply chain information can enhance trade efficiency and business growth across Africa.
-- [Police launch manhunt after four patients escape from Mathari National Teaching and Referral Hospital](https://immanews.com/news/kenya/police-launch-manhunt-after-four-patients-escape-from-mathari-national/): Police investigate the escape of four patients undergoing antipsychotic treatment from Mathari National Teaching and Referral Hospital in Nairobi.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
