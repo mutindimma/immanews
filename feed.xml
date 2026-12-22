@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Mon, 21 Dec 2026 03:55:03 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 01:55:02 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Regional validation meeting held in Nairobi discusses strategy for agricultural research</title>
+    <link>https://immanews.com/news/kenya/regional-validation-meeting-held-in-nairobi-discusses-strategy-for-agr/</link>
+    <guid isPermaLink="true">https://immanews.com/news/kenya/regional-validation-meeting-held-in-nairobi-discusses-strategy-for-agr/</guid>
+    <pubDate>Tue, 22 Dec 2026 01:55:02 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Kenya</category>
+    <description>ASARECA executive director calls for stronger institutions and better resource sharing across member states.</description>
+    <media:content url="https://immanews.com/images/stories/cms-85032218-1600.webp" medium="image">
+      <media:credit role="photographer">Kate Holt/AusAID. Openverse (wikimedia), CC BY 2.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by/2.0/">CC BY</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Australia&apos;s Home Affairs Department targeted in ongoing wave of cyber-attacks</title>
     <link>https://immanews.com/news/world/australias-home-affairs-department-targeted-in-ongoing-wave-of-cyber-a/</link>
@@ -644,19 +657,6 @@
     <media:content url="https://immanews.com/images/stories/legends-buffett-1600.webp" medium="image">
       <media:credit role="photographer">IMMA News; photograph: US International Trade Administration</media:credit>
       <media:license>Public domain</media:license>
-    </media:content>
-  </item>
-  <item>
-    <title>Sir Michael Caine: From Working-Class London to Hollywood Immortality</title>
-    <link>https://immanews.com/news/world/michael-caine-dies-working-class-london-to-hollywood/</link>
-    <guid isPermaLink="true">https://immanews.com/news/world/michael-caine-dies-working-class-london-to-hollywood/</guid>
-    <pubDate>Wed, 02 Dec 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News World &amp; Culture Desk</dc:creator>
-    <category>International</category>
-    <description>The two-time Academy Award winner transformed his distinctive South London identity into one of cinema&apos;s most recognisable screen presences, captivating audiences across generations.</description>
-    <media:content url="https://immanews.com/images/stories/legends-caine-1600.webp" medium="image">
-      <media:credit role="photographer">IMMA News; photograph: Manfred Werner (Tsui). The cover is shared under the same licence</media:credit>
-      <media:license href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</media:license>
     </media:content>
   </item>
 </channel>

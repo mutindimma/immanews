@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-21T22:24:48.997Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-22T01:55:23.733Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/kenya/regional-validation-meeting-held-in-nairobi-discusses-strategy-for-agr/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T04:55:02+03:00</news:publication_date>
+      <news:title>Regional validation meeting held in Nairobi discusses strategy for agricultural research</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/world/australias-home-affairs-department-targeted-in-ongoing-wave-of-cyber-a/</loc>
     <news:news>

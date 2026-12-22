@@ -6,8 +6,8 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
-- [World](https://immanews.com/news/world/)
 - [Kenya](https://immanews.com/news/kenya/)
+- [World](https://immanews.com/news/world/)
 - [Africa](https://immanews.com/news/africa/)
 - [Business](https://immanews.com/news/business/)
 - [Sports](https://immanews.com/news/sports/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [Regional validation meeting held in Nairobi discusses strategy for agricultural research](https://immanews.com/news/kenya/regional-validation-meeting-held-in-nairobi-discusses-strategy-for-agr/): ASARECA holds a regional validation meeting in Nairobi to discuss a Ksh1.7 trillion strategy for agricultural research, extension and education.
 - [Australia's Home Affairs Department targeted in ongoing wave of cyber-attacks](https://immanews.com/news/world/australias-home-affairs-department-targeted-in-ongoing-wave-of-cyber-a/): Australia's Department of Home Affairs takes online portals offline following a cyber-incident amid a widespread wave of attacks on Australian…
 - [New canoe rowing event added to Baringo water sports](https://immanews.com/news/kenya/new-canoe-rowing-event-added-to-baringo-water-sports/): Lake Baringo water sports festival introduces canoe rowing alongside traditional Kaldich rafting and motorboat races, drawing crowds ahead of the Kimalel…
 - [Hiking boom draws more Kenyans to mountains despite safety concerns](https://immanews.com/news/world/hiking-boom-draws-more-kenyans-to-mountains-despite-safety-concerns/): An increase in hiking popularity across Kenya brings new challenges regarding trail safety, environmental impact, and mountain rescue operations.
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Government urged to partner with stakeholders in setting up community libraries](https://immanews.com/news/kenya/government-urged-to-partner-with-stakeholders-in-setting-up-community/): Education stakeholders call on the government to partner with organisations to set up community libraries across Kenya to improve literacy.
 - [Kenya Hosts United Nations Internet Governance Forum in Nairobi](https://immanews.com/news/kenya/kenya-hosts-united-nations-internet-governance-forum-in-nairobi/): Kenya hosts the 21st annual United Nations Internet Governance Forum at KICC in Nairobi, bringing together thousands of delegates.
 - [European Central Bank unveils first major overhaul of euro notes featuring nature theme](https://immanews.com/news/world/european-central-bank-unveils-first-major-overhaul-of-euro-notes-featu/): The ECB has announced a major redesign of euro banknotes featuring rivers and birds, following an online public consultation.
-- [Lagos pet carnival misses Guinness record mark after low turnout](https://immanews.com/news/africa/lagos-pet-carnival-misses-guinness-record-mark-after-low-turnout/): Organisers of the annual Lagos pet carnival missed their 2,500 participant target in an attempt to set a Guinness World Record for Africa's largest pet…
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)
