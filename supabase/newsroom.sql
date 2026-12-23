@@ -71,6 +71,9 @@ create table if not exists public.newsroom_jobs (
 create unique index if not exists newsroom_jobs_cluster on public.newsroom_jobs (cluster_id) where cluster_id is not null;
 create index if not exists newsroom_jobs_due on public.newsroom_jobs (stage, next_run_at);
 create index if not exists newsroom_jobs_created on public.newsroom_jobs (created_at desc);
+-- Which newsroom job a photograph was chosen for: a job can only ever attach its own photograph
+alter table public.cms_media add column if not exists newsroom_job uuid references public.newsroom_jobs(id) on delete set null;
+create index if not exists cms_media_newsroom_job on public.cms_media (newsroom_job) where newsroom_job is not null;
 
 create table if not exists public.newsroom_events (
   id      bigserial primary key,
@@ -217,8 +220,20 @@ revoke execute on function public.newsroom_context(uuid) from public, anon, auth
 -- Move a job on (or back): stage, merged fields, an audit event, and release of the lease
 create or replace function public.newsroom_advance(p_job uuid, p_stage text, p_patch jsonb, p_outcome text, p_detail jsonb default '{}', p_delay_min int default 0)
 returns public.newsroom_jobs language plpgsql security definer set search_path = public as $$
-declare j public.newsroom_jobs; p jsonb := coalesce(p_patch, '{}');
+declare j public.newsroom_jobs; p jsonb := coalesce(p_patch, '{}'); cur text;
 begin
+  -- a worker reports the stage it started from; if another worker has moved the job on since, its result is stale
+  select stage into cur from public.newsroom_jobs where id = p_job for update;
+  if not found then raise exception 'Unknown newsroom job.' using errcode = 'P0002'; end if;
+  if coalesce(p_detail, '{}') ? 'from' and cur is distinct from p_detail ->> 'from' then
+    raise exception 'STALE: the job is now at stage %', cur using errcode = '40001';
+  end if;
+  if p ? 'image' and jsonb_typeof(p -> 'image') = 'object' and (p -> 'image') ? 'media_id' then
+    if (p -> 'image' ->> 'job') is distinct from p_job::text
+       or not exists (select 1 from public.cms_media where id = (p -> 'image' ->> 'media_id')::uuid and newsroom_job = p_job and deleted_at is null) then
+      raise exception 'That photograph was not chosen for this story.' using errcode = '42501';
+    end if;
+  end if;
   update public.newsroom_jobs set
     stage = coalesce(p_stage, stage),
     evidence = coalesce(p -> 'evidence', evidence), draft = case when p ? 'draft' then p -> 'draft' else draft end,
@@ -276,6 +291,13 @@ returns public.cms_articles language plpgsql security definer set search_path = 
 declare j public.newsroom_jobs; a public.cms_articles; f jsonb := p_fields; v_slug text := lower(trim(p_fields ->> 'slug')); k int := 1; base text;
 begin
   select * into j from public.newsroom_jobs where id = p_job for update;
+  if not found then raise exception 'Unknown newsroom job.' using errcode = 'P0002'; end if;
+  if (f ->> 'featured_media') is not null and (
+       (f ->> 'featured_media') is distinct from (j.image ->> 'media_id')
+       or exists (select 1 from public.cms_media where id = (f ->> 'featured_media')::uuid and newsroom_job is distinct from p_job and newsroom_job is not null)
+       or not exists (select 1 from public.cms_media where id = (f ->> 'featured_media')::uuid and deleted_at is null)) then
+    raise exception 'The featured photograph does not belong to this story.' using errcode = '42501';
+  end if;
   if v_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$' or char_length(v_slug) not between 3 and 80 then raise exception 'Bad web address.' using errcode = '22023'; end if;
   if j.article_id is not null then
     select * into a from public.cms_articles where id = j.article_id for update;
@@ -312,12 +334,12 @@ returns public.cms_media language plpgsql security definer set search_path = pub
 declare m public.cms_media;
 begin
   insert into public.cms_media (path, file_name, mime, size_bytes, width, height, title, alt, caption, photographer, copyright_holder, source_url,
-                                licence_type, licence_url, attribution, commercial_use, modification, verified_on, notes)
+                                licence_type, licence_url, attribution, commercial_use, modification, verified_on, notes, newsroom_job)
   values (p_row ->> 'path', p_row ->> 'file_name', p_row ->> 'mime', (p_row ->> 'size_bytes')::int, (p_row ->> 'width')::int, (p_row ->> 'height')::int,
           coalesce(p_row ->> 'title', ''), coalesce(p_row ->> 'alt', ''), coalesce(p_row ->> 'caption', ''), coalesce(p_row ->> 'photographer', ''),
           coalesce(p_row ->> 'copyright_holder', ''), coalesce(p_row ->> 'source_url', ''), p_row ->> 'licence_type', coalesce(p_row ->> 'licence_url', ''),
           coalesce(p_row ->> 'attribution', ''), coalesce(p_row ->> 'commercial_use', 'unknown'), coalesce(p_row ->> 'modification', ''),
-          (p_row ->> 'verified_on')::date, coalesce(p_row ->> 'notes', ''))
+          (p_row ->> 'verified_on')::date, coalesce(p_row ->> 'notes', ''), (p_row ->> 'newsroom_job')::uuid)
   returning * into m;
   return m;
 end $$;

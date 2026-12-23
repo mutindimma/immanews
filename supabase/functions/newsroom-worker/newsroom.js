@@ -6,6 +6,7 @@
 import { fetchSource, callGemini, checkOutput, slugify, SYSTEM, tokensOf } from "./writer.js";
 import { validateDraft, tidySeo } from "./validate.js";
 import { PILLARS } from "./taxonomy.js";
+import { pageImages, sourceCandidates, imageSize, subjectOf, photoQueries, pickBest } from "./photo.js";
 
 export const CATEGORIES = PILLARS.flatMap((p) => p.subs.flatMap((s) => s.cats));
 const pillarOf = (cat) => (PILLARS.find((p) => p.subs.some((s) => s.cats.includes(cat))) || PILLARS[0]).key;
@@ -21,7 +22,8 @@ Newsroom rules (in addition to the rules above):
 - Attribute claims ("the Treasury said", "according to KBC") and credit other outlets' reporting by name.
 - Choose the category from this list only: ${CATEGORIES.join(", ")}.
 - "collection": "Nairobi Watch" for Nairobi city affairs (county government, services, infrastructure, safety), "Road to 2027" for preparations for Kenya's 2027 general election, otherwise "".
-- "image_search_terms": 2 or 3 short searches (2 to 4 words each) for a free photograph of the subject (a place, building, institution or object), never of a specific private person.
+- "image_subject": what a photograph for this article must show, taken from the SOURCES: "subject" (2 to 5 words: the main thing, place, institution or object), "people" (at most 2 public figures central to the story, full names as written in the sources; never private individuals or children), "organisations" (at most 2, as named in the sources), "place" (the most specific location, e.g. "Changamwe, Mombasa"), "event" (2 to 4 words, or "").
+- "image_search_terms": 2 or 3 short searches (2 to 4 words each) for a free photograph of that subject, never of a specific private person.
 
 Reply with one JSON object only, with exactly these fields:
 {"refused": boolean, "refusal_reason": string,
@@ -33,6 +35,7 @@ Reply with one JSON object only, with exactly these fields:
  "fact_check": {"summary": string, "unverified": [string], "date_check": {"event_date": string, "source_published": string, "is_current": boolean, "note": string}},
  "seo": {"title": string, "description": string, "focus_keyword": string, "tags": [string]},
  "social_description": string, "image_search_terms": [string],
+ "image_subject": {"subject": string, "people": [string], "organisations": [string], "place": string, "event": string},
  "sensitive": boolean, "flags": [string]}`;
 
 const ok = (r) => { if (r && r.error) throw new Error(r.error.message || String(r.error)); return r ? r.data : null; };
@@ -59,8 +62,8 @@ async function research(job, ctx, deps) {
   // A site that refuses (403 etc.) is respected: its page is never fetched another way.
   const read = await Promise.all(picks.map(async (r) => {
     const url = cleanUrl(r.url);
-    let got = await fetchSource(url, deps.fetch, { timeoutMs: 25000 });
-    if (!got.ok && /too long|could not be reached|HTTP 5\d\d/.test(got.error || "")) got = await fetchSource(url, deps.fetch, { timeoutMs: 25000 });
+    let got = await fetchSource(url, deps.fetch, { timeoutMs: 25000, keepHtml: true });
+    if (!got.ok && /too long|could not be reached|HTTP 5\d\d/.test(got.error || "")) got = await fetchSource(url, deps.fetch, { timeoutMs: 25000, keepHtml: true });
     // fall back to the outlet's own RSS text (published by the outlet for syndication), only when it is substantial
     if (!got.ok) {
       const feedText = plain(r.summary);
@@ -69,7 +72,8 @@ async function research(job, ctx, deps) {
     return { ...r, url, got };
   }));
   const ev = read.filter((x) => x.got.ok).map((x) => ({ url: x.got.finalUrl || x.url, feed_url: x.url, publisher: x.publisher, source: x.source, reliability: x.reliability,
-    primary: x.reliability >= 5 && !x.got.fromFeed, from_feed: !!x.got.fromFeed, title: x.got.title || x.title, published: x.got.published || "", feed_published_at: x.published_at, text: x.got.text.slice(0, 9000) }));
+    primary: x.reliability >= 5 && !x.got.fromFeed, from_feed: !!x.got.fromFeed, title: x.got.title || x.title, published: x.got.published || "", feed_published_at: x.published_at, text: x.got.text.slice(0, 9000),
+    images: x.got.html ? pageImages(x.got.html, x.got.finalUrl || x.url) : [] }));   // the story's own pictures (the page itself is not kept)
   const outlets = new Set(ev.map((e) => e.publisher)).size, primary = ev.some((e) => e.primary);
   const tried = read.map((x) => ({ url: x.url, publisher: x.publisher, ok: x.got.ok, from_feed: !!x.got.fromFeed, error: x.got.error || x.got.pageError || null }));
   if (!(outlets >= 2 || primary)) {
@@ -110,12 +114,15 @@ async function write(job, ctx, deps) {
   // "sensitive" label (which marks every Business or Health story); the writer's own flag is kept for information
   const draft = { ...out.draft, sensitive: !!raw.sensitive, category, subcategory: String(raw.subcategory || "").slice(0, 60), collection: COLLECTIONS.includes(raw.collection) ? raw.collection : "",
     social_description: String(raw.social_description || "").slice(0, 300),
+    image_subject: raw.image_subject && typeof raw.image_subject === "object" ? raw.image_subject : null,
     image_terms: (Array.isArray(raw.image_search_terms) ? raw.image_search_terms : []).map((x) => String(x).replace(/[^\p{L}\p{N}\s-]/gu, " ").trim()).filter(Boolean).slice(0, 3),
     ai_flags: out.flags, tokens: { input: t.tin, output: t.tout, thinking: t.tthink } };
   return ["written", { draft, category, attempts: (job.attempts || 0) + 1, add_cost_usd: cost }, `written (attempt ${(job.attempts || 0) + 1}, ${t.tin}/${t.tout} tokens)`];
 }
 
 // ---------------------------------------------------------------- photograph
+// The featured photograph must show what the article is about (see photo.js): the source story's own picture when it
+// is free to reuse, otherwise the best-matching free photograph from the providers, otherwise none (the story is held).
 const strip = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 export function commonsLicence(m) {
   const v = (k) => String((m && m[k] && m[k].value) || "").trim();
@@ -127,100 +134,110 @@ export function commonsLicence(m) {
   const author = strip(v("Artist")).slice(0, 200);
   if (!author && (type === "cc-by" || type === "cc-by-sa")) return null;
   return { type, short: v("LicenseShortName") || lic.toUpperCase(), url: /^https?:\/\//.test(v("LicenseUrl")) ? v("LicenseUrl") : "", author,
-    description: strip(v("ImageDescription")).slice(0, 300), restrictions: v("Restrictions"), name: strip(v("ObjectName")).slice(0, 120) };
+    description: strip(v("ImageDescription")).slice(0, 300), restrictions: v("Restrictions"), name: strip(v("ObjectName")).slice(0, 120), categories: v("Categories").split("|").filter(Boolean) };
 }
 const OPENVERSE = { cc0: ["cc0", "CC0"], pdm: ["public-domain", "Public domain"], by: ["cc-by", "CC BY"], "by-sa": ["cc-by-sa", "CC BY-SA"] };
-async function findPhoto(terms, deps) {
-  const H = { "User-Agent": UA, "Api-User-Agent": UA };
-  for (const q of terms) {
-    const qw = q.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
-    const relevant = (t) => qw.some((w) => t.toLowerCase().includes(w));
-    // Wikimedia Commons first (best licence records)
-    try {
-      const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}` +
-        `&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&iiextmetadatafilter=LicenseShortName|License|LicenseUrl|Artist|ImageDescription|Restrictions|NonFree|ObjectName`;
-      const j = await (await deps.fetch(u, { headers: H })).json();
-      const pages = Object.values((j.query && j.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
-      for (const p of pages) {
-        const i = (p.imageinfo || [])[0]; if (!i) continue;
-        const lic = commonsLicence(i.extmetadata);
-        if (!lic || /personality/i.test(lic.restrictions) || !/^image\/(jpeg|png)$/.test(i.mime) || i.width < 1200) continue;
-        if (!relevant(`${p.title} ${lic.description} ${lic.name}`)) continue;
-        if (!/^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(i.thumburl || "")) continue;
-        return { from: "Wikimedia Commons", url: i.thumburl, page: i.descriptionurl, mime: i.mime, width: i.thumbwidth || 1600, height: i.thumbheight || Math.round(1600 * i.height / i.width),
-          title: lic.name || p.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), lic, query: q };
-      }
-    } catch { /* try the next source */ }
-    // Openverse (openly licensed images from many collections)
-    try {
-      const u = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=cc0,pdm,by,by-sa&page_size=20&mature=false`;
-      const j = await (await deps.fetch(u, { headers: H })).json();
-      for (const r of j.results || []) {
-        const L = OPENVERSE[String(r.license || "").toLowerCase()]; if (!L) continue;
-        if (!/^https:\/\//.test(r.url || "") || !/^(jpe?g|png)$/i.test(r.filetype || "jpg") || (r.width || 0) < 1200) continue;
-        if ((L[0] === "cc-by" || L[0] === "cc-by-sa") && !r.creator) continue;
-        if (!relevant(`${r.title || ""} ${(r.tags || []).map((t) => t.name).join(" ")}`)) continue;
-        return { from: r.source ? `Openverse (${r.source})` : "Openverse", url: r.url, page: r.foreign_landing_url || r.url, mime: /png/i.test(r.filetype || "") ? "image/png" : "image/jpeg",
-          width: r.width, height: r.height, title: String(r.title || q).slice(0, 120), query: q,
-          lic: { type: L[0], short: `${L[1]}${r.license_version ? " " + r.license_version : ""}`, url: r.license_url || "", author: String(r.creator || "").slice(0, 200), description: String(r.title || "").slice(0, 300), restrictions: "" } };
-      }
-    } catch { /* none */ }
+const COMMONS_PROPS = "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&iiextmetadatafilter=LicenseShortName|License|LicenseUrl|Artist|ImageDescription|Restrictions|NonFree|ObjectName|Categories";
+const H = { "User-Agent": UA, "Api-User-Agent": UA };
+// every outside call has a time limit, so a step always ends well inside its 4-minute lease
+async function getJson(deps, url, ms = 12000) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await deps.fetch(url, { headers: H, signal: ctl.signal }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(t); }
+}
+function commonsCandidate(p, query) {
+  const i = (p.imageinfo || [])[0]; if (!i) return null;
+  const lic = commonsLicence(i.extmetadata);
+  if (!lic || /personality/i.test(lic.restrictions) || !/^image\/(jpeg|png)$/.test(i.mime) || i.width < 1200) return null;
+  if (!/^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(i.thumburl || "")) return null;
+  const title = lic.name || String(p.title).replace(/^File:/, "").replace(/\.[a-z]+$/i, "");
+  return { from: "Wikimedia Commons", url: i.thumburl, page: i.descriptionurl, mime: i.mime, width: i.thumbwidth || 1600, height: i.thumbheight || Math.round(1600 * i.height / i.width),
+    title, lic, query, meta: { title: String(p.title).replace(/^File:/, "").replace(/_/g, " ").replace(/\.[a-z]+$/i, "") + " " + title, description: lic.description, categories: lic.categories } };
+}
+async function providerCandidates(q, deps) {
+  const out = [];
+  const j = await getJson(deps, `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}` + COMMONS_PROPS);
+  for (const p of Object.values((j && j.query && j.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0))) { const c = commonsCandidate(p, q); if (c) out.push(c); }
+  const o = await getJson(deps, `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=cc0,pdm,by,by-sa&page_size=20&mature=false`);
+  for (const r of (o && o.results) || []) {
+    const L = OPENVERSE[String(r.license || "").toLowerCase()]; if (!L) continue;
+    if (!/^https:\/\//.test(r.url || "") || !/^(jpe?g|png)$/i.test(r.filetype || "jpg") || (r.width || 0) < 1200) continue;
+    if ((L[0] === "cc-by" || L[0] === "cc-by-sa") && !r.creator) continue;
+    out.push({ from: r.source ? `Openverse (${r.source})` : "Openverse", url: r.url, page: r.foreign_landing_url || r.url, mime: /png/i.test(r.filetype || "") ? "image/png" : "image/jpeg",
+      width: r.width, height: r.height, title: String(r.title || q).slice(0, 120), query: q,
+      lic: { type: L[0], short: `${L[1]}${r.license_version ? " " + r.license_version : ""}`, url: r.license_url || "", author: String(r.creator || "").slice(0, 200), description: String(r.title || "").slice(0, 300), restrictions: "" },
+      meta: { title: r.title || "", tags: (r.tags || []).map((t) => t.name) } });
+  }
+  return out;
+}
+// 1. the source story's own picture, when the page states a free licence for it (or it is a Commons file)
+async function fromSource(job, tried, deps) {
+  for (const c of sourceCandidates(job.evidence)) {
+    if (c.reason) { tried.push({ from: "source", url: c.url.slice(0, 200), page: c.page, rejected: c.reason }); continue; }
+    if (c.commonsFile) {
+      const j = await getJson(deps, `https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(c.commonsFile)}` + COMMONS_PROPS);
+      const p = Object.values((j && j.query && j.query.pages) || {})[0];
+      const k = p && commonsCandidate(p, "source story");
+      if (!k) { tried.push({ from: "source", url: c.url.slice(0, 200), page: c.page, rejected: "the Commons file is not free to reuse or too small" }); continue; }
+      return { ...k, sourceStory: c.page, sourceImage: c.url, match: "the source story's own picture" };
+    }
+    return { from: c.publisher || "Source story", url: c.url, page: c.page, mime: /\.png(\?|$)/i.test(c.url) ? "image/png" : "image/jpeg", width: c.width, height: c.height,
+      title: (c.caption || c.alt || job.title).slice(0, 120), query: "source story", sourceStory: c.page, sourceImage: c.url, match: "the source story's own picture", needsSize: true,
+      lic: { ...c.licence, url: "", author: c.credit.slice(0, 200), description: (c.caption || c.alt || "").slice(0, 300), restrictions: "" } };
   }
   return null;
 }
-async function upload(deps, bytes, mime) {
-  const d = new Date();
-  const path = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${crypto.randomUUID()}.${mime === "image/png" ? "png" : "jpg"}`;
-  const up = await deps.upload(path, bytes, mime);
+// 2. the providers, searched for the subject and ranked on caption and metadata
+async function fromProviders(subj, d, tried, deps) {
+  const seen = new Set(), all = [];
+  for (const q of photoQueries(subj, d.image_terms || [])) {
+    for (const c of await providerCandidates(q, deps)) if (!seen.has(c.url)) { seen.add(c.url); all.push(c); }
+    const { best } = pickBest(all, subj);
+    if (best) return { ...best, match: `matched "${best.query}"` };
+  }
+  const { ranked } = pickBest(all, subj);
+  for (const x of ranked.slice(0, 8)) tried.push({ from: x.c.from, url: x.c.page, rejected: x.r.reject || "not a confident match for the story's subject", score: x.r.score || 0 });
+  return null;
+}
+async function store(found, job, deps) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  let r, bytes;
+  try { r = await deps.fetch(found.url, { headers: { "User-Agent": UA }, signal: ctl.signal }); bytes = new Uint8Array(await r.arrayBuffer()); } finally { clearTimeout(t); }
+  const type = (r.headers.get("content-type") || "").split(";")[0];
+  if (!r.ok || !/^image\/(jpeg|png)$/.test(type) || bytes.length <= 10000 || bytes.length > 15 * 1024 * 1024) return null;
+  const size = imageSize(bytes);
+  if (found.needsSize && !(size && size.width >= 1200)) return null;       // a source picture too small for a lead image
+  const d = new Date(), path = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${crypto.randomUUID()}.${type === "image/png" ? "png" : "jpg"}`;
+  const up = await deps.upload(path, bytes, type);
   if (up && up.error) throw new Error("Could not store the photograph: " + (up.error.message || up.error));
-  return path;
+  const L = found.lic, today = d.toISOString().slice(0, 10);
+  const m = ok(await deps.rpc("newsroom_add_media", { p_row: { path, newsroom_job: job.id, file_name: (found.title || "photo").slice(0, 150) + (type === "image/png" ? ".png" : ".jpg"), mime: type, size_bytes: bytes.length,
+    width: (size && size.width) || found.width, height: (size && size.height) || found.height, title: found.title, alt: (L.description || found.title).slice(0, 250), caption: (L.description || "").slice(0, 250),
+    photographer: L.author || (L.type === "public-domain" ? "Public domain" : "Unknown (CC0)"), source_url: found.page, licence_type: L.type, licence_url: L.url,
+    attribution: `${found.from}, ${L.short}`, commercial_use: "yes", modification: L.type === "cc-by-sa" ? "Adaptations must be shared under the same licence (CC BY-SA)." : "",
+    verified_on: today, notes: `Chosen automatically by the AI newsroom for job ${job.id} (${found.match}; search: "${found.query}"). Picture: ${found.sourceImage || found.url}. Licence, author and source taken from the ${found.from} record on ${today}.` } }));
+  return { media_id: m.id, job: job.id, from: found.from, licence: L.short, author: L.author, page: found.page, source_image: found.sourceImage || found.url, source_story: found.sourceStory || null, match: found.match, graphic: false };
 }
 async function illustrate(job, ctx, deps) {
-  if (job.image && job.image.media_id) return ["illustrated", {}, "photograph kept"];
-  const d = job.draft || {};
-  const terms = [...(d.image_terms || []), d.headline.split(/\s+/).filter((w) => w.length > 3).slice(0, 4).join(" ")].filter(Boolean);
-  let found = null;
-  try { found = await findPhoto(terms, deps); } catch { found = null; }
-  // nothing for the story itself: try broader, illustrative searches for its section before giving up
-  if (!found) { try { found = await findPhoto(fallbackPhotoTerms(job.category), deps); } catch { found = null; } }
-  if (found) {
-    try {
-      const r = await deps.fetch(found.url, { headers: { "User-Agent": UA } });
-      const type = (r.headers.get("content-type") || "").split(";")[0];
-      const bytes = new Uint8Array(await r.arrayBuffer());
-      if (r.ok && /^image\/(jpeg|png)$/.test(type) && bytes.length > 10000 && bytes.length <= 15 * 1024 * 1024) {
-        const path = await upload(deps, bytes, type);
-        const L = found.lic, today = new Date().toISOString().slice(0, 10);
-        const m = ok(await deps.rpc("newsroom_add_media", { p_row: { path, file_name: (found.title || "photo").slice(0, 150) + (type === "image/png" ? ".png" : ".jpg"), mime: type, size_bytes: bytes.length,
-          width: found.width, height: found.height, title: found.title, alt: (L.description || found.title).slice(0, 250), caption: L.description.slice(0, 250),
-          photographer: L.author || (L.type === "public-domain" ? "Public domain" : "Unknown (CC0)"), source_url: found.page, licence_type: L.type, licence_url: L.url,
-          attribution: `${found.from}, ${L.short}`, commercial_use: "yes", modification: L.type === "cc-by-sa" ? "Adaptations must be shared under the same licence (CC BY-SA)." : "",
-          verified_on: today, notes: `Chosen automatically by the AI newsroom (search: "${found.query}"). Licence, author and source taken from the ${found.from} record on ${today}.` } }));
-        return ["illustrated", { image: { media_id: m.id, from: found.from, licence: L.short, author: L.author, page: found.page, graphic: false } }, `photograph: ${found.from}, ${L.short}`];
-      }
-    } catch { /* no usable photograph */ }
+  // a rewrite keeps the photograph chosen for this same job (never one recorded for another job)
+  if (job.image && job.image.media_id && job.image.job === job.id) return ["illustrated", {}, "photograph kept"];
+  const d = job.draft || {}, subj = subjectOf(d), tried = [];
+  for (const pick of [() => fromSource(job, tried, deps), () => fromProviders(subj, d, tried, deps)]) {
+    let found = null;
+    try { found = await pick(); } catch { found = null; }
+    if (!found) continue;
+    let image = null;
+    try { image = await store(found, job, deps); } catch (e) { if (/Could not store/.test(String(e && e.message))) throw e; }
+    if (image) return ["illustrated", { image }, `photograph: ${found.from}, ${found.lic.short} (${found.match})`];
+    tried.push({ from: found.from, url: found.page, rejected: "the picture could not be downloaded or is too small" });
   }
-  // Every published story carries a free-licence photograph (the founder's rule, 9 Dec 2026): without one the story is
-  // held, so an editor can add a photograph in the Studio. The IMMA category graphic is no longer used on its own.
-  const why = "No free-licence photograph could be found for this story. Add one in the Studio (Find free photo) and publish it.";
-  const checks = { ...(job.checks || {}), problems: [{ severity: "hold", code: "image", message: why }], verdict: "HOLD", at: new Date().toISOString() };
-  await saveDraft(job, d, checks, deps, "HOLD");    // keep the draft privately so the editor can add a photograph
-  return ["held", { verdict: "HOLD", checks, hold_reason: why }, "HOLD: no free photograph"];
+  // Uncertain or nothing free: no featured image. Every published story carries a free-licence photograph (the founder's
+  // rule, 9 Dec 2026), so the story is held for an editor to add one in the Studio.
+  const why = "No free-licence photograph could be matched with confidence to this story's subject. Add one in the Studio (Find free photo) and publish it.";
+  const checks = { ...(job.checks || {}), photo: { subject: { subject: subj.subject, people: subj.people, organisations: subj.organisations, place: subj.place, event: subj.event }, tried: tried.slice(0, 12) },
+    problems: [{ severity: "hold", code: "image", message: why }], verdict: "HOLD", at: new Date().toISOString() };
+  await saveDraft({ ...job, image: null }, d, checks, deps, "HOLD");    // keep the draft privately, with no featured image
+  return ["held", { verdict: "HOLD", checks, hold_reason: why, image: null }, "HOLD: no matching free photograph"];
 }
-// Broader searches used when nothing matches the story itself. The caption always comes from the photograph's own record,
-// so it describes what the picture really shows.
-const SECTION_PHOTO = {
-  Kenya: ["Nairobi skyline", "Kenya landscape"], Nairobi: ["Nairobi skyline", "Nairobi street"], Africa: ["African city skyline", "Africa landscape"],
-  International: ["United Nations flags", "world globe"], Business: ["Nairobi business district", "Nairobi Securities Exchange", "market trade Kenya"],
-  Technology: ["computer technology", "smartphone"], Sports: ["Nyayo National Stadium", "athletics track", "football stadium"],
-  Health: ["hospital Kenya", "medical clinic"], Travel: ["Kenya safari landscape", "Jomo Kenyatta International Airport"],
-  "Schools & Universities": ["University of Nairobi", "classroom Kenya"], "Careers & Skills": ["office work Nairobi", "classroom"],
-  Scholarships: ["University of Nairobi", "library students"], "Personal Finance": ["Kenyan shilling", "M-Pesa"],
-  "Food & Recipes": ["Kenyan food", "market vegetables Kenya"], "Family & Relationships": ["family Kenya", "Nairobi park"],
-  "IMMA Style": ["fashion Nairobi", "textile fabric Africa"], "History & Heritage": ["Nairobi National Museum", "Fort Jesus Mombasa"],
-  "Science & Discovery": ["laboratory science", "telescope"], "General Knowledge": ["library books", "Nairobi skyline"], Explainers: ["Nairobi skyline", "library books"],
-};
-export function fallbackPhotoTerms(category) { return [...(SECTION_PHOTO[category] || []), "Nairobi skyline", "Kenya landscape"].filter((t, i, a) => a.indexOf(t) === i); }
 
 // ---------------------------------------------------------------- validation and saving
 async function validate(job, ctx, deps) {
@@ -314,6 +331,9 @@ export async function step(jobId, deps) {
     return { status: 200, body: { job: job.id, error: msg } };
   }
   const [stage, patch, outcome, delay] = res;
-  ok(await deps.rpc("newsroom_advance", { p_job: job.id, p_stage: stage, p_patch: patch || {}, p_outcome: outcome, p_detail: { from: job.stage }, p_delay_min: delay || 0 }));
+  // a stale step (another worker already moved this job on) is dropped instead of overwriting the newer result
+  const adv = await deps.rpc("newsroom_advance", { p_job: job.id, p_stage: stage, p_patch: patch || {}, p_outcome: outcome, p_detail: { from: job.stage }, p_delay_min: delay || 0 });
+  if (adv && adv.error && /STALE/.test(adv.error.message || "")) return { status: 200, body: { job: job.id, stale: true } };
+  ok(adv);
   return { status: 200, body: { job: job.id, from: job.stage, to: stage, outcome } };
 }

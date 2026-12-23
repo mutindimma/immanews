@@ -109,9 +109,9 @@ export async function fetchSource(url, fetchFn, opts = {}) {
     if (!/text\/html|text\/plain|application\/xhtml/.test(type)) { clearTimeout(t); return { url, ok: false, error: "not a web page (" + (type.split(";")[0] || "unknown type") + ")" }; }
     const buf = await r.arrayBuffer(); clearTimeout(t);
     if (buf.byteLength > 2_000_000) return { url, ok: false, error: "the page is too large" };
-    const p = pageText(new TextDecoder().decode(buf));
+    const html = new TextDecoder().decode(buf), p = pageText(html);
     if (p.text.length < 200) return { url, ok: false, error: "the page has almost no readable text (it may need JavaScript or a login)" };
-    return { url, ok: true, finalUrl: current, title: p.title, published: p.published, text: p.text.slice(0, 15000) };
+    return { url, ok: true, finalUrl: current, title: p.title, published: p.published, text: p.text.slice(0, 15000), ...(opts.keepHtml ? { html } : {}) };
   }
   return { url, ok: false, error: "too many redirects" };
 }

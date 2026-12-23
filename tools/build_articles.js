@@ -88,6 +88,8 @@ const COLLECTIONS = [
 ];
 const collectionPath = (name) => { const c = COLLECTIONS.find((x) => x[0] === name); return c ? `/collections/${c[1]}/` : ""; };
 
+// A story has a featured photograph of its own (not missing, not the placeholder)
+const hasPhoto = (s) => !!s.image && !/placeholder/.test(s.image);
 // Image sizes from the photo libraries' own resizing; local files are used as they are.
 const img = U.imageUrl;
 function imageSet(s) {
@@ -550,7 +552,7 @@ function storyPage(s) {
         </div>
       </header>
 
-      ${s.coverStyle === "type" ? styleCover(s) : `<figure class="bf-figure art-hero">
+      ${s.coverStyle === "type" ? styleCover(s) : !hasPhoto(s) ? "" : `<figure class="bf-figure art-hero">
         <img src="${esc(heroSrc)}"${heroSet ? ` srcset="${esc(heroSet)}" sizes="(max-width: 760px) 100vw, 720px"` : ""} alt="${esc(alt)}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}${s.imageSize ? ` style="aspect-ratio:${s.imageSize[0]} / ${s.imageSize[1]}"` : ""} fetchpriority="high" decoding="async">
         ${s.caption || aiImage || s.imageCredit ? `<figcaption><span class="bf-cap">${aiImage && !/AI-generated|AI generated/i.test(s.caption || "") ? "AI-generated illustration. " : ""}${esc(s.caption || "")}</span>${creditLine(s.imageCredit)}</figcaption>` : ""}
       </figure>`}
@@ -642,6 +644,14 @@ const SECTION_SEO = {
 };
 const LIVING_TOPICS = ["Homes & Interiors", "Home Organisation", "Food & Recipes", "Entertaining", "Gardening", "Health & Wellness", "Family & Lifestyle", "Cleaning & Home Care"];
 function livingFeature(s) {
+  if (!hasPhoto(s)) return `<article class="lv-feature lv-feature--text">
+      <div class="lv-feature-text">
+        <p class="lv-kicker">Latest · ${esc(s.subcategory || "IMMA Living")}</p>
+        <h2><a href="${esc(U.storyPath(s))}">${esc(s.title)}</a></h2>
+        <p class="lv-dek">${esc(s.summary)}</p>
+        <a class="btn" href="${esc(U.storyPath(s))}">Read the article</a>
+      </div>
+    </article>`;
   const pic = U.resizable(s.image) ? img(s.image, 1200, 800) : local(s.image);
   const set = U.resizable(s.image) ? ` srcset="${[800, 1200, 1600].map((w) => esc(img(s.image, w, Math.round(w * 2 / 3))) + " " + w + "w").join(", ")}" sizes="(max-width: 860px) 100vw, 60vw"` : "";
   return `<article class="lv-feature">
