@@ -275,6 +275,13 @@ ok("a wrong-person candidate is rejected (William Ruto for a story about John Mb
 ok("the right person is accepted with confidence", P.rankCandidate(meta("mbadi"), subjT).confident === true);
 ok("a picture of a different event is rejected (a funeral procession for a budget story)", /funeral/.test(P.rankCandidate(meta("funeral"), subjT).reject || ""));
 ok("a portrait of someone not in the story is rejected even when no person is named in it", /William Ruto/.test(P.rankCandidate(meta("rutoPortrait"), P.subjectOf({ headline: "Counties to receive funds", image_subject: { subject: "county funds", organisations: ["National Treasury"], place: "Nairobi" } })).reject || ""));
+// the live Serbia stories of 13 Dec 2026: a Warsaw factory wall and a generic Belgrade view were used for a blast at the Barič explosives factory
+const subjS = P.subjectOf({ headline: "Massive explosions at Serbian explosives factory kill 11", body: "An explosives factory in Serbia: the Prva Iskra factory in Barič, near Belgrade, in Obrenovac municipality.",
+  image_subject: { subject: "Prva Iskra explosives factory", organisations: ["Prva Iskra"], place: "Barič, Serbia", event: "factory explosion" } });
+ok("a picture from another country is rejected (a Warsaw factory wall for a factory blast in Serbia)", /Warsaw/.test(P.rankCandidate({ title: "Common hop on former factory wall, Ursus (Warsaw)", description: "Climbing plant on the wall of a former tractor factory hall in Warsaw" }, subjS).reject || ""));
+ok("a generic view of the capital is not a confident match for a story about one factory", P.rankCandidate({ title: "Belgrade (Serbia)", description: "Belgrade (Serbia)" }, subjS).confident === false);
+ok("a photograph of the factory itself, at the right place, is accepted", P.rankCandidate({ title: "Sava by Baric IMG 0802 baric explosives plant", description: "Aerial view over Baric by the Sava River. The factory visible is the Baric Explosives Factory" }, subjS).confident === true);
+ok("a capital city still fits a story set in its country", !P.rankCandidate({ title: "Belgrade city centre", description: "Belgrade, Serbia" }, subjS).reject);
 ok("the search is built from the subject, people, organisations, place and event", (() => { const qs = P.photoQueries(subjT); return qs[0] === "John Mbadi" && qs.includes("National Treasury Nairobi") && qs.includes("county allocations Nairobi"); })(), JSON.stringify(P.photoQueries(subjT)));
 // 4. no usable image anywhere
 commonsResults = false;

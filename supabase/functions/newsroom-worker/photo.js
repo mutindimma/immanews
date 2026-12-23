@@ -140,10 +140,43 @@ export const PLACES = ["Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret", "Thi
   "Cameroon", "Ivory Coast", "Abidjan", "Mali", "Niger", "Chad", "Libya", "Tunisia", "Algeria", "Eritrea", "Djibouti", "United States", "Washington", "New York", "London", "Paris", "Berlin",
   "Brussels", "Geneva", "Rome", "Madrid", "Moscow", "Beijing", "Shanghai", "Tokyo", "Delhi", "Mumbai", "Dubai", "Abu Dhabi", "Doha", "Riyadh", "Istanbul", "Sydney", "Toronto", "Brazil",
   "Rio de Janeiro", "Mexico", "China", "India", "Japan", "Germany", "France", "Italy", "Spain", "Russia", "Canada", "Australia", "Saudi Arabia", "Qatar", "Turkey", "California", "Texas", "Florida"];
+// Every other country with its capital (and a few large cities), so a picture of a different country is recognised
+export const COUNTRY_CITIES = {
+  Afghanistan: ["Kabul"], Albania: ["Tirana"], Andorra: [], Argentina: ["Buenos Aires"], Armenia: ["Yerevan"], Austria: ["Vienna"], Azerbaijan: ["Baku"], Bahamas: ["Nassau"],
+  Bahrain: ["Manama"], Bangladesh: ["Dhaka"], Barbados: ["Bridgetown"], Belarus: ["Minsk"], Belgium: ["Brussels", "Antwerp"], Belize: [], Benin: ["Cotonou", "Porto-Novo"], Bhutan: ["Thimphu"],
+  Bolivia: ["La Paz"], "Bosnia and Herzegovina": ["Sarajevo"], Brazil: ["Rio de Janeiro", "Sao Paulo", "Brasilia"], Brunei: [], Bulgaria: ["Sofia"], "Burkina Faso": ["Ouagadougou"], Cambodia: ["Phnom Penh"],
+  "Cape Verde": ["Praia"], "Central African Republic": ["Bangui"], Chile: ["Santiago"], China: ["Beijing", "Shanghai", "Hong Kong", "Guangzhou"], Colombia: ["Bogota"], Comoros: ["Moroni"],
+  "Costa Rica": ["San Jose"], Croatia: ["Zagreb", "Split"], Cuba: ["Havana"], Cyprus: ["Nicosia"], "Czech Republic": ["Prague"], Denmark: ["Copenhagen"], Dominica: [], "Dominican Republic": ["Santo Domingo"],
+  Ecuador: ["Quito"], "El Salvador": ["San Salvador"], "Equatorial Guinea": ["Malabo"], Estonia: ["Tallinn"], Eswatini: ["Mbabane"], Fiji: ["Suva"], Finland: ["Helsinki"],
+  France: ["Paris", "Marseille", "Lyon"], Gabon: ["Libreville"], Gambia: ["Banjul"], Georgia: ["Tbilisi"], Germany: ["Berlin", "Munich", "Hamburg", "Frankfurt"], Greece: ["Athens"], Guatemala: [],
+  Guinea: ["Conakry"], "Guinea-Bissau": ["Bissau"], Guyana: ["Georgetown"], Haiti: ["Port-au-Prince"], Honduras: ["Tegucigalpa"], Hungary: ["Budapest"], Iceland: ["Reykjavik"],
+  India: ["Delhi", "New Delhi", "Mumbai", "Kolkata", "Bangalore"], Indonesia: ["Jakarta", "Bali"], Iran: ["Tehran"], Iraq: ["Baghdad"], Ireland: ["Dublin"], Israel: ["Jerusalem", "Tel Aviv"],
+  Italy: ["Rome", "Milan", "Venice", "Naples"], Jamaica: ["Kingston"], Japan: ["Tokyo", "Osaka", "Kyoto"], Jordan: ["Amman"], Kazakhstan: ["Astana", "Almaty"], Kosovo: ["Pristina"], Kuwait: [],
+  Kyrgyzstan: ["Bishkek"], Laos: ["Vientiane"], Latvia: ["Riga"], Lebanon: ["Beirut"], Lesotho: ["Maseru"], Liberia: ["Monrovia"], Liechtenstein: [], Lithuania: ["Vilnius"], Luxembourg: [],
+  Malaysia: ["Kuala Lumpur"], Maldives: ["Male"], Malta: ["Valletta"], Mauritania: ["Nouakchott"], Mauritius: ["Port Louis"], Moldova: ["Chisinau"], Monaco: [], Mongolia: ["Ulaanbaatar"],
+  Montenegro: ["Podgorica"], Myanmar: ["Yangon", "Naypyidaw"], Nepal: ["Kathmandu"], Netherlands: ["Amsterdam", "Rotterdam", "The Hague"], "New Zealand": ["Wellington", "Auckland"],
+  Nicaragua: ["Managua"], "North Korea": ["Pyongyang"], "North Macedonia": ["Skopje"], Norway: ["Oslo"], Oman: ["Muscat"], Pakistan: ["Islamabad", "Karachi", "Lahore"], Panama: [],
+  "Papua New Guinea": ["Port Moresby"], Paraguay: ["Asuncion"], Peru: ["Lima"], Philippines: ["Manila"], Poland: ["Warsaw", "Krakow", "Gdansk"], Portugal: ["Lisbon", "Porto"],
+  Romania: ["Bucharest"], Russia: ["Moscow", "Saint Petersburg"], "San Marino": [], "Sao Tome and Principe": [], Serbia: ["Belgrade", "Novi Sad", "Obrenovac", "Baric"],
+  Seychelles: ["Victoria"], "Sierra Leone": ["Freetown"], Singapore: [], Slovakia: ["Bratislava"], Slovenia: ["Ljubljana"], "Solomon Islands": [], "South Korea": ["Seoul", "Busan"],
+  "Sri Lanka": ["Colombo"], Suriname: ["Paramaribo"], Sweden: ["Stockholm"], Switzerland: ["Geneva", "Zurich", "Bern"], Syria: ["Damascus"], Taiwan: ["Taipei"], Tajikistan: ["Dushanbe"],
+  Thailand: ["Bangkok"], "Timor-Leste": ["Dili"], Togo: ["Lome"], Tonga: [], "Trinidad and Tobago": ["Port of Spain"], Turkmenistan: ["Ashgabat"], Ukraine: ["Kyiv", "Kiev", "Odesa"],
+  "United Kingdom": ["London", "Manchester", "Edinburgh", "Birmingham", "Liverpool", "Glasgow"], England: ["London", "Manchester", "Birmingham", "Liverpool"], Scotland: ["Edinburgh", "Glasgow"],
+  Uruguay: ["Montevideo"], Uzbekistan: ["Tashkent"], Vanuatu: [], Venezuela: ["Caracas"], Vietnam: ["Hanoi", "Ho Chi Minh City"], Yemen: ["Sanaa"],
+};
+for (const [c, cities] of Object.entries(COUNTRY_CITIES)) for (const p of [c, ...cities]) if (!PLACES.includes(p)) PLACES.push(p);
 const PLACE_N = PLACES.map((p) => [p, norm(p)]);
 export const placesIn = (text) => { const t = ` ${norm(text)} `; return PLACE_N.filter(([, n]) => t.includes(` ${n} `)).map(([p]) => p); };
 const CONTAINS = { Kenya: PLACES.slice(0, PLACES.indexOf("Kenya")), "United States": ["Washington", "New York", "California", "Texas", "Florida"], "United Arab Emirates": ["Dubai", "Abu Dhabi"],
   Tanzania: ["Dar es Salaam", "Dodoma"], Uganda: ["Kampala"], Nigeria: ["Lagos", "Abuja"], "South Africa": ["Johannesburg", "Cape Town", "Pretoria"], Ethiopia: ["Addis Ababa"], Senegal: ["Dakar"] };
+for (const [c, cities] of Object.entries(COUNTRY_CITIES)) CONTAINS[c] = [...new Set([...(CONTAINS[c] || []), ...cities])];
+for (const [c, cities] of [["United Arab Emirates", ["Ras Al Khaimah", "Sharjah"]], ["Egypt", ["Alexandria"]], ["Nigeria", ["Kano"]], ["Morocco", ["Casablanca", "Marrakesh"]], ["Saudi Arabia", ["Jeddah", "Mecca"]], ["Turkey", ["Ankara"]]]) {
+  for (const p of [c, ...cities]) if (!PLACES.includes(p)) { PLACES.push(p); PLACE_N.push([p, norm(p)]); }
+  CONTAINS[c] = [...new Set([...(CONTAINS[c] || []), ...cities])];
+}
+Object.assign(CONTAINS, { "United States": [...CONTAINS["United States"]], "Saudi Arabia": [...(CONTAINS["Saudi Arabia"] || []), "Riyadh"], Qatar: ["Doha"], Egypt: [...CONTAINS.Egypt, "Cairo"],
+  Morocco: [...CONTAINS.Morocco, "Rabat"], Turkey: [...CONTAINS.Turkey, "Istanbul"], Canada: ["Toronto"], Australia: ["Sydney"], Ghana: ["Accra"], Zambia: ["Lusaka"], Zimbabwe: ["Harare"],
+  Mozambique: ["Maputo"], Angola: ["Luanda"], Rwanda: ["Kigali"], Somalia: ["Mogadishu"], "South Sudan": ["Juba"], Sudan: ["Khartoum"], Congo: ["Kinshasa"], "Ivory Coast": ["Abidjan"], Mexico: [] });
 // a picture's place fits the story when it is one of the story's places or contains one (the country of a town); a town inside
 // one of the story's countries fits only when the story names no more specific place in that country
 const compatiblePlace = (p, allowed) => allowed.includes(p) || allowed.some((a) => (CONTAINS[p] || []).includes(a))
