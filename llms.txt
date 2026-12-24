@@ -6,10 +6,10 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 
 ## Sections
 - [Latest news](https://immanews.com/news/): every story, newest first
+- [Business](https://immanews.com/news/business/)
 - [Kenya](https://immanews.com/news/kenya/)
 - [World](https://immanews.com/news/world/)
 - [Africa](https://immanews.com/news/africa/)
-- [Business](https://immanews.com/news/business/)
 - [Sports](https://immanews.com/news/sports/)
 - [Health & Wellness](https://immanews.com/news/health/)
 - [IMMA Style](https://immanews.com/news/style/)
@@ -23,6 +23,7 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Today in History](https://immanews.com/history/today-in-history/): daily History & Heritage editions on what happened on this day in Kenya, Africa and the world
 
 ## Latest stories
+- [US and Beijing push back tariff deadline by half a year](https://immanews.com/news/business/us-and-beijing-push-back-tariff-deadline-by-half-a-year/): The United States and China have extended their trade truce by six months, averting new tariffs as both nations continue talks.
 - [Ewaso Ng'iro Development Authority builds Sh45 million camel facility in Isiolo](https://immanews.com/news/kenya/ewaso-ngiro-development-authority-builds-sh45-million-camel-facility-i/): Discover how ENNDA's new Sh45 million camel centre in Isiolo County aims to support Northern Kenya pastoralists with fodder production and milk processing.
 - [Regional validation meeting held in Nairobi discusses strategy for agricultural research](https://immanews.com/news/kenya/regional-validation-meeting-held-in-nairobi-discusses-strategy-for-agr/): ASARECA holds a regional validation meeting in Nairobi to discuss a Ksh1.7 trillion strategy for agricultural research, extension and education.
 - [Australia's Home Affairs Department targeted in ongoing wave of cyber-attacks](https://immanews.com/news/world/australias-home-affairs-department-targeted-in-ongoing-wave-of-cyber-a/): Australia's Department of Home Affairs takes online portals offline following a cyber-incident amid a widespread wave of attacks on Australian…
@@ -42,7 +43,6 @@ When citing IMMA News, please link to the story page and name "IMMA News".
 - [Drainage Works Begin on Maputo-Dam Avenue Road in Kiamumbi](https://immanews.com/news/kenya/drainage-works-begin-on-maputo-dam-avenue-road-in-kiamumbi/): Construction on the Maputo-Dam Avenue Road in Kiamumbi advances to drainage installations ahead of tarmacking, according to local leaders.
 - [Murang’a Recycling Initiative Turns Organic Garbage into Commercial Fertilizer](https://immanews.com/news/kenya/muranga-recycling-initiative-turns-organic-garbage-into-commercial-fer/): Discover how a waste recycling initiative at the Gikono landfill in Murang’a County converts municipal and industrial garbage into organic agricultural…
 - [Government urged to partner with stakeholders in setting up community libraries](https://immanews.com/news/kenya/government-urged-to-partner-with-stakeholders-in-setting-up-community/): Education stakeholders call on the government to partner with organisations to set up community libraries across Kenya to improve literacy.
-- [Kenya Hosts United Nations Internet Governance Forum in Nairobi](https://immanews.com/news/kenya/kenya-hosts-united-nations-internet-governance-forum-in-nairobi/): Kenya hosts the 21st annual United Nations Internet Governance Forum at KICC in Nairobi, bringing together thousands of delegates.
 
 ## Trust and policies
 - [Editorial Policy](https://immanews.com/editorial-policy.html)

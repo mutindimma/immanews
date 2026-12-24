@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Tue, 22 Dec 2026 23:10:02 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 22:05:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>US and Beijing push back tariff deadline by half a year</title>
+    <link>https://immanews.com/news/business/us-and-beijing-push-back-tariff-deadline-by-half-a-year/</link>
+    <guid isPermaLink="true">https://immanews.com/news/business/us-and-beijing-push-back-tariff-deadline-by-half-a-year/</guid>
+    <pubDate>Thu, 24 Dec 2026 22:05:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Business</category>
+    <description>Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced the extension to prevent economic shocks.</description>
+    <media:content url="https://immanews.com/images/stories/cms-50cb4735-1600.webp" medium="image">
+      <media:credit role="photographer">Simon Dawson / No 10 Downing Street. Openverse (wikimedia), CC BY 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by/4.0/">CC BY</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Ewaso Ng&apos;iro Development Authority builds Sh45 million camel facility in Isiolo</title>
     <link>https://immanews.com/news/kenya/ewaso-ngiro-development-authority-builds-sh45-million-camel-facility-i/</link>
@@ -644,19 +657,6 @@
     <description>From opportunities in the United Kingdom to universities across Europe and Asia, international scholarships can make higher education more accessible to Kenyan students. Here is what prospective applicants need to know.</description>
     <media:content url="https://immanews.com/images/stories/study-abroad-2027-cover-1600.webp" medium="image">
       <media:credit role="photographer">IMMA News</media:credit>
-    </media:content>
-  </item>
-  <item>
-    <title>Jose Chameleone: The Voice That United East Africa</title>
-    <link>https://immanews.com/news/africa/jose-chameleone-dies-voice-that-united-east-africa/</link>
-    <guid isPermaLink="true">https://immanews.com/news/africa/jose-chameleone-dies-voice-that-united-east-africa/</guid>
-    <pubDate>Wed, 02 Dec 2026 03:00:00 GMT</pubDate>
-    <dc:creator>IMMA News Special Features Desk</dc:creator>
-    <category>Africa</category>
-    <description>From Kampala&apos;s music scene to Nairobi&apos;s recording studios, Joseph Mayanja built a remarkable career that transcended national borders, linguistic differences and generations.</description>
-    <media:content url="https://immanews.com/images/stories/legends-chameleone-1600.webp" medium="image">
-      <media:credit role="photographer">U.S. Embassy Uganda</media:credit>
-      <media:license href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</media:license>
     </media:content>
   </item>
 </channel>
