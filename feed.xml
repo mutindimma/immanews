@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Mon, 28 Dec 2026 13:35:02 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 23:00:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Brilliant Bedingham puts hosts in charge of second Test against England</title>
+    <link>https://immanews.com/news/sports/brilliant-bedingham-puts-hosts-in-charge-of-second-test-against-englan/</link>
+    <guid isPermaLink="true">https://immanews.com/news/sports/brilliant-bedingham-puts-hosts-in-charge-of-second-test-against-englan/</guid>
+    <pubDate>Mon, 28 Dec 2026 23:00:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>Sports</category>
+    <description>David Bedingham makes a brilliant 182 at Centurion Park to leave tourists needing history on day three.</description>
+    <media:content url="https://immanews.com/images/stories/cms-91d92569-1600.webp" medium="image">
+      <media:credit role="photographer">EGilham. Openverse (wikimedia), CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Record snowfall and rain in western Himalayas trigger travel disruption and deaths</title>
     <link>https://immanews.com/news/world/record-snowfall-and-rain-in-western-himalayas-trigger-travel-disruptio/</link>
@@ -645,19 +658,6 @@
     <media:content url="https://immanews.com/images/stories/cms-274a7cfc-1600.webp" medium="image">
       <media:credit role="photographer">Jakub Żerdzicki. Photo by Jakub Żerdzicki on Unsplash (illustrative)</media:credit>
       <media:license href="https://unsplash.com/license">Public domain</media:license>
-    </media:content>
-  </item>
-  <item>
-    <title>Nairobi Orders Citywide Manhole Inspections as Senate Faults City Hall Over Child&apos;s Death</title>
-    <link>https://immanews.com/news/nairobi/nairobi-orders-citywide-manhole-inspections-as-senate-faults/</link>
-    <guid isPermaLink="true">https://immanews.com/news/nairobi/nairobi-orders-citywide-manhole-inspections-as-senate-faults/</guid>
-    <pubDate>Thu, 03 Dec 2026 16:03:22 GMT</pubDate>
-    <dc:creator>IMMA News Editorial Desk</dc:creator>
-    <category>Nairobi</category>
-    <description>Following the death of a five-year-old boy who fell into an uncovered sewer manhole along Bunyala Road, Governor Johnson Sakaja has ordered urgent drainage inspections and weekly accountability reviews.</description>
-    <media:content url="https://immanews.com/images/stories/cms-60cc571d-1600.webp" medium="image">
-      <media:credit role="photographer">Jorge Láscar. Photo by Jorge Láscar, via Wikimedia Commons, licensed under CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/).</media:credit>
-      <media:license href="https://commons.wikimedia.org/wiki/Special:FilePath/Nairobi_city_hall.jpg?utm_source=chatgpt.com">CC BY-SA</media:license>
     </media:content>
   </item>
 </channel>

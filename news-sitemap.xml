@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-28T22:03:53.710Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-28T23:00:47.126Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/sports/brilliant-bedingham-puts-hosts-in-charge-of-second-test-against-englan/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T02:00:03+03:00</news:publication_date>
+      <news:title>Brilliant Bedingham puts hosts in charge of second Test against England</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/world/record-snowfall-and-rain-in-western-himalayas-trigger-travel-disruptio/</loc>
     <news:news>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2026-12-28T16:35:02+03:00</news:publication_date>
       <news:title>Record snowfall and rain in western Himalayas trigger travel disruption and deaths</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://immanews.com/news/africa/temba-bavuma-holds-up-england-with-dogged-knock-as-south-africa-post-2/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IMMA News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T01:05:02+03:00</news:publication_date>
-      <news:title>Temba Bavuma holds up England with dogged knock as South Africa post 247 on day one</news:title>
     </news:news>
   </url>
 </urlset>
