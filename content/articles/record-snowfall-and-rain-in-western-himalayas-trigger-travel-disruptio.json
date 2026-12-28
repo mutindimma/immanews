@@ -1,0 +1,43 @@
+{
+  "cms": {
+    "id": "32c5726f-85c7-427d-bf5a-8243fa25de5d",
+    "revision": 1
+  },
+  "title": "Record snowfall and rain in western Himalayas trigger travel disruption and deaths",
+  "slug": "record-snowfall-and-rain-in-western-himalayas-trigger-travel-disruptio",
+  "category": "International",
+  "subcategory": "Environment",
+  "author": "desk",
+  "date": "2026-12-28",
+  "published": "2026-12-28T16:35:02+03:00",
+  "seoTitle": "Himalayan Snow and Rain Trigger Avalanches and Landslides",
+  "description": "Record snowfall and rain across the western Himalayas cause avalanches, landslides, and at least 12 deaths.",
+  "keywords": [
+    "Avalanches",
+    "El Nino",
+    "Himalayas",
+    "Kashmir",
+    "Landslides",
+    "Snow",
+    "Weather"
+  ],
+  "summary": "Indian meteorological officials report at least 12 deaths as severe weather and successive westerly disturbances affect the mountain region.",
+  "image": "/images/stories/cms-c184f3d2-1600.webp",
+  "imageAlt": "snow covered cedar woods of himalayan mountains",
+  "caption": "snow covered cedar woods of himalayan mountains",
+  "imageCredit": {
+    "creditLabel": "Photo",
+    "credit": "Gayatri Priyadarshini. Wikimedia Commons, CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snow_covered_cedar_woods_of_himalayan_mountains.jpg",
+    "licence": "CC BY-SA",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "body": "Record-breaking snowfall and rain in parts of the western Himalayas have resulted in at least 12 deaths and widespread travel disruption due to avalanches and landslides, according to Indian meteorological officials, as reported by the [BBC](https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss).\n\nSome areas within Indian-administered Kashmir experienced between six and nine feet of snow in recent days. Additionally, three weather stations registered record rainfall over a 24-hour period, with the highest measurement reaching 126.6mm. The India Meteorological Department stated that the snowfall has already exceeded the total amount recorded during any single winter over the past decade.\n\n### Impact Across the Region\n\nOmar Abdullah, the chief minister of Jammu and Kashmir, told reporters on Saturday that Sonamarg experienced nearly nine feet of snow, noting that officials have likely never witnessed as much snow in December as is currently seen. Heavy snowfall was also documented in Ladakh and higher elevations of Himachal Pradesh. Across the border in Pakistan-administered Kashmir and provinces such as Gilgit Baltistan, the severe weather damaged buildings and infrastructure, and caused injuries.\n\nAll 12 of the landslide- and avalanche-related fatalities in the western Himalayas occurred within a 48-hour window, prompting authorities to issue safety alerts. Meteorologists explained that heavy snow adds weight to unstable snow layers, while rain destabilises settled snow and the underlying ground, increasing the likelihood of landslides and avalanches.\n\n### Meteorological Factors\n\nExperts attribute the severe weather to successive strong westerly disturbances—low-pressure cold-air systems typically originating from the Mediterranean. Shobhit Katiyar of the India Meteorological Department in Himachal Pradesh state described the situation as extraordinary, pointing out that two slow-moving westerlies have occurred back-to-back, causing record snowfall to persist for three to four days.\n\nWhile previous winters experienced less snow due to weakening western disturbances—a trend widely suspected to be linked to climate change—this year's conditions have been influenced by a strong El Niño. Prof Kieran Hunt, a principal research fellow in tropical meteorology at the University of Reading, explained that El Niño causes a southward displacement of the subtropical jet stream, forcing westerly disturbances further south where they draw ample moisture from the Arabian Sea toward northern India and the Himalayas.",
+  "sources": [
+    {
+      "name": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss"
+    }
+  ],
+  "socialDescription": "Record-breaking snowfall and rain in the western Himalayas have triggered deadly avalanches and landslides."
+}

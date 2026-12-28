@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-28T00:41:11.175Z). Rebuilt by tools/build_articles.js. -->
+<!-- Google News sitemap: stories published in the last 48 hours (built 2026-12-28T13:35:26.310Z). Rebuilt by tools/build_articles.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://immanews.com/news/world/record-snowfall-and-rain-in-western-himalayas-trigger-travel-disruptio/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IMMA News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T16:35:02+03:00</news:publication_date>
+      <news:title>Record snowfall and rain in western Himalayas trigger travel disruption and deaths</news:title>
+    </news:news>
+  </url>
   <url>
     <loc>https://immanews.com/news/africa/temba-bavuma-holds-up-england-with-dogged-knock-as-south-africa-post-2/</loc>
     <news:news>
