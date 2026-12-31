@@ -8,8 +8,21 @@
   <language>en-ke</language>
   <copyright>© 2026 IMMA Media</copyright>
   <image><url>https://immanews.com/images/imma-news-emblem.png</url><title>IMMA News</title><link>https://immanews.com/</link></image>
-  <lastBuildDate>Mon, 28 Dec 2026 23:00:03 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 02:25:03 GMT</lastBuildDate>
   <ttl>60</ttl>
+  <item>
+    <title>Vance and Rubio navigate political tightrope after US strike on Cuba</title>
+    <link>https://immanews.com/news/world/vance-and-rubio-navigate-political-tightrope-after-us-strike-on-cuba/</link>
+    <guid isPermaLink="true">https://immanews.com/news/world/vance-and-rubio-navigate-political-tightrope-after-us-strike-on-cuba/</guid>
+    <pubDate>Thu, 31 Dec 2026 02:25:03 GMT</pubDate>
+    <dc:creator>IMMA News Editorial Desk</dc:creator>
+    <category>International</category>
+    <description>US Secretary of State Marco Rubio takes prominent role following military action, while Vice-President JD Vance maintains distance.</description>
+    <media:content url="https://immanews.com/images/stories/cms-54349b8e-1600.webp" medium="image">
+      <media:credit role="photographer">Gage Skidmore. Openverse (wikimedia), CC BY-SA 4.0</media:credit>
+      <media:license href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</media:license>
+    </media:content>
+  </item>
   <item>
     <title>Brilliant Bedingham puts hosts in charge of second Test against England</title>
     <link>https://immanews.com/news/sports/brilliant-bedingham-puts-hosts-in-charge-of-second-test-against-englan/</link>
@@ -645,19 +658,6 @@
     <media:content url="https://immanews.com/images/stories/cms-60cc571d-1600.webp" medium="image">
       <media:credit role="photographer">Jorge Láscar. Photo by Jorge Láscar, via Wikimedia Commons, licensed under CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/).</media:credit>
       <media:license href="https://commons.wikimedia.org/wiki/Special:FilePath/Nairobi_city_hall.jpg?utm_source=chatgpt.com">CC BY-SA</media:license>
-    </media:content>
-  </item>
-  <item>
-    <title>Kalonzo Calls for Suspension of IEBC&apos;s KSh 1.125 Billion Electoral Technology Tender</title>
-    <link>https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/</link>
-    <guid isPermaLink="true">https://immanews.com/news/politics/kalonzo-calls-for-suspension-of-iebcs-ksh-1-125-billion/</guid>
-    <pubDate>Thu, 03 Dec 2026 16:15:48 GMT</pubDate>
-    <dc:creator>IMMA News Editorial Desk</dc:creator>
-    <category>Politics</category>
-    <description>The Wiper leader has questioned bid evaluations and price disclosures ahead of the 2027 election.</description>
-    <media:content url="https://immanews.com/images/stories/cms-274a7cfc-1600.webp" medium="image">
-      <media:credit role="photographer">Jakub Żerdzicki. Photo by Jakub Żerdzicki on Unsplash (illustrative)</media:credit>
-      <media:license href="https://unsplash.com/license">Public domain</media:license>
     </media:content>
   </item>
 </channel>
